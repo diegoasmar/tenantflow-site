@@ -672,9 +672,41 @@
       }
     }
 
+    /* ---- Celular (a mesma caixa, no bolso) ---- */
+    const phone = canvas.querySelector('.win--phone');
+    const phoneList = phone.querySelector('.ph-mails');
+
+    function phoneMailElement(mail, time) {
+      const el = document.createElement('div');
+      el.className = 'ph-mail is-new';
+      el.innerHTML =
+        `<span class="av av--sm av--${mail.tone}"></span>` +
+        '<div class="ph-mail__body"><p class="ph-mail__top"><b></b><time></time></p>' +
+        '<p class="ph-mail__subject"></p></div>';
+      el.querySelector('.av').textContent = mail.initials;
+      el.querySelector('b').textContent = mail.from;
+      el.querySelector('time').textContent = time;
+      el.querySelector('.ph-mail__subject').textContent = mail.subject;
+      return el;
+    }
+
+    async function phoneLoop() {
+      await wait(5200);
+      for (;;) {
+        const mail = MAILS[Math.floor(Math.random() * MAILS.length)];
+        const el = phoneMailElement(mail, clock());
+        phoneList.prepend(el);
+        await nextFrame();
+        el.classList.remove('is-new');
+        [...phoneList.children].slice(2).forEach((old) => old.remove());
+        await wait(jitter(8500, 12500));
+      }
+    }
+
     outlookLoop();
     teamsLoop();
     jobLoop();
+    phoneLoop();
   }
 
   /* As janelas acompanham o mouse de leve (só com mouse de precisão). */
