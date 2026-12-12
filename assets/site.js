@@ -419,6 +419,24 @@
     'backup.xlsx sincronizado',
   ];
 
+  const DD_CHAT = [
+    { who: 'Ana · TI', text: 'Backup de ontem rodou 100%.' },
+    { who: 'Rodrigo · Suporte', text: 'Chamado #482 resolvido.' },
+    { who: 'Camila · Segurança', text: 'MFA ativado para o financeiro.' },
+  ];
+
+  const DD_MAIL_SHARED = [
+    { who: 'Ana · TI', subject: 'Chamado #482: impressora offline', time: 'agora' },
+    { who: 'Rodrigo · Suporte', subject: 'Chamado #481 encerrado', time: '10:02' },
+    { who: 'Cliente · Loja XPTO', subject: 'Pedido de acesso ao OneDrive', time: '9:50' },
+    { who: 'Pedro · Infra', subject: 'Chamado #479: licença liberada', time: 'ontem' },
+  ];
+
+  const DD_MAILBOXES = {
+    personal: { title: 'Caixa de entrada', mails: DD_MAIL },
+    shared: { title: 'Suporte TI · Compartilhada', mails: DD_MAIL_SHARED },
+  };
+
   function ddInitials(name) {
     return name.split(/[\s·]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   }
@@ -431,6 +449,113 @@
     };
     tick();
     return window.setInterval(tick, intervalMs);
+  }
+
+  /* Outlook: alterna sozinho entre a caixa pessoal e a caixa compartilhada
+     da equipe, com o anel da barra lateral deslizando para o ícone ativo
+     e a lista de e-mails trocando de conteúdo junto. */
+  function initOutlookMailbox() {
+    const rail = document.querySelector('.dd-outlook__rail');
+    const highlight = rail && rail.querySelector('.dd-outlook__rail-highlight');
+    const titleEl = document.getElementById('dd-outlook-title');
+    const mailList = document.getElementById('dd-mail-list');
+    if (!mailList) return [];
+
+    let mailTimer = null;
+    let current = 'personal';
+
+    function positionHighlight(key) {
+      if (!rail || !highlight) return;
+      const item = rail.querySelector(`.dd-outlook__rail-item[data-mailbox="${key}"]`);
+      if (!item) return;
+      highlight.style.transform = `translateY(${item.offsetTop - 2}px)`;
+    }
+
+    function activate(key) {
+      current = key;
+      const cfg = DD_MAILBOXES[key];
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (rail) {
+        rail.querySelectorAll('.dd-outlook__rail-item').forEach((el) => {
+          el.classList.toggle('is-active', el.dataset.mailbox === key);
+        });
+      }
+      positionHighlight(key);
+
+      if (mailTimer) window.clearInterval(mailTimer);
+      mailList.innerHTML = '';
+      mailTimer = ddRotate(cfg.mails, (item) => {
+        const li = document.createElement('li');
+        li.className = 'dd-mail';
+        li.innerHTML = `<span class="dd-mail__avatar">${ddInitials(item.who)}</span><span class="dd-mail__body"><span class="dd-mail__row"><span class="dd-mail__name">${item.who}</span><span class="dd-mail__time">${item.time}</span></span><span class="dd-mail__subject">${item.subject}</span></span>`;
+        mailList.insertBefore(li, mailList.firstChild);
+        while (mailList.children.length > 3) mailList.removeChild(mailList.lastChild);
+      }, 3, 4400);
+    }
+
+    activate('personal');
+    if (prefersReducedMotion() || !rail) return [mailTimer];
+
+    const switchTimer = window.setInterval(() => {
+      activate(current === 'personal' ? 'shared' : 'personal');
+    }, 9000);
+
+    return [mailTimer, switchTimer];
+  }
+
+  /* Teams: a aba "Conversas" entra em cena de vez em quando mostrando
+     mensagens chegando, depois volta para "Contatos". Puramente decorativo. */
+  function initTeamsActivity() {
+    if (prefersReducedMotion()) return [];
+
+    const chatTab = document.querySelector('[data-teams-tab="chats"]');
+    const contactsTab = document.querySelector('[data-teams-tab="contacts"]');
+    const chatList = document.getElementById('dd-chat-list');
+    const contactsList = document.getElementById('dd-contacts-list');
+    if (!chatTab || !contactsTab || !chatList || !contactsList) return [];
+
+    let chatTimer = null;
+    let showingChats = false;
+
+    function stopChatTimer() {
+      if (chatTimer) {
+        window.clearInterval(chatTimer);
+        chatTimer = null;
+      }
+    }
+
+    function showChats() {
+      showingChats = true;
+      chatTab.classList.add('is-active');
+      contactsTab.classList.remove('is-active');
+      contactsList.classList.add('dd-app__list--hidden');
+      chatList.classList.remove('dd-app__list--hidden');
+      chatList.innerHTML = '';
+      stopChatTimer();
+      chatTimer = ddRotate(DD_CHAT, (item) => {
+        const li = document.createElement('li');
+        li.className = 'dd-msg';
+        li.innerHTML = `<span class="dd-msg__avatar">${ddInitials(item.who)}</span><span class="dd-msg__body"><span class="dd-msg__name">${item.who}</span><span class="dd-msg__text">${item.text}</span></span>`;
+        chatList.insertBefore(li, chatList.firstChild);
+        while (chatList.children.length > 3) chatList.removeChild(chatList.lastChild);
+      }, 3, 1700);
+    }
+
+    function showContacts() {
+      showingChats = false;
+      stopChatTimer();
+      contactsTab.classList.add('is-active');
+      chatTab.classList.remove('is-active');
+      chatList.classList.add('dd-app__list--hidden');
+      contactsList.classList.remove('dd-app__list--hidden');
+    }
+
+    const cycleTimer = window.setInterval(() => {
+      if (showingChats) showContacts();
+      else showChats();
+    }, 6500);
+
+    return [cycleTimer];
   }
 
   function initDeviceDemo() {
@@ -447,7 +572,6 @@
 
     const liveDot = document.getElementById('dd-live-dot');
     const liveStatus = document.getElementById('dd-live-status');
-    const mailList = document.getElementById('dd-mail-list');
     const onedriveText = document.getElementById('dd-onedrive-text');
     const timers = [];
 
@@ -463,15 +587,8 @@
       }, 3, 3400));
     }
 
-    if (mailList) {
-      timers.push(ddRotate(DD_MAIL, (item) => {
-        const li = document.createElement('li');
-        li.className = 'dd-mail';
-        li.innerHTML = `<span class="dd-mail__avatar">${ddInitials(item.who)}</span><span class="dd-mail__body"><span class="dd-mail__row"><span class="dd-mail__name">${item.who}</span><span class="dd-mail__time">${item.time}</span></span><span class="dd-mail__subject">${item.subject}</span></span>`;
-        mailList.insertBefore(li, mailList.firstChild);
-        while (mailList.children.length > 3) mailList.removeChild(mailList.lastChild);
-      }, 3, 4400));
-    }
+    timers.push(...initOutlookMailbox());
+    timers.push(...initTeamsActivity());
 
     if (onedriveText) {
       timers.push(ddRotate(DD_ONEDRIVE, (text) => {
