@@ -81,7 +81,8 @@
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.querySelector('.menu-toggle__label').textContent = open ? 'Fechar' : 'Menu';
-      menu.hidden = !open;
+      menu.classList.toggle('is-open', open);
+      menu.setAttribute('aria-hidden', String(!open));
       document.documentElement.classList.toggle('menu-open', open);
     };
 
@@ -321,82 +322,14 @@
   }
 
   /* ------------------------------------------------------------------
-     Cena do hero: Outlook e Teams em uso.
+     Cena do hero: diagrama animado do fluxo de serviços da Tenant Flow.
 
-     O HTML já traz um estado inicial completo. Aqui três roteiros rodam
-     em paralelo: e-mails chegando no Outlook (com notificação e clique),
-     a conversa no Teams (digitando, enviando, reações) e o cartão de
-     migração contando as caixas. Tudo pausa quando a cena sai da tela
-     ou a aba fica em segundo plano.
+     O movimento é só CSS (linhas "correndo", nós flutuando, chips de
+     status aparecendo em loop). Aqui a gente só escala o canvas de
+     600px pra largura da coluna, aplica o paralaxe sutil ao mover o
+     mouse e pausa tudo quando a cena sai da tela ou a aba fica em
+     segundo plano.
      ------------------------------------------------------------------ */
-
-  const PEOPLE = {
-    ana: { name: 'Ana Ribeiro', initials: 'AR', tone: 'berry' },
-    carlos: { name: 'Carlos Lima', initials: 'CL', tone: 'blue' },
-    bianca: { name: 'Bianca Souza', initials: 'BS', tone: 'green' },
-    rafael: { name: 'Rafael Nogueira', initials: 'RN', tone: 'red' }
-  };
-
-  const CHAT = [
-    { who: 'bianca', text: 'Os arquivos do financeiro já estão no SharePoint 📁' },
-    { who: 'me', text: 'Perfeito, já achei a pasta. Obrigado!' },
-    { react: '❤️ 1' },
-    { who: 'rafael', text: 'Alguém sabe se o DMARC ficou ativo?' },
-    { who: 'carlos', text: 'Ficou sim, o relatório chegou hoje cedo.' },
-    { react: '👍 3' },
-    { who: 'me', text: 'E os e-mails pararam de cair no spam 🙌' },
-    { who: 'ana', text: 'Reunião de quinta confirmada, às 10h.' },
-    { who: 'bianca', text: 'Entro pelo Teams, estou atendendo de Lisboa.' },
-    { who: 'me', text: 'Combinado, o link já está no convite.' },
-    { react: '👍 2' },
-    { who: 'carlos', text: 'Configurei o Outlook no celular novo, levou 2 minutos.' },
-    { who: 'ana', text: 'Aqui também, nem precisei chamar ninguém 😄' }
-  ];
-
-  const MAILS = [
-    {
-      from: 'Contabilidade', initials: 'CT', tone: 'amber',
-      subject: 'Balancete de agosto pronto',
-      preview: 'Segue o balancete consolidado para revisão.',
-      body: ['Bom dia! O balancete de agosto está fechado e conferido.', 'A planilha vai anexa e há uma cópia na pasta do SharePoint.'],
-      file: ['xlsx', 'balancete-agosto.xlsx']
-    },
-    {
-      from: 'Tenant Flow Suporte', initials: 'TF', tone: 'teal',
-      subject: 'DMARC ativo no seu domínio',
-      preview: 'Os e-mails de vocês agora chegam na caixa de entrada.',
-      body: ['O DMARC foi ativado hoje às 7h e o DKIM já assina todas as mensagens.', 'Na prática, o e-mail de vocês deixa de cair no spam dos clientes.'],
-      file: ['pdf', 'relatorio-dmarc.pdf']
-    },
-    {
-      from: 'Jurídico', initials: 'JR', tone: 'berry',
-      subject: 'Contrato revisado para assinatura',
-      preview: 'Ajustei a cláusula 7 e deixei o arquivo na pasta.',
-      body: ['Ajustei a cláusula 7, como combinamos na reunião.', 'A versão final vai anexa, pronta para assinatura.'],
-      file: ['docx', 'contrato-final.docx']
-    },
-    {
-      from: 'Financeiro', initials: 'FN', tone: 'green',
-      subject: 'Conciliação de setembro fechada',
-      preview: 'Todas as contas conferidas, sem pendências.',
-      body: ['Fechamos a conciliação de setembro sem pendências.', 'Os extratos estão na pasta Financeiro, no SharePoint.'],
-      file: ['xlsx', 'conciliacao-setembro.xlsx']
-    },
-    {
-      from: 'Tenant Flow Suporte', initials: 'TF', tone: 'teal',
-      subject: 'Licenças revisadas: 5 a menos',
-      preview: 'Cancelamos licenças de quem já saiu da empresa.',
-      body: ['Revisamos as 23 licenças contra o uso real de cada pessoa.', 'Cinco estavam paradas e foram canceladas. A economia aparece na próxima fatura.'],
-      file: ['pdf', 'revisao-licencas.pdf']
-    },
-    {
-      from: 'Diretoria', initials: 'DR', tone: 'blue',
-      subject: 'Reunião de quinta às 10h',
-      preview: 'Pauta: fechamento do trimestre e novos clientes.',
-      body: ['Confirmada a reunião de quinta, às 10h, pelo Teams.', 'Pauta: fechamento do trimestre e novos clientes em Portugal.'],
-      file: null
-    }
-  ];
 
   function initHeroScene() {
     const scene = document.querySelector('.scene');
@@ -414,13 +347,10 @@
     if (prefersReducedMotion()) return;
 
     /* Pausa: fora da tela ou aba escondida. */
-    let onScreen = true;
-    const waiting = [];
-    const isActive = () => onScreen && !document.hidden;
     const refresh = () => {
-      scene.classList.toggle('is-paused', !isActive());
-      if (isActive()) waiting.splice(0).forEach((resume) => resume());
+      scene.classList.toggle('is-paused', !(onScreen && !document.hidden));
     };
+    let onScreen = true;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         onScreen = entry.isIntersecting;
@@ -429,253 +359,9 @@
     }
     document.addEventListener('visibilitychange', refresh);
 
-    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-      .then(() => (isActive() ? undefined : new Promise((resume) => waiting.push(resume))));
-    const jitter = (min, max) => min + Math.random() * (max - min);
-    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
-    /* Relógio da cena: avança alguns minutos a cada evento. */
-    let minutes = 9 * 60 + 17;
-    const clock = () => {
-      minutes += 1 + Math.floor(Math.random() * 3);
-      const h = String(Math.floor(minutes / 60) % 24).padStart(2, '0');
-      return `${h}:${String(minutes % 60).padStart(2, '0')}`;
-    };
-
     initParallax(scene, canvas);
-
-    /* Converte a posição de um elemento para coordenadas da tela de 600px. */
-    const pointOf = (el, fx = 0.3, fy = 0.5) => {
-      const c = canvas.getBoundingClientRect();
-      const r = el.getBoundingClientRect();
-      const s = c.width / WIDTH;
-      return [(r.left - c.left + r.width * fx) / s, (r.top - c.top + r.height * fy) / s];
-    };
-
-    const cursor = canvas.querySelector('.cursor');
-    const moveCursor = ([x, y]) => {
-      cursor.style.setProperty('--cx', `${x.toFixed(1)}px`);
-      cursor.style.setProperty('--cy', `${y.toFixed(1)}px`);
-    };
-    const click = async () => {
-      cursor.classList.add('is-click');
-      await wait(160);
-      cursor.classList.remove('is-click');
-    };
-
-    /* Notificação do Windows. */
-    const toast = canvas.querySelector('.toast');
-    async function notify(mail) {
-      toast.querySelector('.toast__from').textContent = mail.from;
-      toast.querySelector('.toast__subject').textContent = mail.subject;
-      const av = toast.querySelector('.toast__av');
-      av.className = `av av--${mail.tone} toast__av`;
-      av.textContent = mail.initials;
-      toast.classList.add('is-on');
-      await wait(3600);
-      toast.classList.remove('is-on');
-    }
-
-    /* ---- Outlook ---- */
-    const list = canvas.querySelector('.ol-mails');
-    const count = canvas.querySelector('.ol-count');
-    const read = canvas.querySelector('.ol-read');
-
-    const updateCount = () => {
-      const unread = list.querySelectorAll('.ol-mail.is-unread').length;
-      count.textContent = unread ? String(unread) : '';
-    };
-
-    function mailElement(mail, time) {
-      const el = document.createElement('div');
-      el.className = 'ol-mail is-unread is-new';
-      el.innerHTML =
-        '<div class="ol-mail__top"><b></b><time></time></div>' +
-        '<p class="ol-mail__subject"></p><p class="ol-mail__preview"></p>';
-      el.querySelector('b').textContent = mail.from;
-      el.querySelector('time').textContent = time;
-      el.querySelector('.ol-mail__subject').textContent = mail.subject;
-      el.querySelector('.ol-mail__preview').textContent = mail.preview;
-      return el;
-    }
-
-    async function openMail(el, mail, time) {
-      list.querySelectorAll('.is-selected').forEach((m) => m.classList.remove('is-selected'));
-      el.classList.add('is-selected');
-      el.classList.remove('is-unread');
-      updateCount();
-
-      read.classList.add('is-swapping');
-      await wait(300);
-      read.querySelector('.ol-read__subject').textContent = mail.subject;
-      const av = read.querySelector('.ol-read__from .av');
-      av.className = `av av--${mail.tone}`;
-      av.textContent = mail.initials;
-      read.querySelector('.ol-read__from b').textContent = mail.from;
-      read.querySelector('.ol-read__from time').textContent = time;
-      const body = read.querySelector('.ol-read__body');
-      body.replaceChildren(...mail.body.map((text) => {
-        const p = document.createElement('p');
-        p.textContent = text;
-        return p;
-      }));
-      const attach = read.querySelector('.ol-attach');
-      attach.hidden = !mail.file;
-      if (mail.file) {
-        attach.querySelector('.ol-attach__tile').className = `ol-attach__tile ol-attach__tile--${mail.file[0]}`;
-        attach.lastChild.textContent = mail.file[1];
-      }
-      read.classList.remove('is-swapping');
-    }
-
-    async function outlookLoop() {
-      let i = 0;
-      updateCount();
-      await wait(1800);
-      for (;;) {
-        const mail = MAILS[i % MAILS.length];
-        const time = clock();
-        i += 1;
-
-        const el = mailElement(mail, time);
-        list.prepend(el);
-        await nextFrame();
-        el.classList.remove('is-new');
-        [...list.children].slice(6).forEach((old) => old.remove());
-        updateCount();
-        notify(mail);
-
-        await wait(1500);
-        moveCursor(pointOf(el, 0.45, 0.55));
-        cursor.classList.add('is-on');
-        await wait(1050);
-        await click();
-        await openMail(el, mail, time);
-
-        await wait(900);
-        moveCursor(pointOf(read.querySelector('.ol-read__body'), 0.55, 0.9));
-        await wait(1600);
-        cursor.classList.remove('is-on');
-        await wait(jitter(3200, 4600));
-      }
-    }
-
-    /* ---- Teams ---- */
-    const feed = canvas.querySelector('.tm-feed');
-    const typing = canvas.querySelector('.tm-typing');
-    const typingWho = typing.querySelector('.tm-typing__who');
-    const compose = canvas.querySelector('.tm-compose');
-    const composeText = compose.querySelector('.tm-compose__text');
-    const send = compose.querySelector('.tm-send');
-    const placeholder = composeText.innerHTML;
-
-    function messageElement(step, time) {
-      const mine = step.who === 'me';
-      const person = PEOPLE[step.who];
-      const el = document.createElement('div');
-      el.className = mine ? 'tm-msg tm-msg--me' : 'tm-msg';
-      el.innerHTML =
-        '<div class="tm-msg__in"><div class="tm-msg__row">' +
-        (mine ? '' : `<span class="av av--${person.tone}">${person.initials}<i class="pres pres--on"></i></span>`) +
-        '<div class="tm-bubble"><p class="tm-bubble__meta">' + (mine ? '' : '<b></b>') +
-        '<time></time></p><p class="tm-bubble__text"></p></div></div></div>';
-      if (!mine) el.querySelector('b').textContent = person.name;
-      el.querySelector('time').textContent = time;
-      el.querySelector('.tm-bubble__text').textContent = step.text;
-      return el;
-    }
-
-    async function postMessage(el) {
-      feed.append(el);
-      await nextFrame();
-      el.classList.add('is-in');
-      const messages = [...feed.querySelectorAll('.tm-msg')];
-      const extra = messages.slice(0, Math.max(0, messages.length - 5));
-      extra.forEach((old) => {
-        old.classList.remove('is-in');
-        setTimeout(() => old.remove(), 600);
-      });
-    }
-
-    async function typeInComposer(text) {
-      compose.classList.add('is-focus');
-      composeText.textContent = '';
-      const typed = document.createElement('span');
-      const caret = document.createElement('i');
-      caret.className = 'tm-compose__caret';
-      composeText.append(typed, caret);
-      for (const char of text) {
-        typed.textContent += char;
-        send.classList.add('is-ready');
-        await wait(char === ' ' ? jitter(40, 90) : jitter(28, 70));
-      }
-      await wait(380);
-      composeText.innerHTML = placeholder;
-      send.classList.remove('is-ready');
-      compose.classList.remove('is-focus');
-    }
-
-    async function teamsLoop() {
-      let i = 0;
-      await wait(2600);
-      for (;;) {
-        const step = CHAT[i % CHAT.length];
-        i += 1;
-
-        if (step.react) {
-          const bubbles = feed.querySelectorAll('.tm-msg.is-in .tm-bubble');
-          const target = bubbles[bubbles.length - 1];
-          if (target) {
-            target.querySelector('.tm-react')?.remove();
-            const pill = document.createElement('span');
-            pill.className = 'tm-react';
-            pill.textContent = step.react;
-            target.append(pill);
-          }
-          await wait(jitter(1200, 1800));
-          continue;
-        }
-
-        if (step.who === 'me') {
-          await typeInComposer(step.text);
-          await postMessage(messageElement(step, clock()));
-        } else {
-          typingWho.textContent = `${PEOPLE[step.who].name.split(' ')[0]} está digitando`;
-          typing.classList.add('is-on');
-          await wait(jitter(1500, 2300));
-          typing.classList.remove('is-on');
-          await postMessage(messageElement(step, clock()));
-        }
-        await wait(jitter(1700, 2600));
-      }
-    }
-
-    /* ---- Cartão de migração ---- */
-    const job = canvas.querySelector('.job');
-    const jobState = job.querySelector('.job__state');
-    const jobCount = job.querySelector('.job__n');
-
-    async function jobLoop() {
-      const total = 23;
-      await wait(1400);
-      for (;;) {
-        job.classList.remove('is-done');
-        jobState.textContent = 'Migrando caixas de e-mail';
-        for (let n = 0; n <= total; n += 1) {
-          jobCount.textContent = String(n);
-          job.style.setProperty('--p', `${(n / total) * 100}%`);
-          await wait(n === 0 ? 700 : jitter(220, 560));
-        }
-        job.classList.add('is-done');
-        jobState.textContent = 'Migração concluída';
-        await wait(6000);
-      }
-    }
-
-    outlookLoop();
-    teamsLoop();
-    jobLoop();
   }
+
 
   /* As janelas acompanham o mouse de leve (só com mouse de precisão). */
   function initParallax(scene, canvas) {
@@ -709,6 +395,109 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+     "Em tempo real": tablet (Teams) e celular (Outlook) com conteúdo
+     fictício entrando em loop, mais uma caixinha de sincronização do
+     OneDrive. Mesma técnica de escala em canvas fixo da cena do hero. */
+
+  const DD_PRESENCE = [
+    { cls: 'is-available', label: 'Disponível' },
+    { cls: 'is-away', label: 'Ausente' },
+    { cls: 'is-busy', label: 'Ocupado' },
+  ];
+
+  const DD_MAIL = [
+    { who: 'Microsoft 365', subject: 'Backup concluído com sucesso', time: 'agora' },
+    { who: 'Segurança TI', subject: 'Relatório semanal de ameaças bloqueadas', time: '9:14' },
+    { who: 'Financeiro', subject: 'Nova política de acesso aplicada', time: '8:40' },
+    { who: 'RH', subject: 'Onboarding de 3 novos usuários configurado', time: 'ontem' },
+  ];
+
+  const DD_ONEDRIVE = [
+    'relatorio.pdf sincronizado',
+    'contrato.docx sincronizado',
+    'backup.xlsx sincronizado',
+  ];
+
+  function ddInitials(name) {
+    return name.split(/[\s·]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  }
+
+  function ddRotate(list, render, cap, intervalMs) {
+    let i = 0;
+    const tick = () => {
+      render(list[i % list.length]);
+      i += 1;
+    };
+    tick();
+    return window.setInterval(tick, intervalMs);
+  }
+
+  function initDeviceDemo() {
+    const stage = document.querySelector('.device-demo__stage');
+    const demo = document.querySelector('.device-demo');
+    if (!stage || !demo) return;
+
+    const canvas = stage.querySelector('.device-demo__canvas');
+    const WIDTH = 520;
+    const fit = () => stage.style.setProperty('--scene-scale', (stage.clientWidth / WIDTH).toFixed(4));
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+    else window.addEventListener('resize', fit);
+
+    const liveDot = document.getElementById('dd-live-dot');
+    const liveStatus = document.getElementById('dd-live-status');
+    const mailList = document.getElementById('dd-mail-list');
+    const onedriveText = document.getElementById('dd-onedrive-text');
+    const timers = [];
+
+    if (liveDot && liveStatus) {
+      timers.push(ddRotate(DD_PRESENCE, (state) => {
+        DD_PRESENCE.forEach((s) => liveDot.classList.remove(s.cls));
+        liveDot.classList.add(state.cls);
+        liveStatus.textContent = state.label;
+        liveDot.classList.remove('is-pulsing');
+        // reflow para poder reiniciar a animação do "ping" a cada troca
+        void liveDot.offsetWidth;
+        liveDot.classList.add('is-pulsing');
+      }, 3, 3400));
+    }
+
+    if (mailList) {
+      timers.push(ddRotate(DD_MAIL, (item) => {
+        const li = document.createElement('li');
+        li.className = 'dd-mail';
+        li.innerHTML = `<span class="dd-mail__avatar">${ddInitials(item.who)}</span><span class="dd-mail__body"><span class="dd-mail__row"><span class="dd-mail__name">${item.who}</span><span class="dd-mail__time">${item.time}</span></span><span class="dd-mail__subject">${item.subject}</span></span>`;
+        mailList.insertBefore(li, mailList.firstChild);
+        while (mailList.children.length > 3) mailList.removeChild(mailList.lastChild);
+      }, 3, 4400));
+    }
+
+    if (onedriveText) {
+      timers.push(ddRotate(DD_ONEDRIVE, (text) => {
+        onedriveText.textContent = text;
+      }, 1, 9000));
+    }
+
+    if (prefersReducedMotion()) {
+      demo.classList.add('is-paused');
+      timers.forEach((id) => window.clearInterval(id));
+      return;
+    }
+
+    const refresh = () => {
+      demo.classList.toggle('is-paused', !(onScreen && !document.hidden));
+    };
+    let onScreen = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        refresh();
+      }).observe(demo);
+    }
+    document.addEventListener('visibilitychange', refresh);
+  }
+
   function initMobileCtaBar() {
     if (document.querySelector('.mobile-cta-bar')) return;
     const link = document.createElement('a');
@@ -725,5 +514,6 @@
   initMobileCtaBar();
   initLeadForm();
   initReveal();
+  initDeviceDemo();
   initHeroScene();
 })();
