@@ -197,10 +197,11 @@
                     <span class="dd-app__search" aria-hidden="true"></span>
                   </div>
                   <div class="dd-app__tabs">
-                    <span class="dd-app__tab">Conversas</span>
-                    <span class="dd-app__tab is-active">Contatos</span>
+                    <span class="dd-app__tab" data-teams-tab="chats">Conversas</span>
+                    <span class="dd-app__tab is-active" data-teams-tab="contacts">Contatos</span>
                   </div>
-                  <ul class="dd-app__list dd-app__list--contacts">
+                  <ul class="dd-app__list dd-app__list--hidden" id="dd-chat-list"></ul>
+                  <ul class="dd-app__list dd-app__list--contacts" id="dd-contacts-list">
                     <li class="dd-contact">
                       <span class="dd-contact__avatar-wrap">
                         <span class="dd-contact__avatar">AT</span>
@@ -252,14 +253,23 @@
                 <div class="device-demo__screen dd-app--outlook">
                   <div class="dd-app__bar dd-app__bar--outlook">
                     <svg class="dd-app__logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#fff" fill-opacity=".95"/><path d="m4.5 6.5 7.5 6 7.5-6" fill="none" stroke="#0a53a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="dd-app__title">Caixa de entrada</span>
+                    <span class="dd-app__title" id="dd-outlook-title">Caixa de entrada</span>
                     <span class="dd-app__search" aria-hidden="true"></span>
                   </div>
-                  <div class="dd-app__tabs">
-                    <span class="dd-app__tab is-active">Focada</span>
-                    <span class="dd-app__tab">Outras</span>
+                  <div class="dd-outlook__body">
+                    <div class="dd-outlook__rail" aria-hidden="true">
+                      <span class="dd-outlook__rail-highlight"></span>
+                      <span class="dd-outlook__rail-item is-active" data-mailbox="personal">DA</span>
+                      <span class="dd-outlook__rail-item" data-mailbox="shared">TI</span>
+                    </div>
+                    <div class="dd-outlook__main">
+                      <div class="dd-app__tabs">
+                        <span class="dd-app__tab is-active">Focada</span>
+                        <span class="dd-app__tab">Outras</span>
+                      </div>
+                      <ul class="dd-app__list" id="dd-mail-list"></ul>
+                    </div>
                   </div>
-                  <ul class="dd-app__list" id="dd-mail-list"></ul>
                 </div>
               </div>
             </div>
