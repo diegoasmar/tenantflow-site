@@ -49,8 +49,8 @@
   --on-void: #f3f1ea;
   --on-void-2: rgba(243, 241, 234, 0.72);
   --on-void-3: rgba(243, 241, 234, 0.52);
-  --accent-bright: #56d6e2;
-  --accent-bright-rgb: 86, 214, 226;
+  --accent-bright: #2f80ed;
+  --accent-bright-rgb: 47, 128, 237;
   --glass-bg: rgba(255, 255, 255, 0.06);
   --glass-bg-strong: rgba(255, 255, 255, 0.09);
   --glass-border: rgba(255, 255, 255, 0.14);
@@ -678,8 +678,8 @@ code {
 
 .site-header__cta .button:hover,
 .site-header__cta .button:focus-visible {
-  background: #7fe3ec;
-  border-color: #7fe3ec;
+  background: #63a0f2;
+  border-color: #63a0f2;
 }
 
 .site-header__inner {
@@ -1129,7 +1129,7 @@ code {
 }
 
 .hero .link-arrow:hover {
-  color: #8fe6ee;
+  color: #63a0f2;
 }
 
 .hero__grid {
