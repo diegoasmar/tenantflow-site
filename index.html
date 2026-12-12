@@ -25,8 +25,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261025d">
-  <script src="/assets/site.js?v=20261025d" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=20261212b">
+  <script src="/assets/site.js?v=20261212b" defer></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://tenantflow.com.br/#organization","name":"Tenant Flow","url":"https://tenantflow.com.br/","email":"contato@tenantflow.com.br","logo":{"@type":"ImageObject","url":"https://tenantflow.com.br/assets/logo-tenant-flow.png","width":512,"height":512},"description":"Empresa de TI para pequenas e médias empresas: Microsoft 365, e-mail corporativo, segurança, sites, lojas virtuais, administração de domínios e gestão de anúncios.","areaServed":[{"@type":"Country","name":"Brasil"},{"@type":"Country","name":"Portugal"}],"knowsAbout":["Microsoft 365","Exchange Online","SharePoint Online","Microsoft Teams","OneDrive","Segurança da informação","Licenciamento Microsoft","Criação de sites","Lojas virtuais","Registro e administração de domínios","DNS","Google Ads","Meta Ads"],"contactPoint":[{"@type":"ContactPoint","contactType":"vendas","email":"contato@tenantflow.com.br","availableLanguage":["Portuguese"],"areaServed":["BR","PT"]}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://tenantflow.com.br/#website","url":"https://tenantflow.com.br/","name":"Tenant Flow","inLanguage":"pt-BR","publisher":{"@id":"https://tenantflow.com.br/#organization"}}</script>
@@ -46,8 +49,11 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="Tenant Flow, página inicial">
-      <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#2f8a9e" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#2f8a9e"/></svg>
-      <span class="brand__name">Tenant Flow</span>
+      <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg>
+      <span class="brand__stack">
+        <span class="brand__name">Tenant Flow</span>
+        <span class="brand__tagline" aria-hidden="true">Sua empresa de TI na nuvem</span>
+      </span>
     </a>
 
     <nav class="nav" aria-label="Principal">
@@ -81,7 +87,7 @@
     </button>
   </div>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" aria-hidden="true">
     <div class="container mobile-menu__inner">
       <a href="/migracao-microsoft-365/">Migração para Microsoft 365</a>
       <a href="/suporte-exchange-online/">Suporte Exchange Online</a>
@@ -104,150 +110,61 @@
     <div class="container hero__grid">
       <div class="hero__copy">
         <h1 class="display">TI de ponta a ponta, para empresas que não podem parar.</h1>
-        <p class="lead">Somos a empresa de TI em nuvem que a sua empresa contrata para cuidar do Microsoft 365, e-mail corporativo, segurança, site, loja virtual e domínio — tudo sob o mesmo teto. Escopo, prazo e preço saem combinados por escrito antes de qualquer mudança começar.</p>
+        <p class="lead">Microsoft 365, e-mail corporativo, segurança, site e loja virtual — tudo sob o mesmo teto, com escopo, prazo e preço por escrito antes de começar.</p>
         <div class="hero__actions">
           <a class="link-arrow" href="#servicos">Ver serviços</a>
         </div>
-        <p class="hero__meta"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg> Diagnóstico de 30 minutos, sem compromisso. Atendemos todo o Brasil e empresas em Portugal.</p>
+        <p class="hero__meta">Diagnóstico de 30 minutos, sem compromisso.</p>
       </div>
 
-      <figure class="scene" aria-label="Ilustração: Outlook e Teams em uso numa empresa atendida pela Tenant Flow">
+      <figure class="scene" aria-label="Ilustração: fluxo de serviços de TI gerenciados pela Tenant Flow — e-mail, segurança, Microsoft 365 e site, tudo sob o mesmo teto">
+        <div class="scene__frame">
         <div class="scene__canvas" aria-hidden="true">
 
-          <div class="win win--outlook">
-            <div class="ol-top">
-              <span class="ol-top__app"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="3" height="3" rx=".6"/><rect x="8.5" y="3" width="3" height="3" rx=".6"/><rect x="14" y="3" width="3" height="3" rx=".6"/><rect x="3" y="8.5" width="3" height="3" rx=".6"/><rect x="8.5" y="8.5" width="3" height="3" rx=".6"/><rect x="14" y="8.5" width="3" height="3" rx=".6"/><rect x="3" y="14" width="3" height="3" rx=".6"/><rect x="8.5" y="14" width="3" height="3" rx=".6"/><rect x="14" y="14" width="3" height="3" rx=".6"/></g></svg><b>Outlook</b></span>
-              <span class="ol-search"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/></svg>Pesquisar</span>
-              <span class="ol-top__me">EC</span>
-              <span class="winctl"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1"/></svg><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg></span>
-            </div>
-            <div class="ol-bar">
-              <span class="ol-new"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h3.2L16 7.2 12.8 4 4 12.8z"/><path d="m11.2 5.6 3.2 3.2"/></svg>Novo e-mail</span>
-              <span class="ol-bar__sep"></span>
-              <span class="ol-tool"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 10h6.6L14 6"/></svg>Excluir</span>
-              <span class="ol-tool"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="13" height="3.5" rx=".8"/><path d="M4.5 7.5V16h11V7.5M8.5 10.5h3"/></svg>Arquivar</span>
-              <span class="ol-tool"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg></span>
-            </div>
-            <div class="ol-body">
-              <nav class="ol-folders">
-                <p class="ol-folders__title">Favoritos</p>
-                <span class="ol-folder is-active"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 5.5 4.5h9l2 6.5V15.5h-13z"/><path d="M3.5 11h4l1 2h3l1-2h4"/></svg><span class="ol-folder__name">Caixa de Entrada</span><b class="ol-count">2</b></span>
-                <span class="ol-folder"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 16.5 4l-4.5 12-2.5-5z"/><path d="m9.5 11 7-7"/></svg><span class="ol-folder__name">Itens Enviados</span></span>
-                <span class="ol-folder"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h6l3 3v10H6z"/><path d="M12 3.5v3h3"/></svg><span class="ol-folder__name">Rascunhos</span><em>1</em></span>
-                <span class="ol-folder"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="13" height="3.5" rx=".8"/><path d="M4.5 7.5V16h11V7.5M8.5 10.5h3"/></svg><span class="ol-folder__name">Arquivo Morto</span></span>
-                <span class="ol-folder"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m5.5 14.5 9-9"/></svg><span class="ol-folder__name">Lixo Eletrônico</span></span>
-              </nav>
-              <div class="ol-list">
-                <div class="ol-tabs"><span class="is-active">Destaques</span><span>Outros</span><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M6.5 10h7M9 14h2"/></svg></div>
-                <div class="ol-mails">
-              <div class="ol-mail is-unread">
-                <div class="ol-mail__top"><b>Recursos Humanos</b><time>09:12</time></div>
-                <p class="ol-mail__subject">Férias de outubro aprovadas</p>
-                <p class="ol-mail__preview">A escala da equipe já está no calendário.</p>
-              </div>
-              <div class="ol-mail is-unread">
-                <div class="ol-mail__top"><b>Comercial</b><time>08:47</time></div>
-                <p class="ol-mail__subject">Proposta enviada ao cliente</p>
-                <p class="ol-mail__preview">Mandei a versão final com os ajustes de prazo.</p>
-              </div>
-              <div class="ol-mail is-selected">
-                <div class="ol-mail__top"><b>Tenant Flow Suporte</b><time>08:05</time></div>
-                <p class="ol-mail__subject">Migração concluída: 23 caixas</p>
-                <p class="ol-mail__preview">Corte feito às 22h, sem parada. Tudo conferido.</p>
-              </div>
-              <div class="ol-mail">
-                <div class="ol-mail__top"><b>Recepção</b><time>Ontem</time></div>
-                <p class="ol-mail__subject">Visita do cliente às 15h</p>
-                <p class="ol-mail__preview">A sala de reunião do 2º andar já está reservada.</p>
-              </div>
-                </div>
-              </div>
-              <article class="ol-read">
-                <p class="ol-read__subject">Migração concluída: 23 caixas</p>
-                <div class="ol-read__from">
-                  <span class="av av--teal">TF</span>
-                  <p><b>Tenant Flow Suporte</b><span>Para: Equipe do escritório</span></p>
-                  <time>08:05</time>
-                </div>
-                <div class="ol-read__body">
-                  <p>Bom dia! A migração terminou ontem às 22h. As 23 caixas estão no Microsoft 365 e ninguém perdeu e-mail.</p>
-                  <p>No celular, basta abrir o Outlook e entrar com a mesma senha.</p>
-                </div>
-                <span class="ol-attach"><i class="ol-attach__tile ol-attach__tile--pdf"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h5.5L15 7v9.5H6z"/><path d="M11.5 3.5V7H15"/></svg></i>relatorio-migracao.pdf</span>
-                <div class="ol-read__actions"><span><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4 9.5h7a5 5 0 0 1 5 5v1"/></svg>Responder</span><span><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 5 16 9.5 11.5 14"/><path d="M16 9.5H9a5 5 0 0 0-5 5v1"/></svg>Encaminhar</span></div>
-              </article>
-            </div>
+          <svg class="flow__lines" viewBox="0 0 600 460" aria-hidden="true">
+            <path class="flow__path flow__path--1" d="M126,125 C214,125 256,181 296,224" />
+            <path class="flow__path flow__path--2" d="M474,125 C386,125 344,181 304,224" />
+            <path class="flow__path flow__path--3" d="M126,343 C214,343 256,287 296,236" />
+            <path class="flow__path flow__path--4" d="M474,343 C386,343 344,287 304,236" />
+            <path class="flow__path flow__path--5" d="M300,108 C300,150 300,185 300,224" />
+          </svg>
+
+          <div class="flow__node flow__node--brand" style="--d:3">
+            <span class="flow__node-icon"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg></span>
+            <span class="flow__node-label">Tenant Flow<br><small>Suporte de TI</small></span>
           </div>
 
-          <div class="win win--teams">
-            <div class="tm-top">
-              <span class="tm-nav"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></span>
-              <span class="tm-search"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/></svg>Pesquisar</span>
-              <span class="av av--sm av--teal">EC<i class="pres pres--on"></i></span>
-              <span class="winctl"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1"/></svg><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg></span>
-            </div>
-            <div class="tm-body">
-              <nav class="tm-rail">
-                <span class="tm-app"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13.5h10l-1.3-2V8.3a3.7 3.7 0 0 0-7.4 0v3.2z"/><path d="M8.5 15.5a1.6 1.6 0 0 0 3 0"/></svg>Atividade<b class="tm-badge">3</b></span>
-                <span class="tm-app is-active"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z"/></svg>Chat</span>
-                <span class="tm-app"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.5"/><path d="M3 16a4.5 4.5 0 0 1 9 0"/><circle cx="13.5" cy="8.5" r="2"/><path d="M12.5 12.3A3.8 3.8 0 0 1 17 16"/></svg>Equipes</span>
-                <span class="tm-app"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="1.5"/><path d="M3.5 8h13M7 3v3M13 3v3"/></svg>Calendário</span>
-                <span class="tm-app"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h2.5l1.3 3.2-1.6 1a8 8 0 0 0 5.1 5.1l1-1.6 3.2 1.3V15a1.5 1.5 0 0 1-1.6 1.5A12 12 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>Chamadas</span>
-              </nav>
-              <div class="tm-main">
-                <div class="tm-head">
-                  <span class="tm-group">ES</span>
-                  <p class="tm-head__name">Escritório · Geral</p>
-                  <span class="tm-tab is-active">Chat</span>
-                  <span class="tm-tab">Arquivos</span>
-                  <span class="tm-meet"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="8" rx="1.5"/><path d="m13 9 4-2.3v6.6L13 11"/></svg>Reunir</span>
-                </div>
-                <div class="tm-feed">
-              <div class="tm-msg is-in">
-                <div class="tm-msg__in"><div class="tm-msg__row">
-                  <span class="av av--berry">AR<i class="pres pres--on"></i></span>
-                  <div class="tm-bubble"><p class="tm-bubble__meta"><b>Ana Ribeiro</b><time>09:14</time></p><p class="tm-bubble__text">Bom dia! O e-mail novo já está no celular de vocês?</p></div>
-                </div></div>
-              </div>
-              <div class="tm-msg tm-msg--me is-in">
-                <div class="tm-msg__in"><div class="tm-msg__row">
-                  <div class="tm-bubble"><p class="tm-bubble__meta"><time>09:15</time></p><p class="tm-bubble__text">Aqui sim, entrou tudo certinho</p></div>
-                </div></div>
-              </div>
-              <div class="tm-msg is-in">
-                <div class="tm-msg__in"><div class="tm-msg__row">
-                  <span class="av av--blue">CL<i class="pres pres--away"></i></span>
-                  <div class="tm-bubble"><p class="tm-bubble__meta"><b>Carlos Lima</b><time>09:16</time></p><p class="tm-bubble__text">Aqui também. Nem percebi a troca, foi à noite.</p><span class="tm-react">👍 2</span></div>
-                </div></div>
-              </div>
-                </div>
-                <p class="tm-typing"><span class="tm-typing__dots"><i></i><i></i><i></i></span><span class="tm-typing__who">Bianca está digitando</span></p>
-                <div class="tm-compose">
-                  <span class="tm-compose__text"><span class="tm-compose__ph">Digite uma mensagem</span></span>
-                  <span class="tm-compose__tools"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M7.3 11.8a3.4 3.4 0 0 0 5.4 0"/><circle cx="7.8" cy="8.5" r=".5" fill="currentColor"/><circle cx="12.2" cy="8.5" r=".5" fill="currentColor"/></svg><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 7.5 8 13a2 2 0 0 1-2.8-2.8l6.4-6.4a3.2 3.2 0 0 1 4.5 4.5l-6.6 6.6"/></svg><i class="tm-send"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 16.5 4.5 13 16l-3-4.5z"/><path d="M10 11.5 16.5 4.5"/></svg></i></span>
-                </div>
-              </div>
-            </div>
+          <div class="flow__node flow__node--mail" style="--d:10">
+            <span class="flow__node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span class="flow__node-label">E-mail corporativo</span>
           </div>
 
-          <div class="job is-done">
-            <p class="job__kicker"><svg class="ic job__spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 8A5.8 5.8 0 0 0 5 6.5M4.5 12A5.8 5.8 0 0 0 15 13.5"/><path d="M5 3.5v3h3M15 16.5v-3h-3"/></svg><svg class="ic job__ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5"/></svg><span class="job__state">Migração concluída</span></p>
-            <p class="job__count"><b class="job__n">23</b> de 23 caixas</p>
-            <span class="job__bar"><i class="job__fill"></i></span>
-            <p class="job__note">escritorio-exemplo.com.br · sem parada</p>
+          <div class="flow__node flow__node--shield" style="--d:12">
+            <span class="flow__node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 9.5"/></svg></span>
+            <span class="flow__node-label">Segurança e licenças</span>
           </div>
 
-          <div class="toast">
-            <p class="toast__app"><i class="toast__tile"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 5.5 4.5h9l2 6.5V15.5h-13z"/><path d="M3.5 11h4l1 2h3l1-2h4"/></svg></i>Outlook<time>agora</time></p>
-            <div class="toast__body">
-              <span class="av av--amber toast__av">CT</span>
-              <p><b class="toast__from">Contabilidade</b><span class="toast__subject">Balancete de agosto pronto</span></p>
-            </div>
+          <div class="flow__node flow__node--cloud" style="--d:9">
+            <span class="flow__node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10.5a3.5 3.5 0 0 0 .6-6.95A5 5 0 0 0 8.2 9.1 4 4 0 0 0 7 18z"/></svg></span>
+            <span class="flow__node-label">Microsoft 365</span>
           </div>
 
-          <span class="cursor">
-            <svg viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v17.5l4.6-4.4 3 6.6 3-1.4-3-6.4H15z" fill="#fff" stroke="#16181d" stroke-width="1.2" stroke-linejoin="round"/></svg>
-          </span>
+          <div class="flow__node flow__node--site" style="--d:11">
+            <span class="flow__node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.2 3.3 5 3.3 8s-1.1 5.8-3.3 8c-2.2-2.2-3.3-5-3.3-8S9.8 6.2 12 4Z"/></svg></span>
+            <span class="flow__node-label">Sites e lojas virtuais</span>
+          </div>
+
+          <div class="flow__hub" style="--d:4">
+            <span class="flow__hub-ring"></span>
+            <svg class="flow__hub-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9.6a1 1 0 0 1 .45-.83l7-4.67a1 1 0 0 1 1.1 0l7 4.67a1 1 0 0 1 .45.83V20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 9.5h1M13.5 9.5h1M9.5 12.5h1M13.5 12.5h1" stroke="#56d6e2" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="flow__hub-label">Sua empresa</span>
+          </div>
+
+          <div class="flow__chip flow__chip--a" style="--d:6">SPF · DKIM · DMARC configurados</div>
+          <div class="flow__chip flow__chip--b" style="--d:7">MFA ativo para toda a equipe</div>
+          <div class="flow__chip flow__chip--c" style="--d:5">Migração sem parar a empresa</div>
+
+        </div>
         </div>
       </figure>
     </div>
@@ -256,6 +173,116 @@
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track"><ul><li>Exchange Online</li><li>Outlook</li><li>Teams</li><li>SharePoint</li><li>OneDrive</li><li>Entra ID</li><li>Intune</li><li>Defender</li><li>Power BI</li><li>SPF, DKIM e DMARC</li><li>Acesso condicional</li><li>Licenciamento</li><li>Sites institucionais</li><li>Lojas virtuais</li><li>Domínios e DNS</li></ul><ul><li>Exchange Online</li><li>Outlook</li><li>Teams</li><li>SharePoint</li><li>OneDrive</li><li>Entra ID</li><li>Intune</li><li>Defender</li><li>Power BI</li><li>SPF, DKIM e DMARC</li><li>Acesso condicional</li><li>Licenciamento</li><li>Sites institucionais</li><li>Lojas virtuais</li><li>Domínios e DNS</li></ul></div>
   </div>
+
+  <section class="section" id="ao-vivo">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__label">Em tempo real</p>
+        <div>
+          <h2>Enquanto sua equipe trabalha, a gente cuida do resto</h2>
+        </div>
+      </div>
+
+      <figure class="device-demo" aria-label="Ilustração: mensagens no Teams, e-mails no Outlook e um arquivo sincronizando no OneDrive, atualizando ao vivo">
+        <div class="device-demo__stage">
+          <div class="device-demo__canvas" aria-hidden="true">
+            <div class="device-demo__floor"></div>
+
+            <div class="device-demo__tablet">
+              <div class="device-demo__bezel">
+                <div class="device-demo__screen dd-app--teams">
+                  <div class="dd-app__bar dd-app__bar--teams">
+                    <svg class="dd-app__logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="9" r="5.3" fill="#fff" fill-opacity=".95"/><circle cx="16.3" cy="11.2" r="4" fill="#fff" fill-opacity=".65"/><rect x="5.3" y="12.6" width="8.4" height="7.4" rx="2" fill="#fff"/></svg>
+                    <span class="dd-app__title">Equipe Tenant Flow</span>
+                    <span class="dd-app__search" aria-hidden="true"></span>
+                  </div>
+                  <div class="dd-app__tabs">
+                    <span class="dd-app__tab">Conversas</span>
+                    <span class="dd-app__tab is-active">Contatos</span>
+                  </div>
+                  <ul class="dd-app__list dd-app__list--contacts">
+                    <li class="dd-contact">
+                      <span class="dd-contact__avatar-wrap">
+                        <span class="dd-contact__avatar">AT</span>
+                        <span class="dd-contact__presence is-available"></span>
+                      </span>
+                      <span class="dd-contact__body">
+                        <span class="dd-contact__name">Ana · TI</span>
+                        <span class="dd-contact__status">Disponível</span>
+                      </span>
+                    </li>
+                    <li class="dd-contact">
+                      <span class="dd-contact__avatar-wrap">
+                        <span class="dd-contact__avatar">CS</span>
+                        <span class="dd-contact__presence is-available" id="dd-live-dot"></span>
+                      </span>
+                      <span class="dd-contact__body">
+                        <span class="dd-contact__name">Camila · Segurança</span>
+                        <span class="dd-contact__status" id="dd-live-status">Disponível</span>
+                      </span>
+                    </li>
+                    <li class="dd-contact">
+                      <span class="dd-contact__avatar-wrap">
+                        <span class="dd-contact__avatar">RS</span>
+                        <span class="dd-contact__presence is-busy"></span>
+                      </span>
+                      <span class="dd-contact__body">
+                        <span class="dd-contact__name">Rodrigo · Suporte</span>
+                        <span class="dd-contact__status">Ocupado</span>
+                      </span>
+                    </li>
+                    <li class="dd-contact">
+                      <span class="dd-contact__avatar-wrap">
+                        <span class="dd-contact__avatar">PI</span>
+                        <span class="dd-contact__presence is-away"></span>
+                      </span>
+                      <span class="dd-contact__body">
+                        <span class="dd-contact__name">Pedro · Infra</span>
+                        <span class="dd-contact__status">Ausente</span>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="device-demo__phone">
+              <div class="device-demo__bezel device-demo__bezel--phone">
+                <div class="device-demo__notch"></div>
+                <div class="device-demo__screen dd-app--outlook">
+                  <div class="dd-app__bar dd-app__bar--outlook">
+                    <svg class="dd-app__logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#fff" fill-opacity=".95"/><path d="m4.5 6.5 7.5 6 7.5-6" fill="none" stroke="#0a53a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="dd-app__title">Caixa de entrada</span>
+                    <span class="dd-app__search" aria-hidden="true"></span>
+                  </div>
+                  <div class="dd-app__tabs">
+                    <span class="dd-app__tab is-active">Focada</span>
+                    <span class="dd-app__tab">Outras</span>
+                  </div>
+                  <ul class="dd-app__list" id="dd-mail-list"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="device-demo__toast">
+              <span class="dd-toast__icon">⟳</span>
+              <span class="dd-toast__body"><strong>OneDrive</strong><span class="dd-toast__text" id="dd-onedrive-text">relatorio.pdf sincronizado</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-demo__apps" aria-hidden="true">
+          <span class="dd-mini dd-mini--teams" title="Teams"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="9" r="5.3" fill="#fff" fill-opacity=".95"/><circle cx="16.3" cy="11.2" r="4" fill="#fff" fill-opacity=".65"/><rect x="5.3" y="12.6" width="8.4" height="7.4" rx="2" fill="#fff"/></svg></span>
+          <span class="dd-mini dd-mini--outlook" title="Outlook"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#fff" fill-opacity=".95"/><path d="m4.5 6.5 7.5 6 7.5-6" fill="none" stroke="#0a53a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="dd-mini dd-mini--onedrive" title="OneDrive"><svg viewBox="0 0 24 24"><path d="M8 17a4 4 0 0 1-.7-7.94 5 5 0 0 1 9.6-1.9A3.75 3.75 0 0 1 17.2 17z" fill="#fff"/></svg></span>
+          <span class="dd-mini dd-mini--sharepoint" title="SharePoint"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="4" fill="#fff" fill-opacity=".9"/><circle cx="15.5" cy="12.5" r="4.8" fill="#fff" fill-opacity=".65"/><circle cx="9.5" cy="17" r="3.2" fill="#fff"/></svg></span>
+          <span class="dd-mini dd-mini--excel" title="Excel"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 9.5h16M4 14.5h16M9.3 4.5v15M14.7 4.5v15" stroke="#fff" stroke-width="1.2" opacity=".85"/></svg></span>
+          <span class="dd-mini dd-mini--word" title="Word"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.6" fill="#fff" fill-opacity=".95"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h6" stroke="#2b579a" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        </div>
+        <p class="device-demo__caption">Cuidamos das licenças e da segurança de todo o Microsoft 365 — Teams, Outlook, OneDrive, SharePoint, Excel, Word e mais.</p>
+      </figure>
+    </div>
+  </section>
 
   <section class="section" id="servicos">
     <div class="container">
@@ -343,16 +370,8 @@
           <p class="stack__items">Google Workspace, Zimbra, cPanel, Locaweb, HostGator e Exchange local</p>
         </div>
         <div>
-          <p class="stack__title">Armazenamento</p>
-          <p class="stack__items">OneDrive, Google Drive e Dropbox</p>
-        </div>
-        <div>
-          <p class="stack__title">Sites e lojas virtuais</p>
-          <p class="stack__items">WordPress, WooCommerce, Nuvemshop e sites sob medida</p>
-        </div>
-        <div>
-          <p class="stack__title">Domínios</p>
-          <p class="stack__items">.com.br, .com e .pt, DNS e certificados de segurança</p>
+          <p class="stack__title">Sites, lojas e domínios</p>
+          <p class="stack__items">WordPress, WooCommerce, Nuvemshop, .com.br/.com/.pt, DNS e SSL</p>
         </div>
         <div>
           <p class="stack__title">Marketing</p>
@@ -375,8 +394,8 @@
       <div class="dx">
         <div class="dx__copy">
           <h3 class="dx__title">A auditoria que devolve dinheiro e fecha a brecha</h3>
-          <p>Fazemos o levantamento completo das licenças do Microsoft 365: quantas estão contratadas, quantas em uso e quantas ainda pertencem a quem já saiu. O resultado é corte de custo imediato, sem afetar quem trabalha.</p>
-          <p>Depois, colocamos um processo no lugar do improviso: quando alguém entra, o acesso já está pronto no primeiro dia. Quando alguém sai, é revogado na hora — sem depender de alguém lembrar de avisar a TI.</p>
+          <p>Fazemos o levantamento completo das licenças do Microsoft 365: quantas estão contratadas, quantas em uso e quantas ainda pertencem a quem já saiu.</p>
+          <details class="service__more"><summary>Como funciona o processo depois</summary><p>Colocamos um processo no lugar do improviso: quando alguém entra, o acesso já está pronto no primeiro dia. Quando alguém sai, é revogado na hora — sem depender de alguém lembrar de avisar a TI.</p></details>
         </div>
         <figure class="report" aria-label="Exemplo de auditoria de licenças e acessos">
           <div class="report__head">
@@ -397,11 +416,6 @@
               <dt>Ex-funcionários com acesso</dt>
               <dd>3 contas ainda ativas após a saída</dd>
               <span class="status status--bad">Revogar</span>
-            </div>
-            <div class="report__row">
-              <dt>Tempo médio de liberação</dt>
-              <dd>2,5 dias para o acesso completo</dd>
-              <span class="status status--warn">Ajustar</span>
             </div>
             <div class="report__row">
               <dt>Economia identificada</dt>
@@ -464,8 +478,8 @@
       <div class="dx">
         <div class="dx__copy">
           <h3 class="dx__title">O que você recebe no diagnóstico</h3>
-          <p>Um relatório curto, em linguagem direta, com o estado do seu Microsoft 365 e as correções em ordem de prioridade. Cada item diz o que está errado, o risco que traz e quanto custa arrumar.</p>
-          <p>Ele é seu, mesmo que você decida não contratar nada depois.</p>
+          <p>Um relatório curto, em linguagem direta, com o estado do seu Microsoft 365 e as correções em ordem de prioridade.</p>
+          <details class="service__more"><summary>O que cada item do relatório mostra</summary><p>Cada item diz o que está errado, o risco que traz e quanto custa arrumar. O relatório é seu, mesmo que você decida não contratar nada depois.</p></details>
         </div>
         <figure class="report" aria-label="Exemplo de relatório entregue no diagnóstico">
           <div class="report__head">
@@ -491,16 +505,6 @@
               <dt>Política DMARC</dt>
               <dd>p=none, só monitora</dd>
               <span class="status status--warn">Ajustar</span>
-            </div>
-            <div class="report__row">
-              <dt>Autenticação em duas etapas</dt>
-              <dd>ativa para 7 de 23 usuários</dd>
-              <span class="status status--warn">Ajustar</span>
-            </div>
-            <div class="report__row">
-              <dt>Licenças</dt>
-              <dd>23 contratadas, 18 em uso</dd>
-              <span class="status status--warn">Revisar</span>
             </div>
           </dl>
           <figcaption class="report__foot">
@@ -607,36 +611,7 @@
     </div>
   </section>
 
-  <section class="section" id="blog">
-    <div class="container">
-      <div class="section-head">
-        <p class="section-head__label">Blog</p>
-        <div>
-          <h2>Guias escritos a partir dos chamados que atendemos.</h2>
-        </div>
-      </div>
-      <div class="posts">
-        <article class="post">
-          <p class="post__meta"><time datetime="2026-09-02">2 de setembro de 2026</time><span>10 min de leitura</span></p>
-          <h3 class="post__title"><a href="/blog/email-caindo-no-spam-spf-dkim-dmarc/">Por que o e-mail da sua empresa cai no spam (SPF, DKIM e DMARC)</a></h3>
-          <p class="post__excerpt">Os três registros que dizem ao mundo que o seu e-mail é legítimo e a sequência segura para arrumar o domínio.</p>
-        </article>
-        <article class="post">
-          <p class="post__meta"><time datetime="2026-08-26">26 de agosto de 2026</time><span>8 min de leitura</span></p>
-          <h3 class="post__title"><a href="/blog/quanto-custa-microsoft-365-para-empresas/">Quanto custa o Microsoft 365 para empresas (e onde o dinheiro escapa)</a></h3>
-          <p class="post__excerpt">A diferença entre os planos e como uma revisão de licenças costuma devolver dinheiro ao caixa todo mês.</p>
-        </article>
-        <article class="post">
-          <p class="post__meta"><time datetime="2026-08-12">12 de agosto de 2026</time><span>9 min de leitura</span></p>
-          <h3 class="post__title"><a href="/blog/migrar-google-workspace-para-microsoft-365/">Como migrar do Google Workspace para o Microsoft 365 sem perder e-mail</a></h3>
-          <p class="post__excerpt">O que acontece em cada etapa, quanto tempo leva de verdade e os erros que transformam a migração em uma semana perdida.</p>
-        </article>
-      </div>
-      <p class="mt-lg"><a class="link-arrow" href="/blog/">Ver todos os artigos</a></p>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="faq">
+  <section class="section" id="faq">
     <div class="container">
       <div class="section-head">
         <p class="section-head__label">Perguntas frequentes</p>
@@ -672,7 +647,7 @@
         </details>
         <details>
           <summary>Vocês atendem empresas de outras cidades e de Portugal?</summary>
-          <p>Sim. Administração de Microsoft 365, Exchange Online, SharePoint e Teams é remota por natureza, porque o ambiente já está na nuvem. Atendemos empresas em todo o Brasil e também em Portugal, por chamada de vídeo, e-mail e acesso remoto de alta qualidade, sempre com a sua autorização.</p>
+          <p>Sim, veja como funciona o <a href="/#atendimento">atendimento remoto</a>.</p>
         </details>
       </div>
     </div>
@@ -763,11 +738,10 @@
     <div class="site-footer__grid">
       <div class="site-footer__about">
         <a class="brand" href="/">
-          <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#2f8a9e" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#2f8a9e"/></svg>
+          <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg>
           <span class="brand__name">Tenant Flow</span>
         </a>
         <p>Microsoft 365, e-mail corporativo e infraestrutura de TI para empresas que não podem parar. Também fazemos sites, lojas virtuais e gestão de anúncios.</p>
-        <p class="site-footer__reach"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg> Atendimento remoto no Brasil e em Portugal</p>
         <p class="site-footer__audience">Atendemos escritórios de contabilidade, escritórios de advocacia e empresas do setor financeiro.</p>
       </div>
 
