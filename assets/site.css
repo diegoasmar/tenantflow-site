@@ -702,9 +702,14 @@ code {
   height: 1.75rem;
 }
 
+.brand {
+  min-width: 0;
+}
+
 .brand__stack {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1;
 }
 
@@ -717,6 +722,10 @@ code {
 
 .brand__tagline {
   margin-top: 0.05rem;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-family: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
   font-size: 1.15rem;
   font-weight: 600;
@@ -727,7 +736,7 @@ code {
 
 @media (max-width: 26rem) {
   .brand__tagline {
-    display: none;
+    font-size: 0.95rem;
   }
 }
 
@@ -880,6 +889,7 @@ code {
 
 .menu-toggle {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.5rem;
   margin-left: auto;
