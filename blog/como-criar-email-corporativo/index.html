@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como criar e-mail corporativo para a sua empresa (passo a passo)</title>
+  <meta name="description" content="Guia prático para criar e-mail corporativo no seu domínio: domínio, provedor, DNS (MX, SPF, DKIM, DMARC), custos e os erros que mais travam o processo.">
+  <link rel="canonical" href="https://tenantflow.com.br/blog/como-criar-email-corporativo/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f6f4ef">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tenant Flow">
+  <meta property="og:title" content="Como criar e-mail corporativo para a sua empresa (passo a passo)">
+  <meta property="og:description" content="Guia prático para criar e-mail corporativo no seu domínio: domínio, provedor, DNS (MX, SPF, DKIM, DMARC), custos e os erros que mais travam o processo.">
+  <meta property="og:url" content="https://tenantflow.com.br/blog/como-criar-email-corporativo/">
+  <meta property="og:image" content="https://tenantflow.com.br/assets/og-tenant-flow.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261216a">
+  <script src="/assets/site.js?v=20261216a" defer></script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://tenantflow.com.br/#organization","name":"Tenant Flow","url":"https://tenantflow.com.br/","email":"contato@tenantflow.com.br","logo":{"@type":"ImageObject","url":"https://tenantflow.com.br/assets/logo-tenant-flow.png","width":512,"height":512},"description":"Empresa de TI para pequenas e médias empresas: Microsoft 365, e-mail corporativo, segurança, sites, lojas virtuais, administração de domínios e gestão de anúncios.","areaServed":[{"@type":"Country","name":"Brasil"},{"@type":"Country","name":"Portugal"}],"knowsAbout":["Microsoft 365","Exchange Online","SharePoint Online","Microsoft Teams","OneDrive","Segurança da informação","Licenciamento Microsoft","Criação de sites","Lojas virtuais","Registro e administração de domínios","DNS","Google Ads","Meta Ads"],"contactPoint":[{"@type":"ContactPoint","contactType":"vendas","email":"contato@tenantflow.com.br","availableLanguage":["Portuguese"],"areaServed":["BR","PT"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://tenantflow.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tenantflow.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Como criar e-mail corporativo para a sua empresa","item":"https://tenantflow.com.br/blog/como-criar-email-corporativo/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tenantflow.com.br/blog/como-criar-email-corporativo/#article","headline":"Como criar e-mail corporativo para a sua empresa (passo a passo)","description":"Guia prático para criar e-mail corporativo no seu domínio: domínio, provedor, DNS (MX, SPF, DKIM, DMARC), custos e os erros que mais travam o processo.","inLanguage":"pt-BR","url":"https://tenantflow.com.br/blog/como-criar-email-corporativo/","mainEntityOfPage":{"@type":"WebPage","@id":"https://tenantflow.com.br/blog/como-criar-email-corporativo/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Tenant Flow","url":"https://tenantflow.com.br/"},"publisher":{"@id":"https://tenantflow.com.br/#organization"},"articleSection":"E-mail corporativo","image":"https://tenantflow.com.br/assets/og-tenant-flow.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://tenantflow.com.br/blog/como-criar-email-corporativo/#faq","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"Preciso ter um site para ter e-mail corporativo?","acceptedAnswer":{"@type":"Answer","text":"Não. O que o e-mail corporativo exige é um domínio registrado (algo.com.br, algo.com ou algo.pt) e um provedor de e-mail configurado nesse domínio. O site é opcional e pode vir depois, ou nunca — muitas empresas usam só o domínio para e-mail."}},{"@type":"Question","name":"Dá para ter e-mail corporativo de graça?","acceptedAnswer":{"@type":"Answer","text":"Existem opções gratuitas limitadas (algumas hospedagens dão caixas de e-mail básicas junto do plano), mas elas costumam ter pouco espaço, sem apps móveis de verdade, sem compartilhamento de agenda e com entregabilidade pior. Para uma empresa que depende do e-mail para fechar negócio, o custo de um provedor como Microsoft 365 ou Google Workspace é pequeno perto do risco de um e-mail que não chega ou que passa a impressão errada."}},{"@type":"Question","name":"Quanto tempo leva para o e-mail corporativo ficar pronto?","acceptedAnswer":{"@type":"Answer","text":"Registrar o domínio e criar as caixas leva minutos. A parte que exige cuidado é a propagação do DNS, que pode levar de alguns minutos a 48 horas, e por isso o corte do e-mail antigo para o novo deve ser planejado fora do horário comercial, não feito às pressas no meio do expediente."}},{"@type":"Question","name":"Posso manter meu Gmail pessoal e ter e-mail corporativo também?","acceptedAnswer":{"@type":"Answer","text":"Sim, são coisas independentes. O e-mail corporativo usa o seu domínio (voce@suaempresa.com.br) e o pessoal continua existindo à parte. É comum, inclusive, configurar o encaminhamento ou os dois juntos no mesmo celular."}},{"@type":"Question","name":"Preciso saber mexer em DNS para fazer isso sozinho?","acceptedAnswer":{"@type":"Answer","text":"Para o básico, os provedores têm assistentes guiados. O risco aparece quando o domínio já tem outros serviços apontados no DNS (site, sistema de nota fiscal, outra ferramenta de e-mail): um registro MX ou SPF trocado na hora errada derruba e-mail ou site que já estavam funcionando. Nesse cenário vale ter alguém olhando antes de salvar a alteração."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="notice">
+  <div class="container notice__inner">
+    <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg>
+    <p>Atendimento remoto em todo o Brasil e também para empresas em Portugal. <a href="/#atendimento">Como funciona</a></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Tenant Flow, página inicial">
+      <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#2f80ed" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#2f80ed"/></svg>
+      <span class="brand__stack">
+        <span class="brand__name">Tenant Flow</span>
+        <span class="brand__tagline" aria-hidden="true">Sua empresa de TI na nuvem</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li class="nav__item--menu">
+          <a class="nav__link" href="/#servicos">Serviços</a>
+          <div class="nav__panel">
+              <a href="/migracao-microsoft-365/"><strong>Migração para Microsoft 365</strong><span>Google Workspace, Zimbra ou servidor próprio</span></a>
+              <a href="/suporte-exchange-online/"><strong>Suporte Exchange Online</strong><span>E-mail corporativo e entregabilidade</span></a>
+              <a href="/sharepoint-e-teams/"><strong>SharePoint e Teams</strong><span>Arquivos, permissões e colaboração</span></a>
+              <a href="/seguranca-e-licenciamento-microsoft-365/"><strong>Segurança e licenças</strong><span>MFA, acesso condicional e custos</span></a>
+              <a href="/sites-e-lojas-virtuais/"><strong>Sites, lojas e domínios</strong><span>Site institucional, e-commerce e DNS</span></a>
+          </div>
+        </li>
+        <li><a class="nav__link" href="/#processo">Como trabalhamos</a></li>
+        <li><a class="nav__link" href="/#precos">Preços</a></li>
+        <li><a class="nav__link" href="/blog/" aria-current="page">Blog</a></li>
+      </ul>
+    </nav>
+
+    <a class="nav__client" href="/suporte/">Área do cliente</a>
+
+    <div class="site-header__cta">
+      <a class="button" href="/#contato">Agendar diagnóstico</a>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+  </div>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+    <div class="container mobile-menu__inner">
+      <a href="/migracao-microsoft-365/">Migração para Microsoft 365</a>
+      <a href="/suporte-exchange-online/">Suporte Exchange Online</a>
+      <a href="/sharepoint-e-teams/">SharePoint e Teams</a>
+      <a href="/seguranca-e-licenciamento-microsoft-365/">Segurança e licenças</a>
+      <a href="/sites-e-lojas-virtuais/">Sites, lojas e domínios</a>
+      <a href="/#processo">Como trabalhamos</a>
+      <a href="/#precos">Preços</a>
+      <a href="/blog/">Blog</a>
+      <a class="mobile-menu__client" href="/suporte/">Área do cliente</a>
+      <a class="button button--block" href="/#contato">Agendar diagnóstico</a>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo">
+<article>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Como criar e-mail corporativo para a sua empresa</li></ol></nav>
+      <p class="report__kicker">E-mail corporativo</p>
+      <h1>Como criar e-mail corporativo para a sua empresa</h1>
+      <p class="lead">Domínio, provedor, DNS e os erros que mais travam quem tenta fazer isso sozinho pela primeira vez — na ordem certa, sem parar o que já funciona.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container article-layout">
+      <aside class="article-aside">
+        <div class="article-aside__box">
+          <p><strong>E-mail corporativo</strong></p>
+          <p>Publicado em <time datetime="2026-12-16">16 de dezembro de 2026</time></p>
+          <p>9 min de leitura</p>
+          <p class="mt-lg"><a class="link-arrow" href="/#contato">Diagnóstico gratuito</a></p>
+        </div>
+      </aside>
+      <div class="prose">
+<p>"Vou criar um e-mail da empresa" parece simples até a pessoa abrir o painel da hospedagem e ver siglas como MX, SPF e DKIM. A maior parte da confusão vem de misturar duas coisas que são independentes: o <strong>domínio</strong> (o endereço, como suaempresa.com.br) e o <strong>provedor de e-mail</strong> (quem efetivamente entrega, guarda e sincroniza as mensagens). Depois de separar isso, o processo é direto.</p>
+<h2>Por que e-mail corporativo (e não Gmail ou Hotmail pessoal)</h2>
+<p>Um endereço <em>voce@suaempresa.com.br</em> passa confiança que um <em>suaempresa2026@gmail.com</em> não passa — e isso não é só estética. Fornecedores, bancos e até filtros de spam tratam domínio próprio como sinal de empresa estabelecida. Além disso, o e-mail corporativo fica no nome da empresa: se a pessoa que usava a conta sair, o acesso e o histórico ficam com você, não vão embora com ela.</p>
+<h2>As duas peças: domínio e provedor</h2>
+<p>O domínio você registra uma vez, num registrador (Registro.br para .com.br, ou um registrador internacional para .com e outras extensões). O provedor de e-mail é o serviço que vai efetivamente enviar e receber as mensagens nesse domínio — ele é contratado à parte e apontado para o domínio via DNS.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Provedor</th><th>Pontos fortes</th><th>Quando faz sentido</th></tr></thead>
+<tbody>
+<tr><td>Microsoft 365 (Exchange Online)</td><td>Outlook, Word, Excel e Teams inclusos; melhor integração com quem já usa Windows e Office</td><td>Empresa que já usa ou vai usar o pacote Office no dia a dia</td></tr>
+<tr><td>Google Workspace</td><td>Gmail, Drive e Agenda; interface mais simples para quem nunca usou e-mail corporativo</td><td>Equipes pequenas, mais familiarizadas com o ecossistema Google</td></tr>
+<tr><td>E-mail da hospedagem</td><td>Custo baixo, às vezes incluso no plano do site</td><td>Volume muito baixo de mensagens, sem exigência de apps móveis completos</td></tr>
+</tbody>
+</table></div>
+<p>Não existe opção "errada" em tese, mas a escolha erra quando ignora o que a equipe já usa no dia a dia. Trocar de ecossistema depois custa tempo de adaptação que o planejamento inicial evita.</p>
+<h2>Passo a passo para criar o e-mail corporativo</h2>
+<ol>
+<li><strong>Registre o domínio</strong>, se ainda não tiver um. Use o nome da empresa, não o nome de uma pessoa, e registre no nome da empresa (CNPJ), não no CPF de quem está configurando.</li>
+<li><strong>Escolha o provedor</strong> com base na tabela acima e contrate o plano para o número de pessoas que vão usar e-mail.</li>
+<li><strong>Aponte o MX do domínio</strong> para o provedor escolhido. É esse registro que diz "mensagens para este domínio chegam aqui".</li>
+<li><strong>Configure SPF, DKIM e DMARC</strong> assim que o MX estiver apontado — sem eles, uma parte relevante dos seus e-mails cai no spam de quem recebe. Veja o passo a passo completo em <a href="/blog/email-caindo-no-spam-spf-dkim-dmarc/">por que o e-mail cai no spam</a>.</li>
+<li><strong>Crie as caixas de uma por uma</strong>, com o padrão de nome que a empresa vai manter (nome.sobrenome@, ou primeironome@, por exemplo) — escolha um padrão e mantenha para todo mundo.</li>
+<li><strong>Configure nos aparelhos</strong>: celular, notebook, e qualquer sistema que precise enviar e-mail em nome do domínio (ERP, sistema de nota fiscal, formulário do site).</li>
+<li><strong>Se já existia e-mail em outro lugar</strong>, migre o histórico antes de desligar o antigo, e faça o corte final fora do horário comercial.</li>
+</ol>
+<h2>Erros que mais travam o processo</h2>
+<ul>
+<li><strong>Registrar o domínio no nome errado.</strong> Domínio no CPF de um funcionário ou de uma agência terceirizada é a dor de cabeça mais comum quando essa pessoa sai da empresa.</li>
+<li><strong>Trocar o MX antes de configurar as caixas no novo provedor.</strong> O e-mail para de chegar em algum lugar durante a janela entre uma coisa e outra.</li>
+<li><strong>Esquecer sistemas que enviam e-mail.</strong> ERP, sistema de nota fiscal e formulário do site também precisam estar autorizados no SPF, ou o envio deles passa a cair no spam depois da troca.</li>
+<li><strong>Mexer no DNS de produção sem backup dos registros atuais.</strong> Se o domínio já tem site, apagar ou sobrescrever um registro por engano derruba o que já funcionava.</li>
+</ul>
+<h2>Quanto custa</h2>
+<p>O domínio custa pouco por ano (na faixa de dezenas de reais para .com.br). O provedor de e-mail é cobrado por caixa, por mês — o valor varia pelo plano escolhido e pelos recursos inclusos (espaço, aplicativos de escritório, segurança adicional). Para uma comparação detalhada dos planos do Microsoft 365, veja <a href="/blog/quanto-custa-microsoft-365-para-empresas/">quanto custa o Microsoft 365 para empresas</a>.</p>
+<h2>Resumo</h2>
+<p>Criar e-mail corporativo é registrar um domínio, contratar um provedor, apontar o MX, configurar SPF/DKIM/DMARC e criar as caixas — nessa ordem. A parte técnica é pequena; o risco está em mexer num domínio que já tem outras coisas dependendo dele. Se o domínio da sua empresa já tem site, sistema ou e-mail antigo rodando, vale ter alguém olhando antes de qualquer alteração de DNS.</p>
+<p>A Tenant Flow configura o e-mail corporativo do zero ou organiza o que já existe, com <a href="/suporte-exchange-online/">suporte e administração de Exchange Online</a> contínuo depois que tudo estiver no ar.</p>
+      </div>
+    </div>
+  </section>
+</article>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__label">Perguntas frequentes</p>
+        <div>
+          <h2>Perguntas frequentes</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="faq">
+          <details>
+            <summary>Preciso ter um site para ter e-mail corporativo?</summary>
+            <p>Não. O que o e-mail corporativo exige é um domínio registrado (algo.com.br, algo.com ou algo.pt) e um provedor de e-mail configurado nesse domínio. O site é opcional e pode vir depois, ou nunca — muitas empresas usam só o domínio para e-mail.</p>
+          </details>
+          <details>
+            <summary>Dá para ter e-mail corporativo de graça?</summary>
+            <p>Existem opções gratuitas limitadas (algumas hospedagens dão caixas de e-mail básicas junto do plano), mas elas costumam ter pouco espaço, sem apps móveis de verdade, sem compartilhamento de agenda e com entregabilidade pior. Para uma empresa que depende do e-mail para fechar negócio, o custo de um provedor como Microsoft 365 ou Google Workspace é pequeno perto do risco de um e-mail que não chega ou que passa a impressão errada.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva para o e-mail corporativo ficar pronto?</summary>
+            <p>Registrar o domínio e criar as caixas leva minutos. A parte que exige cuidado é a propagação do DNS, que pode levar de alguns minutos a 48 horas, e por isso o corte do e-mail antigo para o novo deve ser planejado fora do horário comercial, não feito às pressas no meio do expediente.</p>
+          </details>
+          <details>
+            <summary>Posso manter meu Gmail pessoal e ter e-mail corporativo também?</summary>
+            <p>Sim, são coisas independentes. O e-mail corporativo usa o seu domínio (voce@suaempresa.com.br) e o pessoal continua existindo à parte. É comum, inclusive, configurar o encaminhamento ou os dois juntos no mesmo celular.</p>
+          </details>
+          <details>
+            <summary>Preciso saber mexer em DNS para fazer isso sozinho?</summary>
+            <p>Para o básico, os provedores têm assistentes guiados. O risco aparece quando o domínio já tem outros serviços apontados no DNS (site, sistema de nota fiscal, outra ferramenta de e-mail): um registro MX ou SPF trocado na hora errada derruba e-mail ou site que já estavam funcionando. Nesse cenário vale ter alguém olhando antes de salvar a alteração.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__label">Relacionados</p>
+        <div>
+          <h2>Leia também</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <nav class="related" aria-label="Leitura relacionada">
+          <a href="/blog/email-caindo-no-spam-spf-dkim-dmarc/">Por que o e-mail da sua empresa cai no spam</a>
+          <a href="/blog/quanto-custa-microsoft-365-para-empresas/">Quanto custa o Microsoft 365 para empresas</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <div>
+        <h2>Quer o e-mail corporativo configurado sem risco para o que já funciona?</h2>
+        <p>A Tenant Flow faz o diagnóstico técnico gratuito e cuida da configuração do domínio, DNS e provedor do início ao fim.</p>
+      </div>
+      <a class="button" href="/#contato">Agendar diagnóstico gratuito</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="/">
+          <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#2f80ed" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#2f80ed"/></svg>
+          <span class="brand__name">Tenant Flow</span>
+        </a>
+        <p>Microsoft 365, e-mail corporativo e infraestrutura de TI para empresas que não podem parar. Também fazemos sites, lojas virtuais e gestão de anúncios.</p>
+        <p class="site-footer__reach"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg> Atendimento remoto no Brasil e em Portugal</p>
+      </div>
+
+      <div>
+        <p class="site-footer__title">Serviços</p>
+        <ul class="site-footer__links">
+          <li><a href="/migracao-microsoft-365/">Migração para Microsoft 365</a></li>
+          <li><a href="/suporte-exchange-online/">Suporte Exchange Online</a></li>
+          <li><a href="/sharepoint-e-teams/">SharePoint e Teams</a></li>
+          <li><a href="/seguranca-e-licenciamento-microsoft-365/">Segurança e licenças</a></li>
+          <li><a href="/sites-e-lojas-virtuais/">Sites, lojas e domínios</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__title">Conteúdo</p>
+        <ul class="site-footer__links">
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/blog/como-criar-email-corporativo/">Como criar e-mail corporativo</a></li>
+          <li><a href="/blog/migrar-google-workspace-para-microsoft-365/">Migrar do Google Workspace</a></li>
+          <li><a href="/blog/quanto-custa-microsoft-365-para-empresas/">Quanto custa o Microsoft 365</a></li>
+          <li><a href="/blog/email-caindo-no-spam-spf-dkim-dmarc/">E-mail caindo no spam</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__title">Empresa</p>
+        <ul class="site-footer__links">
+          <li><a href="/#processo">Como trabalhamos</a></li>
+          <li><a href="/#precos">Preços</a></li>
+          <li><a href="/#faq">Perguntas frequentes</a></li>
+          <li><a href="mailto:contato@tenantflow.com.br">contato@tenantflow.com.br</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>A Tenant Flow é uma empresa de TI independente. Não somos a Microsoft, o Google ou a Meta, nem somos afiliados ou patrocinados por essas empresas — os nomes de produtos citados servem apenas para indicar compatibilidade. Nossa equipe de atendimento conta com um técnico certificado nessas tecnologias.</p>
+      <p>© 2026 Tenant Flow · <a href="/seguranca-e-privacidade.html">Segurança e privacidade</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
