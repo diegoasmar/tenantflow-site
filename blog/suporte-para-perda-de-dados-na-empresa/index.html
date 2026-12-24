@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suporte para perda de dados na empresa: como evitar e o que fazer | Tenant Flow</title>
+  <meta name="description" content="O que mais causa perda de dados na empresa, como o backup no Microsoft 365 evita a maior parte dos casos e os passos para recuperar arquivos e e-mails quando já aconteceu.">
+  <link rel="canonical" href="https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f6f4ef">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tenant Flow">
+  <meta property="og:title" content="Suporte para perda de dados na empresa: como evitar e o que fazer | Tenant Flow">
+  <meta property="og:description" content="O que mais causa perda de dados na empresa, como o backup no Microsoft 365 evita a maior parte dos casos e os passos para recuperar arquivos e e-mails quando já aconteceu.">
+  <meta property="og:url" content="https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/">
+  <meta property="og:image" content="https://tenantflow.com.br/assets/og-tenant-flow.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261224a">
+  <script src="/assets/site.js?v=20261224a" defer></script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://tenantflow.com.br/#organization","name":"Tenant Flow","url":"https://tenantflow.com.br/","email":"contato@tenantflow.com.br","logo":{"@type":"ImageObject","url":"https://tenantflow.com.br/assets/logo-tenant-flow.png","width":512,"height":512},"description":"Empresa de TI para pequenas e médias empresas: Microsoft 365, e-mail corporativo, segurança, sites, lojas virtuais, administração de domínios e gestão de anúncios.","areaServed":[{"@type":"Country","name":"Brasil"},{"@type":"City","name":"Campinas"},{"@type":"City","name":"São Paulo"},{"@type":"City","name":"Belo Horizonte"},{"@type":"City","name":"Rio de Janeiro"},{"@type":"Country","name":"Portugal"}],"knowsAbout":["Microsoft 365","Exchange Online","SharePoint Online","Microsoft Teams","OneDrive","Segurança da informação","Licenciamento Microsoft","Criação de sites","Lojas virtuais","Registro e administração de domínios","DNS","Google Ads","Meta Ads"],"contactPoint":[{"@type":"ContactPoint","contactType":"vendas","email":"contato@tenantflow.com.br","availableLanguage":["Portuguese"],"areaServed":["BR","PT"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://tenantflow.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tenantflow.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Suporte para perda de dados na empresa","item":"https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/#article","headline":"Suporte para perda de dados na empresa: como evitar e o que fazer","description":"O que mais causa perda de dados na empresa, como o backup no Microsoft 365 evita a maior parte dos casos e os passos para recuperar arquivos e e-mails quando já aconteceu.","inLanguage":"pt-BR","url":"https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/","mainEntityOfPage":{"@type":"WebPage","@id":"https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/"},"datePublished":"2026-12-24T09:00:00-03:00","dateModified":"2026-12-24T09:00:00-03:00","author":{"@type":"Organization","name":"Tenant Flow","url":"https://tenantflow.com.br/"},"publisher":{"@id":"https://tenantflow.com.br/#organization"},"articleSection":"Suporte de nuvem","image":"https://tenantflow.com.br/assets/og-tenant-flow.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://tenantflow.com.br/blog/suporte-para-perda-de-dados-na-empresa/#faq","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"O Microsoft 365 já faz backup automático dos meus arquivos?","acceptedAnswer":{"@type":"Answer","text":"O OneDrive e o SharePoint guardam versões anteriores de cada arquivo e mantêm uma lixeira por um período, o que cobre boa parte dos casos de exclusão ou substituição acidental. Isso não substitui uma política de backup com retenção definida e testada — é uma rede de proteção a mais, não a única."}},{"@type":"Question","name":"Consigo recuperar um e-mail apagado há meses?","acceptedAnswer":{"@type":"Answer","text":"Depende da política de retenção configurada no Exchange Online. Sem uma política definida, o prazo padrão de recuperação é mais curto do que a maioria dos gestores imagina. Por isso a retenção é um dos primeiros itens que revisamos num diagnóstico."}},{"@type":"Question","name":"Um ransomware pode afetar também os arquivos no OneDrive ou SharePoint?","acceptedAnswer":{"@type":"Answer","text":"Pode, se a sincronização replicar arquivos já criptografados pelo malware. O histórico de versões do OneDrive e do SharePoint costuma permitir reverter para uma versão anterior ao ataque, desde que o problema seja identificado antes do prazo de retenção expirar."}},{"@type":"Question","name":"O que fazer primeiro quando eu perceber que perdi dados importantes?","acceptedAnswer":{"@type":"Answer","text":"Parar de usar a conta ou o dispositivo afetado, para não sobrescrever o que ainda pode ser recuperado, e verificar a lixeira e o histórico de versões antes de qualquer outra ação. Se não resolver nesses dois lugares, o próximo passo é acionar o suporte para avaliar as opções de restauração no painel de administração."}},{"@type":"Question","name":"Minha empresa é pequena, ainda assim preciso de uma política de backup?","acceptedAnswer":{"@type":"Answer","text":"Sim — o tamanho da empresa não muda o tamanho do prejuízo de perder uma planilha financeira, um contrato ou o histórico de e-mails com um cliente. Empresas pequenas costumam ser as que mais sentem esse tipo de perda, porque não têm uma cópia alternativa guardada em outro lugar."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="notice">
+  <div class="container notice__inner">
+    <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg>
+    <p>Atendimento remoto em todo o Brasil e também para empresas em Portugal. <a href="/#atendimento">Como funciona</a></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Tenant Flow, página inicial">
+      <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg>
+      <span class="brand__stack">
+        <span class="brand__name">Tenant Flow</span>
+        <span class="brand__tagline" aria-hidden="true">Sua empresa de TI na nuvem</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li class="nav__item--menu">
+          <a class="nav__link" href="/#servicos">Serviços</a>
+          <div class="nav__panel">
+              <a href="/migracao-microsoft-365/"><strong>Migração para Microsoft 365</strong><span>Google Workspace, Zimbra ou servidor próprio</span></a>
+              <a href="/suporte-exchange-online/"><strong>Suporte Exchange Online</strong><span>E-mail corporativo e entregabilidade</span></a>
+              <a href="/sharepoint-e-teams/"><strong>SharePoint e Teams</strong><span>Arquivos, permissões e colaboração</span></a>
+              <a href="/seguranca-e-licenciamento-microsoft-365/"><strong>Segurança e licenças</strong><span>MFA, acesso condicional e custos</span></a>
+              <a href="/sites-e-lojas-virtuais/"><strong>Sites, lojas e domínios</strong><span>Site institucional, e-commerce e DNS</span></a>
+          </div>
+        </li>
+        <li><a class="nav__link" href="/#trabalhos">Trabalhos</a></li>
+        <li><a class="nav__link" href="/#processo">Como trabalhamos</a></li>
+        <li><a class="nav__link" href="/#precos">Preços</a></li>
+        <li><a class="nav__link" href="/blog/" aria-current="page">Blog</a></li>
+        <li><a class="nav__link" href="/#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <a class="nav__client" href="/suporte/">Área do cliente</a>
+
+    <div class="site-header__cta">
+      <a class="button" href="/#contato">Agendar diagnóstico</a>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+  </div>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+    <div class="container mobile-menu__inner">
+      <a href="/migracao-microsoft-365/">Migração para Microsoft 365</a>
+      <a href="/suporte-exchange-online/">Suporte Exchange Online</a>
+      <a href="/sharepoint-e-teams/">SharePoint e Teams</a>
+      <a href="/seguranca-e-licenciamento-microsoft-365/">Segurança e licenças</a>
+      <a href="/sites-e-lojas-virtuais/">Sites, lojas e domínios</a>
+      <a href="/#trabalhos">Trabalhos</a>
+      <a href="/#processo">Como trabalhamos</a>
+      <a href="/#precos">Preços</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#faq">Perguntas frequentes</a>
+      <a class="mobile-menu__client" href="/suporte/">Área do cliente</a>
+      <a class="button button--block" href="/#contato">Agendar diagnóstico</a>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo">
+<article>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Suporte para perda de dados na empresa</li></ol></nav>
+      <p class="report__kicker">Suporte de nuvem</p>
+      <h1>Suporte para perda de dados na empresa: como evitar e o que fazer quando já aconteceu</h1>
+      <p class="lead">Arquivo apagado por engano, planilha sobrescrita, notebook roubado ou uma conta invadida: a perda de dados quase sempre começa pequena. O que muda o desfecho é o que já estava configurado antes de acontecer.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container article-layout">
+      <aside class="article-aside">
+        <div class="article-aside__box">
+          <p><strong>Suporte de nuvem</strong></p>
+          <p>Publicado em <time datetime="2026-12-24">24 de dezembro de 2026</time></p>
+          <p>8 min de leitura</p>
+          <p class="mt-lg"><a class="link-arrow" href="/#contato">Diagnóstico gratuito</a></p>
+        </div>
+      </aside>
+      <div class="prose">
+<p>A maior parte dos pedidos de "suporte pra perda de dados" que recebemos não é sobre desastre: é sobre um arquivo que sumiu, uma pasta que foi movida sem querer, ou um e-mail importante apagado há semanas que agora faz falta. O problema raramente é a falta de tecnologia — é a falta de alguém acompanhando se o que deveria proteger esses dados está de fato configurado.</p>
+<h2>O que mais causa perda de dados na empresa</h2>
+<ul>
+<li><strong>Exclusão acidental.</strong> Arquivo ou e-mail apagado por engano, muitas vezes sem que a pessoa perceba na hora.</li>
+<li><strong>Sobrescrita de versão.</strong> Duas pessoas editando a mesma planilha, e a versão errada é a que fica salva.</li>
+<li><strong>Malware e ransomware.</strong> Arquivos criptografados ou corrompidos, às vezes sincronizados para a nuvem antes de alguém perceber o ataque.</li>
+<li><strong>Saída de funcionário sem passagem de bastão.</strong> Arquivos que só existiam no notebook ou na conta de alguém que já não está mais na empresa.</li>
+<li><strong>Falha de hardware local.</strong> HD ou notebook que para de funcionar, quando o arquivo nunca chegou a subir para a nuvem.</li>
+</ul>
+<h2>O que o Microsoft 365 já faz por padrão</h2>
+<p>Quem usa Microsoft 365 já tem, de fábrica, algumas camadas de proteção — mas elas só funcionam se estiverem configuradas e com prazo de retenção adequado ao tamanho do risco da empresa:</p>
+<ul>
+<li><strong>Histórico de versões</strong> no OneDrive e no SharePoint, para voltar a uma versão anterior de um arquivo.</li>
+<li><strong>Lixeira</strong> com um prazo de retenção, tanto para arquivos quanto para e-mails excluídos.</li>
+<li><strong>Políticas de retenção</strong> no Exchange Online, que podem estender esse prazo padrão para o que a empresa considerar crítico.</li>
+</ul>
+<p>O erro mais comum é tratar essas camadas como se fossem automáticas e ilimitadas. Elas têm prazo, e esse prazo é configurável — o que significa que também pode estar configurado errado, ou não ter sido revisado desde a ativação do Microsoft 365.</p>
+<h2>O que fazer quando a perda já aconteceu</h2>
+<ol>
+<li><strong>Pare de usar a conta ou o dispositivo afetado.</strong> Continuar usando pode sobrescrever o que ainda seria recuperável.</li>
+<li><strong>Verifique a lixeira e o histórico de versões primeiro.</strong> É onde a maior parte dos casos de exclusão acidental se resolve, sem precisar de mais nada.</li>
+<li><strong>Acione o suporte para avaliar o painel de administração.</strong> Quando a lixeira já não cobre o prazo, ainda pode haver opções de restauração a nível de administrador, dependendo de quanto tempo passou.</li>
+<li><strong>Depois de resolvido, revise o que permitiu a perda.</strong> Rever prazo de retenção, permissões e rotina de backup evita que o mesmo problema se repita.</li>
+</ol>
+<h2>Suporte para perda de dados não é só ter backup</h2>
+<p>Ter uma cópia de segurança é a base, mas backup que ninguém olha também falha — prazo de retenção curto demais, pasta importante fora do escopo do backup, ou um alerta de falha que ninguém viu a tempo. Suporte de verdade é alguém revisando periodicamente se o que está configurado ainda cobre o que a empresa tem hoje, não só no dia em que foi configurado.</p>
+<h2>Resumo</h2>
+<p>A perda de dados quase sempre nasce de um descuido pequeno — exclusão, sobrescrita, saída de funcionário — e o que determina se ela vira um transtorno de cinco minutos ou uma semana de prejuízo é a configuração de retenção e backup feita com antecedência. Revisar isso antes do primeiro incidente sério custa muito menos do que lidar com ele depois.</p>
+<p>A Tenant Flow revisa retenção, backup e permissões como parte do <a href="/seguranca-e-licenciamento-microsoft-365/">diagnóstico de segurança e licenciamento</a>, e cuida do <a href="/suporte-exchange-online/">e-mail corporativo no Exchange Online</a> de ponta a ponta.</p>
+      </div>
+    </div>
+  </section>
+</article>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__label">Perguntas frequentes</p>
+        <div>
+          <h2>Perguntas frequentes</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="faq">
+          <details>
+            <summary>O Microsoft 365 já faz backup automático dos meus arquivos?</summary>
+            <p>O OneDrive e o SharePoint guardam versões anteriores de cada arquivo e mantêm uma lixeira por um período, o que cobre boa parte dos casos de exclusão ou substituição acidental. Isso não substitui uma política de backup com retenção definida e testada — é uma rede de proteção a mais, não a única.</p>
+          </details>
+          <details>
+            <summary>Consigo recuperar um e-mail apagado há meses?</summary>
+            <p>Depende da política de retenção configurada no Exchange Online. Sem uma política definida, o prazo padrão de recuperação é mais curto do que a maioria dos gestores imagina. Por isso a retenção é um dos primeiros itens que revisamos num diagnóstico.</p>
+          </details>
+          <details>
+            <summary>Um ransomware pode afetar também os arquivos no OneDrive ou SharePoint?</summary>
+            <p>Pode, se a sincronização replicar arquivos já criptografados pelo malware. O histórico de versões do OneDrive e do SharePoint costuma permitir reverter para uma versão anterior ao ataque, desde que o problema seja identificado antes do prazo de retenção expirar.</p>
+          </details>
+          <details>
+            <summary>O que fazer primeiro quando eu perceber que perdi dados importantes?</summary>
+            <p>Parar de usar a conta ou o dispositivo afetado, para não sobrescrever o que ainda pode ser recuperado, e verificar a lixeira e o histórico de versões antes de qualquer outra ação. Se não resolver nesses dois lugares, o próximo passo é acionar o suporte para avaliar as opções de restauração no painel de administração.</p>
+          </details>
+          <details>
+            <summary>Minha empresa é pequena, ainda assim preciso de uma política de backup?</summary>
+            <p>Sim — o tamanho da empresa não muda o tamanho do prejuízo de perder uma planilha financeira, um contrato ou o histórico de e-mails com um cliente. Empresas pequenas costumam ser as que mais sentem esse tipo de perda, porque não têm uma cópia alternativa guardada em outro lugar.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__label">Relacionados</p>
+        <div>
+          <h2>Leia também</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <nav class="related" aria-label="Leitura relacionada">
+          <a href="/blog/suporte-de-ti-remoto-para-empresas/">Suporte de TI remoto para empresas: como funciona</a>
+          <a href="/blog/email-caindo-no-spam-spf-dkim-dmarc/">Por que o e-mail da sua empresa cai no spam</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <div>
+        <h2>Quer saber se o backup da sua empresa está realmente protegido?</h2>
+        <p>Em 30 minutos, sem compromisso, revisamos retenção, backup e permissões do seu Microsoft 365.</p>
+      </div>
+      <a class="button" href="/#contato">Agendar diagnóstico gratuito</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="/">
+          <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg>
+          <span class="brand__name">Tenant Flow</span>
+        </a>
+        <p>Microsoft 365, e-mail corporativo e infraestrutura de TI para empresas que não podem parar. Também fazemos sites, lojas virtuais e gestão de anúncios.</p>
+        <p class="site-footer__reach"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg> Atendimento remoto no Brasil e em Portugal</p>
+      </div>
+
+      <div>
+        <p class="site-footer__title">Serviços</p>
+        <ul class="site-footer__links">
+          <li><a href="/migracao-microsoft-365/">Migração para Microsoft 365</a></li>
+          <li><a href="/suporte-exchange-online/">Suporte Exchange Online</a></li>
+          <li><a href="/sharepoint-e-teams/">SharePoint e Teams</a></li>
+          <li><a href="/seguranca-e-licenciamento-microsoft-365/">Segurança e licenças</a></li>
+          <li><a href="/sites-e-lojas-virtuais/">Sites, lojas e domínios</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__title">Conteúdo</p>
+        <ul class="site-footer__links">
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/blog/suporte-para-perda-de-dados-na-empresa/">Suporte para perda de dados</a></li>
+          <li><a href="/blog/suporte-de-ti-remoto-para-empresas/">Suporte de TI remoto</a></li>
+          <li><a href="/blog/como-criar-email-corporativo/">Como criar e-mail corporativo</a></li>
+          <li><a href="/blog/migrar-google-workspace-para-microsoft-365/">Migrar do Google Workspace</a></li>
+          <li><a href="/blog/quanto-custa-microsoft-365-para-empresas/">Quanto custa o Microsoft 365</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="site-footer__title">Empresa</p>
+        <ul class="site-footer__links">
+          <li><a href="/#trabalhos">Trabalhos</a></li>
+          <li><a href="/#processo">Como trabalhamos</a></li>
+          <li><a href="/#precos">Preços</a></li>
+          <li><a href="/#faq">Perguntas frequentes</a></li>
+          <li><a href="mailto:contato@tenantflow.com.br">contato@tenantflow.com.br</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>A Tenant Flow é uma empresa de TI independente. Não somos a Microsoft, o Google ou a Meta, nem somos afiliados ou patrocinados por essas empresas — os nomes de produtos citados servem apenas para indicar compatibilidade. Nossa equipe de atendimento conta com um técnico certificado nessas tecnologias.</p>
+      <p>© 2026 Tenant Flow · <a href="/seguranca-e-privacidade.html">Segurança e privacidade</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
