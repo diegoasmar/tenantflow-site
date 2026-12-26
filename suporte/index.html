@@ -72,6 +72,20 @@
       color: var(--ink);
     }
 
+    .ticket-empresa-fixed {
+      font-size: var(--fs-small);
+      color: var(--ink-2);
+      background: var(--surface-2, #f6f4ef);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 0.6rem 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .ticket-empresa-fixed strong {
+      color: var(--ink);
+    }
+
     .link-reset {
       background: none;
       border: none;
@@ -207,9 +221,14 @@
             <label for="id-nome">Nome</label>
             <input id="id-nome" name="nome" type="text" autocomplete="name" required>
           </div>
-          <div class="field">
+          <div class="field" id="id-empresa-field">
             <label for="id-empresa">Empresa</label>
-            <input id="id-empresa" name="empresa" type="text" autocomplete="organization" required>
+            <select id="id-empresa" name="empresa" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option value="capiau">Café Capiau</option>
+              <option value="sabores">Sabores que Ficam</option>
+              <option value="tenantflow">Tenant Flow</option>
+            </select>
           </div>
           <div class="field">
             <label for="id-email">E-mail de trabalho</label>
@@ -285,8 +304,8 @@
         </form>
 
         <div class="ticket-success" id="ticket-success" hidden>
-          <p class="ticket-success__code">Protocolo <strong id="ticket-code"></strong></p>
-          <p>Chamado recebido. Anote esse número se precisar falar com a gente de novo — respondemos por e-mail, geralmente no mesmo dia útil.</p>
+          <p class="ticket-success__code">Chamado recebido</p>
+          <p>Em instantes você recebe um e-mail de confirmação com o número do chamado. Respondemos por e-mail, geralmente no mesmo dia útil.</p>
           <button type="button" class="button button--outline button--block" id="new-ticket">Abrir outro chamado</button>
         </div>
       </div>
@@ -348,10 +367,17 @@
 
 <script>
 (function () {
-  var WEB3FORMS_KEY = '34eeddd8-7b11-44cd-8210-9bc5eee2cfbb';
-  var RECIPIENTS = ['diego.asmar@gmail.com', 'contato@tenantflow.com.br', 'suporte@tenantflow.com.br', 'tenantflow@outlook.com'];
-  var CONTACT_EMAIL = RECIPIENTS.join(',');
   var STORAGE_KEY = 'tf_ticket_identity';
+  var ZOHO_SHARED_TOKEN = 'edbsne49fa01779d1b41ac0472c853dbf08f4';
+  var COMPANIES = {
+    capiau:      { label: 'Café Capiau',          token: 'edbsn8c6d6998b106eeab65a5b2581b31700161034a3a27e71c7ee4ba0905007ad908' },
+    sabores:     { label: 'Sabores que Ficam',    token: 'edbsn8c6d6998b106eeab65a5b2581b3170015574091a845d52a345d7d1fe6ea91904' },
+    tenantflow:  { label: 'Tenant Flow',           token: 'edbsn43f95792cc4b10588b3d35cf658d236f75bd7b3b757e4f400bd1d75c5aad6d81' }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var lockedEmpresa = params.get('empresa');
+  if (!COMPANIES[lockedEmpresa]) lockedEmpresa = null;
 
   var identifyCard = document.getElementById('identify-card');
   var ticketCard = document.getElementById('ticket-card');
@@ -360,6 +386,17 @@
   var ticketSuccess = document.getElementById('ticket-success');
   var switchBtn = document.getElementById('switch-identity');
   var newTicketBtn = document.getElementById('new-ticket');
+  var empresaField = document.getElementById('id-empresa-field');
+  var empresaSelect = document.getElementById('id-empresa');
+
+  // Quando o link já chega com a empresa certa (?empresa=sabores), esconde o
+  // seletor e trava o valor — a pessoa não escolhe, não erra e não pode abrir
+  // chamado em nome de outro cliente por engano.
+  if (lockedEmpresa) {
+    empresaSelect.value = lockedEmpresa;
+    empresaField.hidden = true;
+    empresaSelect.required = false;
+  }
 
   function loadIdentity() {
     try {
@@ -379,7 +416,7 @@
 
   function showTicketStep(identity) {
     document.getElementById('greet-nome').textContent = identity.nome;
-    document.getElementById('greet-empresa').textContent = identity.empresa;
+    document.getElementById('greet-empresa').textContent = (COMPANIES[identity.empresaKey] || {}).label || identity.empresaKey;
     document.getElementById('greet-email').textContent = identity.email;
     identifyCard.hidden = true;
     ticketCard.hidden = false;
@@ -389,22 +426,44 @@
     ticketCard.hidden = true;
     identifyCard.hidden = false;
     identifyForm.reset();
+    if (lockedEmpresa) {
+      empresaSelect.value = lockedEmpresa;
+      empresaField.hidden = true;
+      empresaSelect.required = false;
+    }
   }
 
-  var existing = loadIdentity();
-  if (existing && existing.nome && existing.empresa && existing.email) {
-    showTicketStep(existing);
+  // Depois que o Zoho cria o chamado, ele redireciona de volta pra cá com
+  // ?enviado=1 — é assim (não por AJAX) que sabemos que deu certo.
+  if (params.get('enviado') === '1') {
+    var identity = loadIdentity();
+    identifyCard.hidden = true;
+    ticketCard.hidden = false;
+    ticketForm.hidden = true;
+    ticketSuccess.hidden = false;
+    if (identity) {
+      document.getElementById('greet-nome').textContent = identity.nome;
+      document.getElementById('greet-empresa').textContent = (COMPANIES[identity.empresaKey] || {}).label || identity.empresaKey;
+      document.getElementById('greet-email').textContent = identity.email;
+    }
+  } else {
+    var existing = loadIdentity();
+    if (existing && existing.nome && existing.empresaKey && existing.email && (!lockedEmpresa || existing.empresaKey === lockedEmpresa)) {
+      showTicketStep(existing);
+    }
   }
 
   identifyForm.addEventListener('submit', function (event) {
     event.preventDefault();
     var data = new FormData(identifyForm);
+    var empresaKey = lockedEmpresa || String(data.get('empresa') || '');
+    if (!COMPANIES[empresaKey]) return;
     var identity = {
       nome: String(data.get('nome') || '').trim(),
-      empresa: String(data.get('empresa') || '').trim(),
+      empresaKey: empresaKey,
       email: String(data.get('email') || '').trim()
     };
-    if (!identity.nome || !identity.empresa || !identity.email) return;
+    if (!identity.nome || !identity.email) return;
     saveIdentity(identity);
     showTicketStep(identity);
   });
@@ -415,73 +474,59 @@
   });
 
   newTicketBtn.addEventListener('click', function () {
-    ticketSuccess.hidden = true;
-    ticketForm.hidden = false;
-    ticketForm.reset();
+    // Volta pra URL limpa (sem ?enviado=1) pra poder abrir outro chamado.
+    var url = new URL(window.location.href);
+    url.searchParams.delete('enviado');
+    window.location.href = url.toString();
   });
 
-  function genCode() {
-    var now = new Date();
-    var y = String(now.getFullYear()).slice(2);
-    var m = String(now.getMonth() + 1).padStart(2, '0');
-    var d = String(now.getDate()).padStart(2, '0');
-    var rand = Math.floor(1000 + Math.random() * 9000);
-    return 'CH-' + y + m + d + '-' + rand;
+  function splitName(full) {
+    var parts = full.trim().split(/\s+/).filter(Boolean);
+    if (parts.length <= 1) return { first: '', last: parts[0] || '' };
+    return { first: parts[0], last: parts.slice(1).join(' ') };
   }
 
-  function withTimeout(url, options, ms) {
-    var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, ms || 12000);
-    var opts = Object.assign({}, options, { signal: controller.signal });
-    return fetch(url, opts).finally(function () { clearTimeout(timer); });
-  }
+  function buildAndSubmitZohoForm(identity, fields) {
+    var cfg = COMPANIES[identity.empresaKey];
+    if (!cfg) return;
+    var name = splitName(identity.nome);
+    var incidente = [
+      'Empresa: ' + cfg.label,
+      'Serviço: ' + fields.servico,
+      'Urgência: ' + fields.urgencia,
+      'Resposta preferida: ' + fields.resposta,
+      '',
+      'Descrição:',
+      fields.descricao
+    ].join('\n');
 
-  function sendTicket(fields, code) {
-    var fd = new FormData();
-    fd.append('access_key', WEB3FORMS_KEY);
-    fd.append('subject', 'Novo chamado (' + code + ') — ' + fields['Urgência'] + ': ' + fields.Empresa);
-    fd.append('from_name', 'Portal de suporte Tenant Flow');
-    fd.append('replyto', fields['E-mail']);
-    Object.keys(fields).forEach(function (key) { fd.append(key, fields[key]); });
-    fd.append('Protocolo', code);
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://desk.zoho.eu/support/WebToCase';
+    form.enctype = 'multipart/form-data';
+    form.style.display = 'none';
 
-    return withTimeout('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: fd
-    }).then(function (response) {
-      return response.json().catch(function () { return {}; }).then(function (result) {
-        if (!response.ok || !result.success) throw new Error(result.message || ('HTTP ' + response.status));
-      });
-    });
-  }
+    function addField(fieldName, value) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = fieldName;
+      input.value = value;
+      form.appendChild(input);
+    }
 
-  function mailtoFor(fields, code) {
-    var body = Object.keys(fields).map(function (label) { return label + ': ' + fields[label]; }).join('\n') + '\nProtocolo: ' + code;
-    var subject = 'Chamado (' + code + '): ' + fields.Empresa;
-    return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  }
+    addField('xnQsjsdp', ZOHO_SHARED_TOKEN);
+    addField('xmIwtLD', cfg.token);
+    addField('xJdfEaS', '');
+    addField('actionType', 'Q2FzZXM=');
+    addField('returnURL', 'https://tenantflow.com.br/suporte/?enviado=1&empresa=' + identity.empresaKey);
+    addField('First Name', name.first);
+    addField('Contact Name', name.last);
+    addField('Email', identity.email);
+    addField('Subject', fields.resumo.slice(0, 255));
+    addField('Incidente', incidente.slice(0, 3000));
 
-  var status = ticketForm.querySelector('.form__status');
-  var submitBtn = ticketForm.querySelector('button[type="submit"]');
-  var submitLabel = submitBtn.textContent;
-
-  function setStatus(text, isError) {
-    status.textContent = text;
-    status.classList.toggle('form__status--error', Boolean(isError));
-  }
-
-  function clearFallback() {
-    var el = ticketForm.querySelector('.form__fallback');
-    if (el) el.remove();
-  }
-
-  function showFallback(fields, code) {
-    var link = document.createElement('a');
-    link.className = 'button button--outline button--block form__fallback';
-    link.href = mailtoFor(fields, code);
-    link.textContent = 'Enviar o chamado pelo meu e-mail';
-    status.after(link);
+    document.body.appendChild(form);
+    form.submit();
   }
 
   ticketForm.addEventListener('submit', function (event) {
@@ -497,35 +542,23 @@
     var trap = String(data.get('_honey') || '');
     if (trap) return;
 
-    var code = genCode();
     var fields = {
-      Nome: identity.nome,
-      Empresa: identity.empresa,
-      'E-mail': identity.email,
-      'Serviço': String(data.get('servico') || ''),
-      'Urgência': String(data.get('urgencia') || ''),
-      'Resposta preferida': String(data.get('resposta') || ''),
-      Resumo: String(data.get('resumo') || ''),
-      'Descrição': String(data.get('descricao') || '')
+      servico: String(data.get('servico') || ''),
+      urgencia: String(data.get('urgencia') || ''),
+      resposta: String(data.get('resposta') || ''),
+      resumo: String(data.get('resumo') || ''),
+      descricao: String(data.get('descricao') || '')
     };
 
-    setStatus('', false);
-    clearFallback();
+    var submitBtn = ticketForm.querySelector('button[type="submit"]');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Enviando…';
 
-    sendTicket(fields, code).then(function () {
-      document.getElementById('ticket-code').textContent = code;
-      ticketForm.hidden = true;
-      ticketSuccess.hidden = false;
-      if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields['Urgência'] });
-    }).catch(function () {
-      setStatus('Não conseguimos enviar pelo site agora. Seus dados não se perderam: use o botão abaixo para mandar o mesmo chamado pelo seu e-mail.', true);
-      showFallback(fields, code);
-    }).finally(function () {
-      submitBtn.disabled = false;
-      submitBtn.textContent = submitLabel;
-    });
+    if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields.urgencia, empresa: identity.empresaKey });
+
+    // Navegação de verdade pro Zoho (não é fetch/AJAX) — por isso o
+    // "Enviando…" fica na tela até a página sair daqui.
+    buildAndSubmitZohoForm(identity, fields);
   });
 })();
 </script>
