@@ -487,10 +487,21 @@
     return { first: parts[0], last: parts.slice(1).join(' ') };
   }
 
+  // SLA de primeira resposta por nível de urgência — mostrado em "Próximos
+  // passos" assim que o chamado é aberto, pra nunca ficar em branco antes de
+  // um agente responder de verdade.
+  var SLA_POR_URGENCIA = {
+    'Baixa — pode esperar': 'Vamos responder em até 2 dias úteis.',
+    'Média': 'Vamos responder em até 1 dia útil.',
+    'Alta': 'Vamos responder em até 4 horas úteis.',
+    'Urgente — parou o trabalho': 'Vamos responder em até 1 hora (em horário comercial).'
+  };
+
   function buildAndSubmitZohoForm(identity, fields) {
     var cfg = COMPANIES[identity.empresaKey];
     if (!cfg) return;
     var name = splitName(identity.nome);
+    var proximosPassos = SLA_POR_URGENCIA[fields.urgencia] || 'Vamos responder em breve.';
     var incidente = [
       'Descrição:',
       fields.descricao,
@@ -525,7 +536,7 @@
     addField('Email', identity.email);
     addField('Subject', fields.resumo.slice(0, 255));
     addField('Incidente', incidente.slice(0, 3000));
-    addField('Próximos passos', 'Aguardando retorno da nossa equipe.');
+    addField('Próximos passos', proximosPassos);
 
     document.body.appendChild(form);
     form.submit();
