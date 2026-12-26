@@ -525,6 +525,7 @@
     addField('Email', identity.email);
     addField('Subject', fields.resumo.slice(0, 255));
     addField('Incidente', incidente.slice(0, 3000));
+    addField('Próximos passos', 'Aguardando retorno da nossa equipe.');
 
     document.body.appendChild(form);
     form.submit();
