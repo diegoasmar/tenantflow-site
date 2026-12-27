@@ -498,6 +498,95 @@
   }
   var client = readClientLink();
 
+  /* ------------------------------------------------------------------
+     Reconhece o cliente pelo que ele digitou, sem lista visível.
+
+     /suporte/diretorio.json guarda a fila de cada cliente criptografada. A
+     chave é o próprio nome, apelido, domínio ou e-mail dele: sem saber o que
+     digitar, não dá para abrir. O arquivo traz também entradas falsas, para
+     não revelar quantos clientes existem. Aceita um erro de digitação em
+     nomes de 8 letras ou mais. Se nada bater, ou se algo falhar, o chamado
+     segue pela fila geral. A tela não avisa se achou.
+     ------------------------------------------------------------------ */
+  var DIRETORIO = '/suporte/diretorio.json?v=1';
+  var PALAVRAS_NEUTRAS = /^(a|o|os|as|e|da|de|do|das|dos|ltda|lda|me|mei|epp|eireli|sa|loja|empresa|site)$/;
+
+  function normalize(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .split(/[^a-z0-9]+/).filter(function (w) { return w && !PALAVRAS_NEUTRAS.test(w); }).join('');
+  }
+
+  /* O texto e as versões dele com uma letra a menos. O diretório faz o mesmo
+     com cada nome, e é assim que "Padraia Sol" encontra "Padaria Sol". */
+  function variants(name) {
+    var list = [name];
+    if (name.length >= 8) {
+      for (var i = 0; i < name.length; i += 1) list.push(name.slice(0, i) + name.slice(i + 1));
+    }
+    return list.filter(function (v, i) { return list.indexOf(v) === i; });
+  }
+
+  function oneTypoApart(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0;
+    while (i < a.length && a[i] === b[i]) i += 1;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+
+  function fromBase64(text) {
+    return Uint8Array.from(atob(text), function (c) { return c.charCodeAt(0); });
+  }
+
+  var directory = null;
+  function loadDirectory() {
+    if (!directory) {
+      directory = fetch(DIRETORIO).then(function (r) {
+        if (!r.ok) throw new Error('diretorio');
+        return r.json();
+      });
+      directory.catch(function () { directory = null; });
+    }
+    return directory;
+  }
+
+  function lookup(dir, text) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(text), 'PBKDF2', false, ['deriveBits']).then(function (base) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: fromBase64(dir.sal), iterations: dir.voltas }, base, 384);
+    }).then(function (bits) {
+      var id = btoa(String.fromCharCode.apply(null, new Uint8Array(bits, 0, 12)));
+      if (!Object.prototype.hasOwnProperty.call(dir.itens, id)) return null;
+      var box = fromBase64(dir.itens[id]);
+      return crypto.subtle.importKey('raw', new Uint8Array(bits, 16, 32), 'AES-GCM', false, ['decrypt']).then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.slice(0, 12) }, key, box.slice(12));
+      }).then(function (plain) { return JSON.parse(new TextDecoder().decode(plain)); });
+    });
+  }
+
+  /* Devolve o código da fila ou ''. Nome digitado vale mais que e-mail. */
+  function findQueue(empresa, email) {
+    if (!window.crypto || !crypto.subtle || !window.fetch) return Promise.resolve('');
+    var site = empresa.toLowerCase().trim().match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?:\/.*)?$/);
+    var name = normalize(empresa).slice(0, 40);
+    var mail = email.toLowerCase().trim();
+    var search = Promise.resolve().then(loadDirectory).then(function (dir) {
+      var byName = site ? [lookup(dir, 'd:' + site[1])] : name ? variants(name).map(function (v) { return lookup(dir, 'n:' + v); }) : [];
+      return Promise.all(byName).then(function (found) {
+        var hits = found.filter(function (f) { return f && (!f.a || oneTypoApart(f.a, name)); });
+        var exact = hits.filter(function (f) { return f.a === name; });
+        var filas = (exact.length ? exact : hits).map(function (f) { return f.k; });
+        if (filas.length && filas.every(function (k) { return k === filas[0]; })) return filas[0];
+        return Promise.all([lookup(dir, 'm:' + mail), lookup(dir, 'd:' + mail.split('@').pop())]).then(function (r) {
+          return (r[0] || r[1] || { k: '' }).k;
+        });
+      });
+    }).catch(function () { return ''; });
+    /* Rede ruim não pode segurar um chamado urgente. */
+    var limit = new Promise(function (resolve) { setTimeout(function () { resolve(''); }, 6000); });
+    return Promise.race([search, limit]);
+  }
+
   var identifyForm = $('identify-form');
   var ticketForm = $('ticket-form');
   var submitBtn = ticketForm.querySelector('button[type="submit"]');
@@ -520,6 +609,7 @@
 
   /* A identidade fica também em memória, para o caso de o navegador bloquear o armazenamento. */
   var current = null;
+  var queue = null;
 
   function lockCompany() {
     $('id-empresa-field').hidden = Boolean(client);
@@ -538,6 +628,8 @@
 
   function showTicketStep(identity, moveFocus) {
     current = identity;
+    /* Procura já, enquanto a pessoa escreve: no envio a resposta está pronta. */
+    queue = identity.fila ? Promise.resolve(identity.fila) : findQueue(identity.empresa, identity.email);
     fillIdentity(identity);
     $('identify-card').hidden = true;
     $('ticket-card').hidden = false;
@@ -626,7 +718,7 @@
     return { first: parts[0], last: parts.slice(1).join(' ') };
   }
 
-  function sendToZoho(identity, fields) {
+  function sendToZoho(identity, fields, fila) {
     var name = splitName(identity.nome);
     var incidente = [
       'Descrição:',
@@ -654,7 +746,7 @@
     }
 
     addField('xnQsjsdp', ZOHO_SHARED_TOKEN);
-    addField('xmIwtLD', identity.fila || FILA_GERAL);
+    addField('xmIwtLD', fila || FILA_GERAL);
     addField('xJdfEaS', '');
     addField('actionType', 'Q2FzZXM=');
     addField('returnURL', 'https://tenantflow.com.br/suporte/?enviado=1');
@@ -668,6 +760,8 @@
     document.body.appendChild(form);
     form.submit();
   }
+
+  identifyForm.addEventListener('focusin', function () { loadDirectory().catch(function () {}); }, { once: true });
 
   identifyForm.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -711,7 +805,8 @@
     store(session, SENT_KEY, { resumo: fields.resumo, urgencia: fields.urgencia });
 
     if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields.urgencia });
-    sendToZoho(current, fields);
+    var identity = current;
+    queue.then(function (fila) { sendToZoho(identity, fields, fila); });
   });
 
   /* Voltou do Zoho pelo botão "voltar": libera o formulário de novo. */
