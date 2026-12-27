@@ -12,8 +12,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261227f">
-  <script src="/assets/site.js?v=20261227f" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261227g">
+  <script src="/assets/site.js?v=20261227g" defer></script>
 
   <style>
     /* Estilos só desta página (não mexem em assets/site.css). O card de
@@ -104,6 +104,13 @@
       text-underline-offset: 0.18em;
       cursor: pointer;
     }
+
+    .ticket-client {
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+
+    .ticket-client[hidden] { display: none; }
 
     .ticket-sla {
       padding: 0.8rem 1rem;
@@ -266,6 +273,8 @@
         <h2>Quem está falando?</h2>
         <p class="ticket-card__intro">Sem senha. Seu navegador lembra destes dados na próxima vez.</p>
 
+        <p class="ticket-client" id="id-cliente" hidden>Empresa: <strong id="id-cliente-nome"></strong></p>
+
         <form class="form" id="identify-form" novalidate>
           <div class="field">
             <label for="id-nome">Nome</label>
@@ -274,12 +283,7 @@
           </div>
           <div class="field" id="id-empresa-field">
             <label for="id-empresa">Empresa</label>
-            <select id="id-empresa" name="empresa" required aria-describedby="id-empresa-error">
-              <option value="" disabled selected>Selecione...</option>
-              <option value="capiau">Café Capiau</option>
-              <option value="sabores">Sabores que Ficam</option>
-              <option value="tenantflow">Tenant Flow</option>
-            </select>
+            <input id="id-empresa" name="empresa" type="text" autocomplete="organization" maxlength="80" required aria-describedby="id-empresa-error">
             <p class="field__error" id="id-empresa-error"></p>
           </div>
           <div class="field">
@@ -461,11 +465,8 @@
   var DRAFT_KEY = 'tf_ticket_draft';
   var SENT_KEY = 'tf_ticket_sent';
   var ZOHO_SHARED_TOKEN = 'edbsne49fa01779d1b41ac0472c853dbf08f4';
-  var COMPANIES = {
-    capiau:      { label: 'Café Capiau',          token: 'edbsn8c6d6998b106eeab65a5b2581b31700161034a3a27e71c7ee4ba0905007ad908' },
-    sabores:     { label: 'Sabores que Ficam',    token: 'edbsn8c6d6998b106eeab65a5b2581b3170015574091a845d52a345d7d1fe6ea91904' },
-    tenantflow:  { label: 'Tenant Flow',           token: 'edbsn43f95792cc4b10588b3d35cf658d236f75bd7b3b757e4f400bd1d75c5aad6d81' }
-  };
+  /* Fila geral: recebe os chamados abertos sem link de cliente. */
+  var FILA_GERAL = 'edbsn43f95792cc4b10588b3d35cf658d236f75bd7b3b757e4f400bd1d75c5aad6d81';
 
   /* Prazo da primeira resposta por urgência. Aparece na tela e vai no campo
      "Próximos passos" do chamado. Se mudar aqui, mude também a tabela
@@ -479,8 +480,23 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(window.location.search);
-  var lockedEmpresa = params.get('empresa');
-  if (!Object.prototype.hasOwnProperty.call(COMPANIES, lockedEmpresa)) lockedEmpresa = null;
+
+  /* Link de cliente: /suporte/#c=<código>. O código leva o nome da empresa e a
+     fila dela no Zoho. Assim nenhum cliente aparece nesta página nem no código
+     do site, e o que vem depois do # não é enviado a servidor nenhum. */
+  function readClientLink() {
+    var match = window.location.hash.match(/^#c=([\w-]+)$/);
+    if (!match) return null;
+    try {
+      var bytes = Uint8Array.from(atob(match[1].replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+      var data = JSON.parse(new TextDecoder().decode(bytes));
+      if (typeof data.n === 'string' && data.n.trim() && /^[a-z0-9]{40,200}$/i.test(data.k)) {
+        return { nome: data.n.trim().slice(0, 80), fila: data.k };
+      }
+    } catch (e) { /* link incompleto: segue pela fila geral */ }
+    return null;
+  }
+  var client = readClientLink();
 
   var identifyForm = $('identify-form');
   var ticketForm = $('ticket-form');
@@ -506,14 +522,17 @@
   var current = null;
 
   function lockCompany() {
-    if (!lockedEmpresa) return;
-    $('id-empresa').value = lockedEmpresa;
-    $('id-empresa-field').hidden = true;
+    $('id-empresa-field').hidden = Boolean(client);
+    $('id-cliente').hidden = !client;
+    if (client) {
+      $('id-empresa').value = client.nome;
+      $('id-cliente-nome').textContent = client.nome;
+    }
   }
 
   function fillIdentity(identity) {
     $('greet-nome').textContent = identity.nome;
-    $('greet-empresa').textContent = COMPANIES[identity.empresaKey].label;
+    $('greet-empresa').textContent = identity.empresa;
     $('greet-email').textContent = identity.email;
   }
 
@@ -608,13 +627,12 @@
   }
 
   function sendToZoho(identity, fields) {
-    var cfg = COMPANIES[identity.empresaKey];
     var name = splitName(identity.nome);
     var incidente = [
       'Descrição:',
       fields.descricao,
       '',
-      'Empresa: ' + cfg.label,
+      'Empresa: ' + identity.empresa,
       'Serviço: ' + fields.servico,
       'Urgência: ' + fields.urgencia,
       'Resposta preferida: ' + fields.resposta
@@ -636,10 +654,10 @@
     }
 
     addField('xnQsjsdp', ZOHO_SHARED_TOKEN);
-    addField('xmIwtLD', cfg.token);
+    addField('xmIwtLD', identity.fila || FILA_GERAL);
     addField('xJdfEaS', '');
     addField('actionType', 'Q2FzZXM=');
-    addField('returnURL', 'https://tenantflow.com.br/suporte/?enviado=1&empresa=' + identity.empresaKey);
+    addField('returnURL', 'https://tenantflow.com.br/suporte/?enviado=1');
     addField('First Name', name.first);
     addField('Contact Name', name.last);
     addField('Email', identity.email);
@@ -656,7 +674,8 @@
     if (!validateForm(identifyForm)) return;
     var identity = {
       nome: $('id-nome').value.trim(),
-      empresaKey: lockedEmpresa || $('id-empresa').value,
+      empresa: client ? client.nome : $('id-empresa').value.trim(),
+      fila: client ? client.fila : '',
       email: $('id-email').value.trim()
     };
     store(local, STORAGE_KEY, identity);
@@ -691,7 +710,7 @@
     store(session, DRAFT_KEY, fields);
     store(session, SENT_KEY, { resumo: fields.resumo, urgencia: fields.urgencia });
 
-    if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields.urgencia, empresa: current.empresaKey });
+    if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields.urgencia });
     sendToZoho(current, fields);
   });
 
@@ -707,10 +726,32 @@
   restoreDraft();
   refreshTicketForm();
 
-  var saved = store(local, STORAGE_KEY);
-  if (saved && saved.nome && saved.email && Object.prototype.hasOwnProperty.call(COMPANIES, saved.empresaKey) && (!lockedEmpresa || saved.empresaKey === lockedEmpresa)) {
-    showTicketStep(saved);
+  /* Quem já usou a página entra direto. Dados salvos antes desta versão não
+     têm o nome da empresa: aproveitamos nome e e-mail e pedimos só ela. */
+  function openPage() {
+    var saved = store(local, STORAGE_KEY);
+    var known = saved && saved.nome && saved.email;
+    if (known && saved.empresa && (!client || saved.fila === client.fila)) {
+      showTicketStep(saved);
+      return;
+    }
+    $('ticket-card').hidden = true;
+    $('identify-card').hidden = false;
+    lockCompany();
+    if (known) {
+      $('id-nome').value = saved.nome;
+      $('id-email').value = saved.email;
+    }
   }
+  openPage();
+
+  /* Abrir o link de cliente com a página já aberta só troca o que vem depois do #. */
+  window.addEventListener('hashchange', function () {
+    var next = readClientLink();
+    if (!next || sending) return;
+    client = next;
+    openPage();
+  });
 
   /* Depois de criar o chamado, o Zoho devolve a pessoa com ?enviado=1. Só
      mostramos a confirmação se o envio saiu desta aba. Com o armazenamento

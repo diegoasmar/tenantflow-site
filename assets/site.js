@@ -52,7 +52,11 @@
       window.dataLayer.push(arguments);
     };
     window.gtag('js', new Date());
-    window.gtag('config', GA_MEASUREMENT_ID);
+    /* Sem o que vem depois do #: ali pode estar o domínio testado ou o link de
+       um cliente, e nada disso deve ir para o Google. */
+    window.gtag('config', GA_MEASUREMENT_ID, {
+      page_location: window.location.href.split('#')[0]
+    });
   }
 
   /* Aviso de cookies. A escolha fica no navegador do visitante. */
