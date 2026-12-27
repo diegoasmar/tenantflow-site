@@ -7,7 +7,7 @@
   <meta name="description" content="Suporte de TI corporativo, Microsoft 365, e-mail corporativo e sites para empresas no Brasil e em Portugal. Diagnóstico gratuito.">
   <link rel="canonical" href="https://tenantflow.com.br/">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#f6f4ef">
+  <meta name="theme-color" content="#07090b">
   <!-- Google Search Console: troque o valor abaixo pelo token da sua propriedade -->
   <meta name="google-site-verification" content="IVtrX9PvXvi2MuB4e3jmvJ3yu1kR4ndID-zN34p5BsE">
 
@@ -25,11 +25,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/assets/site.css?v=20261224a">
-  <script src="/assets/site.js?v=20261224a" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261227b">
+  <script src="/assets/site.js?v=20261227b" defer></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://tenantflow.com.br/#organization","name":"Tenant Flow","url":"https://tenantflow.com.br/","email":"contato@tenantflow.com.br","logo":{"@type":"ImageObject","url":"https://tenantflow.com.br/assets/logo-tenant-flow.png","width":512,"height":512},"description":"Empresa de TI para pequenas e médias empresas: Microsoft 365, e-mail corporativo, segurança, sites, lojas virtuais, administração de domínios e gestão de anúncios.","areaServed":[{"@type":"Country","name":"Brasil"},{"@type":"City","name":"Campinas"},{"@type":"City","name":"São Paulo"},{"@type":"City","name":"Belo Horizonte"},{"@type":"City","name":"Rio de Janeiro"},{"@type":"Country","name":"Portugal"}],"knowsAbout":["Microsoft 365","Exchange Online","SharePoint Online","Microsoft Teams","OneDrive","Segurança da informação","Licenciamento Microsoft","Criação de sites","Lojas virtuais","Registro e administração de domínios","DNS","Google Ads","Meta Ads"],"contactPoint":[{"@type":"ContactPoint","contactType":"vendas","email":"contato@tenantflow.com.br","availableLanguage":["Portuguese"],"areaServed":["BR","PT"]}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://tenantflow.com.br/#website","url":"https://tenantflow.com.br/","name":"Tenant Flow","inLanguage":"pt-BR","publisher":{"@id":"https://tenantflow.com.br/#organization"}}</script>
@@ -68,11 +65,10 @@
               <a href="/sites-e-lojas-virtuais/"><strong>Sites, lojas e domínios</strong><span>Site institucional, e-commerce e DNS</span></a>
           </div>
         </li>
-        <li><a class="nav__link" href="/#trabalhos">Trabalhos</a></li>
+        <li><a class="nav__link" href="/ferramentas/teste-spf-dkim-dmarc/">Teste de e-mail</a></li>
         <li><a class="nav__link" href="/#processo">Como trabalhamos</a></li>
         <li><a class="nav__link" href="/#precos">Preços</a></li>
         <li><a class="nav__link" href="/blog/">Blog</a></li>
-        <li><a class="nav__link" href="/#faq">FAQ</a></li>
       </ul>
     </nav>
 
@@ -88,13 +84,14 @@
     </button>
   </div>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" aria-hidden="true">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
     <div class="container mobile-menu__inner">
       <a href="/migracao-microsoft-365/">Migração para Microsoft 365</a>
       <a href="/suporte-exchange-online/">Suporte Exchange Online</a>
       <a href="/sharepoint-e-teams/">SharePoint e Teams</a>
       <a href="/seguranca-e-licenciamento-microsoft-365/">Segurança e licenças</a>
       <a href="/sites-e-lojas-virtuais/">Sites, lojas e domínios</a>
+      <a href="/ferramentas/teste-spf-dkim-dmarc/">Teste grátis de e-mail</a>
       <a href="/#trabalhos">Trabalhos</a>
       <a href="/#processo">Como trabalhamos</a>
       <a href="/#precos">Preços</a>
@@ -110,60 +107,34 @@
 
   <section class="hero">
     <div class="container hero__grid">
-      <p class="hero__eyebrow">Suporte de TI · Microsoft 365</p>
-      <p class="hero__hook">Quantas contas de ex-funcionários ainda têm acesso ao e-mail e aos arquivos da sua empresa, agora mesmo?</p>
-      <h1 class="display hero__title">TI que não para. Suporte mensal para Microsoft 365, com escopo e preço por escrito.</h1>
-
-      <figure class="scene" aria-label="Exemplo do painel de acompanhamento do Microsoft 365 da sua empresa, com e-mail, autenticação e licenças verificados">
-        <div class="scene__frame">
-        <div class="scene__canvas" aria-hidden="true">
-
-          <div class="hero-ambient hero-ambient--a"></div>
-          <div class="hero-ambient hero-ambient--b"></div>
-
-          <figure class="hero-status" style="--d:6" aria-label="Exemplo do que acompanhamos no Microsoft 365 da sua empresa">
-            <div class="hero-status__head">
-              <div>
-                <p class="hero-status__kicker">Ambiente monitorado</p>
-                <p class="hero-status__title">Microsoft 365</p>
-                <p class="hero-status__domain">suaempresa.com.br</p>
-              </div>
-              <span class="hero-status__badge"><span class="hero-status__dot" aria-hidden="true"></span>Protegido</span>
-            </div>
-            <dl class="hero-status__rows">
-              <div class="hero-status__row">
-                <dt>E-mail corporativo</dt>
-                <dd>SPF · DKIM · DMARC</dd>
-                <span class="hero-status__ok"><svg class="hero-status__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Em dia</span>
-              </div>
-              <div class="hero-status__row">
-                <dt>Autenticação em duas etapas</dt>
-                <dd>MFA ativo para a equipe</dd>
-                <span class="hero-status__ok"><svg class="hero-status__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ativo</span>
-              </div>
-              <div class="hero-status__row">
-                <dt>Licenças Microsoft 365</dt>
-                <dd>Uso real revisado este mês</dd>
-                <span class="hero-status__ok"><svg class="hero-status__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Em dia</span>
-              </div>
-            </dl>
-            <figcaption class="hero-status__foot">
-              <span>Verificado agora</span>
-              <span>Suporte Tenant Flow</span>
-            </figcaption>
-          </figure>
-
-        </div>
-        </div>
-      </figure>
-
       <div class="hero__copy">
-        <p class="lead">Cuidamos do e-mail, segurança e acesso da sua empresa todos os dias — não só quando algo quebra.</p>
+        <p class="hero__eyebrow">Suporte de TI · Microsoft 365</p>
+        <h1 class="display hero__title">TI que não para. Suporte mensal para Microsoft 365, com escopo e preço por escrito.</h1>
+        <p class="lead">Cuidamos do e-mail, da segurança e dos acessos da sua empresa todos os dias, não só quando algo quebra.</p>
         <div class="hero__actions">
           <a class="button button--cta" href="#contato">Agendar diagnóstico<svg class="button__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="link-arrow" href="#servicos">Ver serviços</a>
         </div>
-        <p class="hero__meta">Diagnóstico de 30 minutos, sem compromisso.</p>
+        <p class="hero__meta">Diagnóstico de 30 minutos, gratuito e sem compromisso.</p>
+      </div>
+
+      <div class="check check--dark" data-email-check="home">
+        <h2 class="check__heading">Alguém consegue enviar <span class="nowrap">e-mail</span> em nome da sua empresa?</h2>
+        <p class="check__intro">Digite o domínio. O teste lê os registros públicos dele na hora.</p>
+        <form class="check__form" novalidate>
+          <label class="visually-hidden" for="check-domain">Domínio da empresa</label>
+          <input id="check-domain" name="dominio" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="suaempresa.com.br" aria-describedby="check-status">
+          <button class="button" type="submit">Testar agora</button>
+        </form>
+        <p class="check__status" id="check-status" data-status role="status">Grátis, sem cadastro. Não guardamos o domínio.</p>
+        <div data-results>
+          <ul class="check__rows check__rows--idle">
+            <li class="check__row"><div class="check__body"><p class="check__name">Recebimento (MX)</p><p class="check__title">Para onde vai o e-mail da empresa</p></div></li>
+            <li class="check__row"><div class="check__body"><p class="check__name">SPF</p><p class="check__title">Quem pode enviar em nome dela</p></div></li>
+            <li class="check__row"><div class="check__body"><p class="check__name">DKIM</p><p class="check__title">A assinatura que prova a origem</p></div></li>
+            <li class="check__row"><div class="check__body"><p class="check__name">DMARC</p><p class="check__title">O que fazer com e-mail falso</p></div></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -182,12 +153,12 @@
         <p class="trustbar__proof-label">Projetos reais que já entregamos</p>
         <div class="trustbar__proof-items">
           <a class="trustbar__proof-item" href="https://www.cafecapiau.com.br/" target="_blank" rel="noopener">
-            <img src="data:image/png;base64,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" alt="Logo do Café Capiau, cliente da Tenant Flow" width="44" height="44">
+            <img src="/assets/logo-cafecapiau.png" alt="Logo do Café Capiau, cliente da Tenant Flow" width="44" height="44">
             <span><strong>Café Capiau</strong><small>Loja virtual · Plataforma SaaS</small></span>
           </a>
           <a class="trustbar__proof-item" href="https://www.saboresqueficam.pt/" target="_blank" rel="noopener">
             <img src="/assets/logo-saboresqueficam.png" alt="Logo do Sabores que Ficam, cliente da Tenant Flow" width="44" height="44" loading="lazy">
-            <span><strong>Sabores que Ficam</strong><small>Site institucional · Lead-gen</small></span>
+            <span><strong>Sabores que Ficam</strong><small>Site institucional · Captação de clientes</small></span>
           </a>
         </div>
       </div>
@@ -232,8 +203,8 @@
             <span class="service__number">03</span>
             <h3 class="service__title"><a href="/sharepoint-e-teams/">Arquivos no SharePoint e no Teams</a></h3>
             <div class="service__text">
-              <p class="service__teaser">Arquivos organizados, com permissão por grupo e backup automático.</p>
-              <details class="service__more"><summary>Ver detalhes</summary><p>Estrutura de pastas por área de negócio, permissão por grupo, versionamento ligado e backup automático. Acaba o arquivo importante guardado no notebook de uma pessoa só — e o time realmente passa a usar.</p></details>
+              <p class="service__teaser">Arquivos organizados, com permissão por grupo e histórico de versões.</p>
+              <details class="service__more"><summary>Ver detalhes</summary><p>Estrutura de pastas por área de negócio, permissão por grupo, histórico de versões ligado e recuperação de arquivos configurada. Acaba o arquivo importante guardado no notebook de uma pessoa só — e o time realmente passa a usar.</p></details>
               <a class="link-arrow" href="/sharepoint-e-teams/">SharePoint e Teams</a>
             </div>
           </li>
@@ -274,27 +245,22 @@
         </div>
       </div>
 
-      <div class="cases">
-        <a class="case-card" href="https://www.cafecapiau.com.br/" target="_blank" rel="noopener">
-          <div class="case-card__media">
-            <img src="/assets/case-cafecapiau.jpg" alt="Página inicial da loja Café Capiau, uma loja virtual de café mineiro" width="640" height="310" loading="lazy">
-          </div>
-          <div class="case-card__body">
-            <p class="case-card__kicker">Loja virtual · Plataforma SaaS</p>
-            <h3 class="case-card__title">Café Capiau</h3>
-            <p class="case-card__text">E-commerce de café especial da Serra do Caparaó. Cuidamos da loja, do domínio, do e-mail corporativo e da gestão de anúncios.</p>
+      <div class="works">
+        <a class="work" href="https://www.cafecapiau.com.br/" target="_blank" rel="noopener">
+          <img class="work__shot" src="/assets/case-cafecapiau.webp" alt="Página inicial da loja virtual Café Capiau" width="1374" height="563" loading="lazy">
+          <div class="work__body">
+            <p class="work__kind">Loja virtual</p>
+            <h3>Café Capiau</h3>
+            <p>E-commerce de café especial da Serra do Caparaó. Cuidamos da loja, do domínio, do e-mail corporativo e da gestão de anúncios.</p>
             <span class="link-arrow">Ver loja</span>
           </div>
         </a>
-
-        <a class="case-card" href="https://www.saboresqueficam.pt/" target="_blank" rel="noopener">
-          <div class="case-card__media case-card__media--logo">
-            <img src="/assets/logo-saboresqueficam.png" alt="Logo do Sabores que Ficam" width="140" height="140" loading="lazy">
-          </div>
-          <div class="case-card__body">
-            <p class="case-card__kicker">Site institucional · Lead-gen</p>
-            <h3 class="case-card__title">Sabores que Ficam</h3>
-            <p class="case-card__text">Site institucional para um buffet/catering em Lisboa, com formulário de orçamento e ficha de Google Meu Negócio configurada.</p>
+        <a class="work work--flip" href="https://www.saboresqueficam.pt/" target="_blank" rel="noopener">
+          <img class="work__shot" src="/assets/case-saboresqueficam.webp" alt="Página inicial do site Sabores que Ficam, catering em Lisboa" width="1376" height="868" loading="lazy">
+          <div class="work__body">
+            <p class="work__kind">Site institucional</p>
+            <h3>Sabores que Ficam</h3>
+            <p>Site de catering e chef privado em Lisboa, com pedido de orçamento e ficha no Google configurada.</p>
             <span class="link-arrow">Ver site</span>
           </div>
         </a>
@@ -331,10 +297,40 @@
             <li class="after-item">E-mail autenticado (SPF, DKIM, DMARC) chegando certo</li>
             <li class="after-item">MFA e acesso condicional ativos para toda a equipe</li>
             <li class="after-item">Licenças revisadas contra o uso real, todo mês</li>
-            <li class="after-item">Backup automático e permissão por grupo no SharePoint</li>
+            <li class="after-item">Histórico de versões e permissão por grupo no SharePoint</li>
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="desk" id="suporte">
+    <div class="container desk__grid">
+      <div class="desk__copy">
+        <h2>Pediu ajuda, ficou registrado.</h2>
+        <p class="lead">Cliente Tenant Flow abre chamado pelo site, sem senha, e acompanha tudo por e-mail.</p>
+        <dl class="desk__points">
+          <div><dt>Número e confirmação</dt><dd>Você recebe o número do chamado por e-mail, e nossa equipe é avisada na mesma hora.</dd></div>
+          <div><dt>Prazo na tela</dt><dd>O tempo da primeira resposta muda conforme a urgência e aparece antes de enviar.</dd></div>
+          <div><dt>Resultado por escrito</dt><dd>No encerramento, fica registrado o que foi feito, para consultar depois.</dd></div>
+        </dl>
+        <a class="link-arrow" href="/suporte/">Já sou cliente: abrir chamado</a>
+      </div>
+
+      <figure class="ticket" aria-label="Exemplo ilustrativo de um chamado resolvido">
+        <div class="ticket__head">
+          <div>
+            <p class="ticket__label">Chamado</p>
+            <p class="ticket__subject">Equipe não recebe e-mails de fora</p>
+          </div>
+          <span class="ticket__tag">Exemplo ilustrativo</span>
+        </div>
+        <ol class="ticket__steps">
+          <li><p class="ticket__label">Descrição</p><p>Desde cedo ninguém recebe mensagens de clientes. Entre nós, funciona.</p></li>
+          <li><p class="ticket__label">Próximos passos</p><p>Urgência alta. Vamos responder em até 4 horas úteis.</p></li>
+          <li class="is-done"><p class="ticket__label">Resultado</p><p>O registro MX apontava para o provedor antigo. Corrigido e testado com a equipe.</p></li>
+        </ol>
+      </figure>
     </div>
   </section>
 
@@ -406,8 +402,8 @@
           <dd>de diagnóstico inicial, gratuito e sem compromisso</dd>
         </div>
         <div class="promise">
-          <dt>Zero paradas</dt>
-          <dd>na migração: a cópia roda em paralelo e a troca é fora do expediente</dd>
+          <dt>Em paralelo</dt>
+          <dd>é como a migração roda: o e-mail atual segue no ar e a troca é fora do expediente</dd>
         </div>
         <div class="promise">
           <dt>1 dia útil</dt>
@@ -428,7 +424,7 @@
       <div class="section-head">
         <p class="section-head__label">Preços</p>
         <div>
-          <h2>Você sabe o preço antes de começar.</h2>
+          <h2>Preço fechado por escrito, antes de começar.</h2>
           <p class="section-head__intro">O diagnóstico não custa nada. A partir dele, você aprova cada etapa antes de ela começar.</p>
         </div>
       </div>
@@ -451,7 +447,7 @@
           <h3 class="plan__name">Projeto pontual</h3>
           <p class="plan__summary">Migração, site, loja virtual ou correção com começo, meio e fim.</p>
           <!-- Quando tiver o valor, troque "Sob consulta" por, por exemplo, "R$ 1.500" -->
-          <p class="plan__price">A partir de <span class="plan__value">Sob consulta</span></p>
+          <p class="plan__price">Investimento <span class="plan__value">Sob consulta</span></p>
           <p class="plan__note">Varia com o número de caixas, o volume de arquivos e o estado do ambiente.</p>
           <ul class="plan__features">
             <li>Escopo e prazo fechados antes de começar</li>
@@ -463,17 +459,17 @@
         </article>
 
         <article class="plan plan--highlight">
-          <span class="plan__badge">Mais escolhido</span>
+          <span class="plan__badge">Acompanhamento contínuo</span>
           <h3 class="plan__name">Suporte mensal</h3>
           <p class="plan__summary">Alguém responsável pelo seu Microsoft 365 todo mês, não só quando quebra.</p>
           <!-- Quando tiver o valor, troque "Sob consulta" por, por exemplo, "R$ 900/mês" -->
-          <p class="plan__price">A partir de <span class="plan__value">Sob consulta</span></p>
+          <p class="plan__price">Investimento <span class="plan__value">Sob consulta</span></p>
           <p class="plan__note">Varia com o número de usuários e o nível de atendimento contratado.</p>
           <ul class="plan__features">
             <li>Atendimento com prazo de resposta definido</li>
             <li>Administração do tenant Microsoft 365</li>
             <li>Revisão periódica de licenças e segurança</li>
-            <li>Canal direto, sem fila de chamado genérico</li>
+            <li>Chamado com número, prazo e histórico por e-mail</li>
           </ul>
           <a class="button button--outline" href="/suporte-exchange-online/">Ver o que entra no suporte</a>
         </article>
@@ -601,6 +597,7 @@
           <span class="brand__name">Tenant Flow</span>
         </a>
         <p>Microsoft 365, e-mail corporativo e infraestrutura de TI para empresas que não podem parar. Também fazemos sites, lojas virtuais e gestão de anúncios.</p>
+        <p class="site-footer__reach"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg> Atendimento remoto no Brasil e em Portugal</p>
         <p class="site-footer__audience">Atendemos escritórios de contabilidade, escritórios de advocacia e empresas do setor financeiro.</p>
       </div>
 
@@ -618,6 +615,7 @@
       <div>
         <p class="site-footer__title">Conteúdo</p>
         <ul class="site-footer__links">
+          <li><a href="/ferramentas/teste-spf-dkim-dmarc/">Teste de SPF, DKIM e DMARC</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/blog/migrar-google-workspace-para-microsoft-365/">Migrar do Google Workspace</a></li>
           <li><a href="/blog/quanto-custa-microsoft-365-para-empresas/">Quanto custa o Microsoft 365</a></li>
@@ -636,17 +634,19 @@
           <li><a href="/#processo">Como trabalhamos</a></li>
           <li><a href="/#precos">Preços</a></li>
           <li><a href="/#faq">Perguntas frequentes</a></li>
+          <li><a href="/suporte/">Área do cliente</a></li>
           <li><a href="mailto:contato@tenantflow.com.br">contato@tenantflow.com.br</a></li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__legal">
-      <p>A Tenant Flow é uma empresa de TI independente. Não somos a Microsoft, o Google ou a Meta, nem somos afiliados ou patrocinados por essas empresas — os nomes de produtos citados servem apenas para indicar compatibilidade. Nossa equipe de atendimento conta com um técnico certificado nessas tecnologias.</p>
-      <p>© 2026 Tenant Flow · <a href="/seguranca-e-privacidade.html">Segurança e privacidade</a></p>
+      <p>A Tenant Flow é uma empresa de TI independente. Não somos a Microsoft, o Google ou a Meta, nem somos afiliados ou patrocinados por essas empresas — os nomes de produtos citados servem apenas para indicar compatibilidade.</p>
+      <p>© 2026 Tenant Flow · <a href="/seguranca-e-privacidade.html">Segurança e privacidade</a> · <button class="consent-link" type="button" data-consent-open>Preferências de cookies</button></p>
     </div>
   </div>
 </footer>
 
+<script src="/assets/email-check.js?v=20261227b" defer></script>
 </body>
 </html>

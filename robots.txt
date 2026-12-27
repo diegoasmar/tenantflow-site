@@ -1,8 +1,5 @@
 # https://tenantflow.com.br
 User-agent: *
 Allow: /
-Disallow: /*?utm_
-Disallow: /*?gclid=
-Disallow: /*?fbclid=
 
 Sitemap: https://tenantflow.com.br/sitemap.xml

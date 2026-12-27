@@ -7,13 +7,13 @@
   <meta name="description" content="Área para clientes Tenant Flow abrirem um chamado de suporte. Conte o que aconteceu e a gente responde por e-mail.">
   <link rel="canonical" href="https://tenantflow.com.br/suporte/">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#f6f4ef">
+  <meta name="theme-color" content="#07090b">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261025d">
-  <script src="/assets/site.js?v=20261025d" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261227b">
+  <script src="/assets/site.js?v=20261227b" defer></script>
 
   <style>
     /* Estilos só desta página (não mexem em assets/site.css). O card de
@@ -27,8 +27,13 @@
 
     .ticket-wrap {
       width: 100%;
-      max-width: 32rem;
-      margin-inline: auto;
+      display: grid;
+      gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+      align-items: start;
+    }
+
+    @media (min-width: 60rem) {
+      .ticket-wrap { grid-template-columns: minmax(0, 32rem) minmax(0, 1fr); }
     }
 
     .ticket-card {
@@ -100,9 +105,45 @@
       cursor: pointer;
     }
 
-    .ticket-success {
-      text-align: center;
+    .ticket-sla {
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      background: var(--accent-tint);
+      font-size: var(--fs-small);
+      color: var(--ink);
     }
+
+    .ticket-aside h2 {
+      font-size: var(--fs-h3);
+    }
+
+    .ticket-aside h2:not(:first-child) {
+      margin-top: 2.5rem;
+    }
+
+    .ticket-aside p {
+      margin-top: 0.75rem;
+      font-size: var(--fs-small);
+    }
+
+    .ticket-prazos {
+      margin-top: 1rem;
+      border-top: 1px solid var(--ink);
+    }
+
+    .ticket-prazos div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: var(--fs-small);
+    }
+
+    .ticket-prazos dt { color: var(--ink); font-weight: 600; }
+    .ticket-prazos dd { text-align: right; }
+
+    #chamado-telefone-field[hidden] { display: none; }
 
     .ticket-success__code {
       font-family: var(--font-serif);
@@ -150,8 +191,11 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="Tenant Flow, página inicial">
-      <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#2f8a9e" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#2f8a9e"/></svg>
-      <span class="brand__name">Tenant Flow</span>
+      <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg>
+      <span class="brand__stack">
+        <span class="brand__name">Tenant Flow</span>
+        <span class="brand__tagline" aria-hidden="true">Seu suporte de TI na nuvem</span>
+      </span>
     </a>
 
     <nav class="nav" aria-label="Principal">
@@ -166,6 +210,7 @@
               <a href="/sites-e-lojas-virtuais/"><strong>Sites, lojas e domínios</strong><span>Site institucional, e-commerce e DNS</span></a>
           </div>
         </li>
+        <li><a class="nav__link" href="/ferramentas/teste-spf-dkim-dmarc/">Teste de e-mail</a></li>
         <li><a class="nav__link" href="/#processo">Como trabalhamos</a></li>
         <li><a class="nav__link" href="/#precos">Preços</a></li>
         <li><a class="nav__link" href="/blog/">Blog</a></li>
@@ -184,16 +229,19 @@
     </button>
   </div>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
     <div class="container mobile-menu__inner">
       <a href="/migracao-microsoft-365/">Migração para Microsoft 365</a>
       <a href="/suporte-exchange-online/">Suporte Exchange Online</a>
       <a href="/sharepoint-e-teams/">SharePoint e Teams</a>
       <a href="/seguranca-e-licenciamento-microsoft-365/">Segurança e licenças</a>
       <a href="/sites-e-lojas-virtuais/">Sites, lojas e domínios</a>
+      <a href="/ferramentas/teste-spf-dkim-dmarc/">Teste grátis de e-mail</a>
+      <a href="/#trabalhos">Trabalhos</a>
       <a href="/#processo">Como trabalhamos</a>
       <a href="/#precos">Preços</a>
       <a href="/blog/">Blog</a>
+      <a href="/#faq">Perguntas frequentes</a>
       <a class="mobile-menu__client" href="/suporte/">Área do cliente</a>
       <a class="button button--block" href="/#contato">Agendar diagnóstico</a>
     </div>
@@ -205,43 +253,44 @@
     <div class="container">
       <nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li aria-current="page">Suporte</li></ol></nav>
       <h1>Abrir chamado</h1>
-      <p class="lead">Área para quem já é cliente Tenant Flow. Conte o que aconteceu que a gente responde por e-mail — sem fila de atendimento automático, sem robô.</p>
+      <p class="lead">Área para quem já é cliente Tenant Flow. Cada chamado recebe um número, um prazo de resposta e uma confirmação por e-mail.</p>
     </div>
   </header>
 
   <section class="ticket-section">
     <div class="container ticket-wrap">
-
+      <div>
       <div class="ticket-card" id="identify-card">
-        <p class="ticket-card__eyebrow">Identifique-se</p>
-        <h2>Antes de começar</h2>
-        <p class="ticket-card__intro">Rápido, sem senha — só para sabermos quem está falando com a gente. Seu navegador lembra isso para a próxima vez.</p>
+        <h2>Quem está falando?</h2>
+        <p class="ticket-card__intro">Sem senha. Seu navegador lembra destes dados na próxima vez.</p>
 
         <form class="form" id="identify-form" novalidate>
           <div class="field">
             <label for="id-nome">Nome</label>
-            <input id="id-nome" name="nome" type="text" autocomplete="name" required>
+            <input id="id-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="id-nome-error">
+            <p class="field__error" id="id-nome-error"></p>
           </div>
           <div class="field" id="id-empresa-field">
             <label for="id-empresa">Empresa</label>
-            <select id="id-empresa" name="empresa" required>
+            <select id="id-empresa" name="empresa" required aria-describedby="id-empresa-error">
               <option value="" disabled selected>Selecione...</option>
               <option value="capiau">Café Capiau</option>
               <option value="sabores">Sabores que Ficam</option>
               <option value="tenantflow">Tenant Flow</option>
             </select>
+            <p class="field__error" id="id-empresa-error"></p>
           </div>
           <div class="field">
             <label for="id-email">E-mail de trabalho</label>
-            <input id="id-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required>
+            <input id="id-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="id-email-error">
+            <p class="field__error" id="id-email-error"></p>
           </div>
           <button class="button button--block" type="submit">Continuar</button>
         </form>
       </div>
 
       <div class="ticket-card" id="ticket-card" hidden>
-        <p class="ticket-card__eyebrow">Abrir chamado</p>
-        <h2>O que aconteceu?</h2>
+        <h2 id="ticket-title" tabindex="-1">O que aconteceu?</h2>
         <p class="ticket-who">Em nome de <strong id="greet-nome"></strong>, <strong id="greet-empresa"></strong> (<span id="greet-email"></span>).<button type="button" class="link-reset" id="switch-identity">Não é você? Trocar</button></p>
 
         <form class="form" id="ticket-form" novalidate>
@@ -253,7 +302,7 @@
           <div class="form__row">
             <div class="field">
               <label for="chamado-servico">Serviço afetado</label>
-              <select id="chamado-servico" name="servico" required>
+              <select id="chamado-servico" name="servico" required aria-describedby="chamado-servico-error">
                 <option value="" disabled selected>Selecione...</option>
                 <optgroup label="Microsoft 365">
                   <option>Migração para Microsoft 365</option>
@@ -267,16 +316,32 @@
                   <option>Outro assunto</option>
                 </optgroup>
               </select>
+              <p class="field__error" id="chamado-servico-error"></p>
             </div>
             <div class="field">
               <label for="chamado-urgencia">Urgência</label>
-              <select id="chamado-urgencia" name="urgencia" required>
+              <select id="chamado-urgencia" name="urgencia" required aria-describedby="chamado-sla">
                 <option>Baixa — pode esperar</option>
                 <option selected>Média</option>
                 <option>Alta</option>
                 <option>Urgente — parou o trabalho</option>
               </select>
             </div>
+          </div>
+
+          <p class="ticket-sla" id="chamado-sla" role="status"></p>
+
+          <div class="field">
+            <label for="chamado-resumo">Resumo do problema</label>
+            <input id="chamado-resumo" name="resumo" type="text" maxlength="200" required placeholder="Ex.: Não consigo enviar e-mail" aria-describedby="chamado-resumo-error">
+            <p class="field__error" id="chamado-resumo-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="chamado-descricao">Descreva o que aconteceu</label>
+            <textarea id="chamado-descricao" name="descricao" rows="6" maxlength="2400" required placeholder="Quando começou, quem é afetado, se já tentou alguma coisa..." aria-describedby="chamado-descricao-error chamado-senha"></textarea>
+            <p class="field__error" id="chamado-descricao-error"></p>
+            <p class="form__note" id="chamado-senha">Não envie senhas nem códigos de acesso.</p>
           </div>
 
           <div class="field">
@@ -289,14 +354,10 @@
             </select>
           </div>
 
-          <div class="field">
-            <label for="chamado-resumo">Resumo do problema</label>
-            <input id="chamado-resumo" name="resumo" type="text" required placeholder="Ex.: Não consigo enviar e-mail">
-          </div>
-
-          <div class="field">
-            <label for="chamado-descricao">Descreva o que aconteceu</label>
-            <textarea id="chamado-descricao" name="descricao" rows="5" required placeholder="Quando começou, quem é afetado, se já tentou alguma coisa..."></textarea>
+          <div class="field" id="chamado-telefone-field" hidden>
+            <label for="chamado-telefone">Número com DDD ou código do país</label>
+            <input id="chamado-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="chamado-telefone-error">
+            <p class="field__error" id="chamado-telefone-error"></p>
           </div>
 
           <button class="button button--block" type="submit">Abrir chamado</button>
@@ -305,12 +366,29 @@
         </form>
 
         <div class="ticket-success" id="ticket-success" hidden>
-          <p class="ticket-success__code">Chamado recebido</p>
-          <p>Em instantes você recebe um e-mail de confirmação com o número do chamado. Respondemos por e-mail, geralmente no mesmo dia útil.</p>
+          <p class="ticket-success__code" id="success-title" tabindex="-1">Chamado recebido</p>
+          <p id="success-summary"></p>
+          <p>A confirmação com o número do chamado chega por e-mail em instantes. Se não aparecer, olhe a pasta de spam.</p>
           <button type="button" class="button button--outline button--block" id="new-ticket">Abrir outro chamado</button>
         </div>
       </div>
+      </div>
 
+      <aside class="ticket-aside" aria-label="Como funciona o suporte">
+        <h2>Prazo da primeira resposta</h2>
+        <dl class="ticket-prazos">
+          <div><dt>Urgente, parou o trabalho</dt><dd>até 1 hora, em horário comercial</dd></div>
+          <div><dt>Alta</dt><dd>até 4 horas úteis</dd></div>
+          <div><dt>Média</dt><dd>até 1 dia útil</dd></div>
+          <div><dt>Baixa</dt><dd>até 2 dias úteis</dd></div>
+        </dl>
+
+        <h2>O que ajuda a resolver mais rápido</h2>
+        <p>Diga quando começou, quem é afetado e a mensagem de erro exata. Se mudou algo antes do problema, conte também.</p>
+
+        <h2>O formulário não funcionou?</h2>
+        <p>Escreva para <a class="text-link" href="mailto:suporte@tenantflow.com.br">suporte@tenantflow.com.br</a> com o nome da empresa no assunto.</p>
+      </aside>
     </div>
   </section>
 </main>
@@ -320,11 +398,12 @@
     <div class="site-footer__grid">
       <div class="site-footer__about">
         <a class="brand" href="/">
-          <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#2f8a9e" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#2f8a9e"/></svg>
+          <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4 37.6 13v18L22 40 6.4 31V13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 22V4M22 22 6.4 31" stroke="currentColor" stroke-width="1.4" stroke-opacity=".45"/><path d="M22 22 37.6 31" stroke="#56d6e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#56d6e2"/></svg>
           <span class="brand__name">Tenant Flow</span>
         </a>
         <p>Microsoft 365, e-mail corporativo e infraestrutura de TI para empresas que não podem parar. Também fazemos sites, lojas virtuais e gestão de anúncios.</p>
         <p class="site-footer__reach"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M7.6 10h8.8M12 5.4v9.2" stroke="#ffe900" stroke-width=".7"/><path d="M10.1 7.6h3.8v3.3c0 1.2-.9 2-1.9 2.3-1-.3-1.9-1.1-1.9-2.3z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg> Atendimento remoto no Brasil e em Portugal</p>
+        <p class="site-footer__audience">Atendemos escritórios de contabilidade, escritórios de advocacia e empresas do setor financeiro.</p>
       </div>
 
       <div>
@@ -341,27 +420,34 @@
       <div>
         <p class="site-footer__title">Conteúdo</p>
         <ul class="site-footer__links">
+          <li><a href="/ferramentas/teste-spf-dkim-dmarc/">Teste de SPF, DKIM e DMARC</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/blog/migrar-google-workspace-para-microsoft-365/">Migrar do Google Workspace</a></li>
           <li><a href="/blog/quanto-custa-microsoft-365-para-empresas/">Quanto custa o Microsoft 365</a></li>
           <li><a href="/blog/email-caindo-no-spam-spf-dkim-dmarc/">E-mail caindo no spam</a></li>
+          <li><a href="/blog/suporte-de-ti-remoto-para-empresas/">Suporte de TI remoto</a></li>
+          <li><a href="/blog/como-criar-email-corporativo/">Criar e-mail corporativo</a></li>
+          <li><a href="/blog/suporte-para-perda-de-dados-na-empresa/">Suporte para perda de dados</a></li>
+          <li><a href="/blog/desenvolvedor-de-site-institucional-e-loja-virtual/">Escolher um desenvolvedor de site</a></li>
         </ul>
       </div>
 
       <div>
         <p class="site-footer__title">Empresa</p>
         <ul class="site-footer__links">
+          <li><a href="/#trabalhos">Trabalhos</a></li>
           <li><a href="/#processo">Como trabalhamos</a></li>
           <li><a href="/#precos">Preços</a></li>
           <li><a href="/#faq">Perguntas frequentes</a></li>
+          <li><a href="/suporte/">Área do cliente</a></li>
           <li><a href="mailto:contato@tenantflow.com.br">contato@tenantflow.com.br</a></li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__legal">
-      <p>A Tenant Flow é uma empresa de TI independente. Não somos a Microsoft, o Google ou a Meta, nem somos afiliados ou patrocinados por essas empresas — os nomes de produtos citados servem apenas para indicar compatibilidade. Nossa equipe de atendimento conta com um técnico certificado nessas tecnologias.</p>
-      <p>© 2026 Tenant Flow · <a href="/seguranca-e-privacidade.html">Segurança e privacidade</a></p>
+      <p>A Tenant Flow é uma empresa de TI independente. Não somos a Microsoft, o Google ou a Meta, nem somos afiliados ou patrocinados por essas empresas — os nomes de produtos citados servem apenas para indicar compatibilidade.</p>
+      <p>© 2026 Tenant Flow · <a href="/seguranca-e-privacidade.html">Segurança e privacidade</a> · <button class="consent-link" type="button" data-consent-open>Preferências de cookies</button></p>
     </div>
   </div>
 </footer>
@@ -369,6 +455,8 @@
 <script>
 (function () {
   var STORAGE_KEY = 'tf_ticket_identity';
+  var DRAFT_KEY = 'tf_ticket_draft';
+  var SENT_KEY = 'tf_ticket_sent';
   var ZOHO_SHARED_TOKEN = 'edbsne49fa01779d1b41ac0472c853dbf08f4';
   var COMPANIES = {
     capiau:      { label: 'Café Capiau',          token: 'edbsn8c6d6998b106eeab65a5b2581b31700161034a3a27e71c7ee4ba0905007ad908' },
@@ -376,120 +464,9 @@
     tenantflow:  { label: 'Tenant Flow',           token: 'edbsn43f95792cc4b10588b3d35cf658d236f75bd7b3b757e4f400bd1d75c5aad6d81' }
   };
 
-  var params = new URLSearchParams(window.location.search);
-  var lockedEmpresa = params.get('empresa');
-  if (!COMPANIES[lockedEmpresa]) lockedEmpresa = null;
-
-  var identifyCard = document.getElementById('identify-card');
-  var ticketCard = document.getElementById('ticket-card');
-  var identifyForm = document.getElementById('identify-form');
-  var ticketForm = document.getElementById('ticket-form');
-  var ticketSuccess = document.getElementById('ticket-success');
-  var switchBtn = document.getElementById('switch-identity');
-  var newTicketBtn = document.getElementById('new-ticket');
-  var empresaField = document.getElementById('id-empresa-field');
-  var empresaSelect = document.getElementById('id-empresa');
-
-  // Quando o link já chega com a empresa certa (?empresa=sabores), esconde o
-  // seletor e trava o valor — a pessoa não escolhe, não erra e não pode abrir
-  // chamado em nome de outro cliente por engano.
-  if (lockedEmpresa) {
-    empresaSelect.value = lockedEmpresa;
-    empresaField.hidden = true;
-    empresaSelect.required = false;
-  }
-
-  function loadIdentity() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function saveIdentity(identity) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(identity)); } catch (e) {}
-  }
-
-  function clearIdentity() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  }
-
-  function showTicketStep(identity) {
-    document.getElementById('greet-nome').textContent = identity.nome;
-    document.getElementById('greet-empresa').textContent = (COMPANIES[identity.empresaKey] || {}).label || identity.empresaKey;
-    document.getElementById('greet-email').textContent = identity.email;
-    identifyCard.hidden = true;
-    ticketCard.hidden = false;
-  }
-
-  function showIdentifyStep() {
-    ticketCard.hidden = true;
-    identifyCard.hidden = false;
-    identifyForm.reset();
-    if (lockedEmpresa) {
-      empresaSelect.value = lockedEmpresa;
-      empresaField.hidden = true;
-      empresaSelect.required = false;
-    }
-  }
-
-  // Depois que o Zoho cria o chamado, ele redireciona de volta pra cá com
-  // ?enviado=1 — é assim (não por AJAX) que sabemos que deu certo.
-  if (params.get('enviado') === '1') {
-    var identity = loadIdentity();
-    identifyCard.hidden = true;
-    ticketCard.hidden = false;
-    ticketForm.hidden = true;
-    ticketSuccess.hidden = false;
-    if (identity) {
-      document.getElementById('greet-nome').textContent = identity.nome;
-      document.getElementById('greet-empresa').textContent = (COMPANIES[identity.empresaKey] || {}).label || identity.empresaKey;
-      document.getElementById('greet-email').textContent = identity.email;
-    }
-  } else {
-    var existing = loadIdentity();
-    if (existing && existing.nome && existing.empresaKey && existing.email && (!lockedEmpresa || existing.empresaKey === lockedEmpresa)) {
-      showTicketStep(existing);
-    }
-  }
-
-  identifyForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var data = new FormData(identifyForm);
-    var empresaKey = lockedEmpresa || String(data.get('empresa') || '');
-    if (!COMPANIES[empresaKey]) return;
-    var identity = {
-      nome: String(data.get('nome') || '').trim(),
-      empresaKey: empresaKey,
-      email: String(data.get('email') || '').trim()
-    };
-    if (!identity.nome || !identity.email) return;
-    saveIdentity(identity);
-    showTicketStep(identity);
-  });
-
-  switchBtn.addEventListener('click', function () {
-    clearIdentity();
-    showIdentifyStep();
-  });
-
-  newTicketBtn.addEventListener('click', function () {
-    // Volta pra URL limpa (sem ?enviado=1) pra poder abrir outro chamado.
-    var url = new URL(window.location.href);
-    url.searchParams.delete('enviado');
-    window.location.href = url.toString();
-  });
-
-  function splitName(full) {
-    var parts = full.trim().split(/\s+/).filter(Boolean);
-    if (parts.length <= 1) return { first: '', last: parts[0] || '' };
-    return { first: parts[0], last: parts.slice(1).join(' ') };
-  }
-
-  // SLA de primeira resposta por nível de urgência — mostrado em "Próximos
-  // passos" assim que o chamado é aberto, pra nunca ficar em branco antes de
-  // um agente responder de verdade.
+  /* Prazo da primeira resposta por urgência. Aparece na tela e vai no campo
+     "Próximos passos" do chamado. Se mudar aqui, mude também a tabela
+     "Prazo da primeira resposta" no HTML desta página. */
   var SLA_POR_URGENCIA = {
     'Baixa — pode esperar': 'Vamos responder em até 2 dias úteis.',
     'Média': 'Vamos responder em até 1 dia útil.',
@@ -497,11 +474,139 @@
     'Urgente — parou o trabalho': 'Vamos responder em até 1 hora (em horário comercial).'
   };
 
-  function buildAndSubmitZohoForm(identity, fields) {
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(window.location.search);
+  var lockedEmpresa = params.get('empresa');
+  if (!Object.prototype.hasOwnProperty.call(COMPANIES, lockedEmpresa)) lockedEmpresa = null;
+
+  var identifyForm = $('identify-form');
+  var ticketForm = $('ticket-form');
+  var submitBtn = ticketForm.querySelector('button[type="submit"]');
+  var submitLabel = submitBtn.textContent;
+  var sending = false;
+
+  /* Armazenamento com proteção: em janela privada ele pode falhar. */
+  function store(area, key, value) {
+    try {
+      if (value === undefined) return JSON.parse(area().getItem(key) || 'null');
+      if (value === null) area().removeItem(key);
+      else area().setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return null;
+    }
+  }
+  var local = function () { return window.localStorage; };
+  var session = function () { return window.sessionStorage; };
+
+  /* A identidade fica também em memória, para o caso de o navegador bloquear o armazenamento. */
+  var current = null;
+
+  function lockCompany() {
+    if (!lockedEmpresa) return;
+    $('id-empresa').value = lockedEmpresa;
+    $('id-empresa-field').hidden = true;
+  }
+
+  function fillIdentity(identity) {
+    $('greet-nome').textContent = identity.nome;
+    $('greet-empresa').textContent = COMPANIES[identity.empresaKey].label;
+    $('greet-email').textContent = identity.email;
+  }
+
+  function showTicketStep(identity, moveFocus) {
+    current = identity;
+    fillIdentity(identity);
+    $('identify-card').hidden = true;
+    $('ticket-card').hidden = false;
+    if (moveFocus) $('ticket-title').focus();
+  }
+
+  function showIdentifyStep() {
+    current = null;
+    $('ticket-card').hidden = true;
+    $('identify-card').hidden = false;
+    identifyForm.reset();
+    lockCompany();
+    $('id-nome').focus();
+  }
+
+  function showSuccess(sent) {
+    $('identify-card').hidden = true;
+    $('ticket-card').hidden = false;
+    ticketForm.hidden = true;
+    $('ticket-title').hidden = true;
+    document.querySelector('.ticket-who').hidden = true;
+    $('ticket-success').hidden = false;
+    $('success-summary').textContent = sent ? '“' + sent.resumo + '”. ' + (SLA_POR_URGENCIA[sent.urgencia] || '') : '';
+    $('success-title').focus();
+  }
+
+  /* Validação: mensagem embaixo de cada campo. */
+  function validate(field) {
+    var value = field.value.trim();
+    var message = '';
+    if (field.required && !value) message = 'Preencha este campo.';
+    else if (field.type === 'email' && (!field.checkValidity() || !/@[^@\s]+\.[^@\s]{2,}$/.test(value))) message = 'Informe um e-mail válido, como nome@empresa.com.';
+    else if (field.type === 'tel' && value && value.replace(/\D/g, '').length < 8) message = 'Informe o número completo.';
+    var error = $(field.id + '-error');
+    if (error) error.textContent = message;
+    field.setAttribute('aria-invalid', message ? 'true' : 'false');
+    return !message;
+  }
+
+  function validateForm(form) {
+    var invalid = Array.prototype.filter.call(form.querySelectorAll('input, select, textarea'), function (f) {
+      return f.name !== '_honey' && !f.closest('[hidden]') && !validate(f);
+    });
+    if (invalid.length) invalid[0].focus();
+    return !invalid.length;
+  }
+
+  [identifyForm, ticketForm].forEach(function (form) {
+    form.addEventListener('input', function (event) {
+      if (event.target.getAttribute('aria-invalid') === 'true') validate(event.target);
+    });
+  });
+
+  function readFields() {
+    var data = new FormData(ticketForm);
+    var fields = {};
+    ['servico', 'urgencia', 'resposta', 'telefone', 'resumo', 'descricao'].forEach(function (name) {
+      fields[name] = String(data.get(name) || '').trim();
+    });
+    if (!needsPhone(fields.resposta)) fields.telefone = '';
+    return fields;
+  }
+
+  function needsPhone(resposta) { return resposta === 'WhatsApp' || resposta === 'Telefone'; }
+
+  function refreshTicketForm() {
+    var phone = needsPhone($('chamado-resposta').value);
+    $('chamado-telefone-field').hidden = !phone;
+    $('chamado-telefone').required = phone;
+    $('chamado-sla').textContent = SLA_POR_URGENCIA[$('chamado-urgencia').value];
+  }
+
+  /* Rascunho: se algo falhar no envio, o texto continua aqui ao voltar. */
+  function restoreDraft() {
+    var draft = store(session, DRAFT_KEY);
+    if (!draft) return;
+    Object.keys(draft).forEach(function (name) {
+      var field = ticketForm.elements[name];
+      if (field && draft[name]) field.value = draft[name];
+    });
+  }
+
+  function splitName(full) {
+    var parts = full.trim().split(/\s+/).filter(Boolean);
+    if (parts.length <= 1) return { first: '', last: parts[0] || '' };
+    return { first: parts[0], last: parts.slice(1).join(' ') };
+  }
+
+  function sendToZoho(identity, fields) {
     var cfg = COMPANIES[identity.empresaKey];
-    if (!cfg) return;
     var name = splitName(identity.nome);
-    var proximosPassos = SLA_POR_URGENCIA[fields.urgencia] || 'Vamos responder em breve.';
     var incidente = [
       'Descrição:',
       fields.descricao,
@@ -510,7 +615,8 @@
       'Serviço: ' + fields.servico,
       'Urgência: ' + fields.urgencia,
       'Resposta preferida: ' + fields.resposta
-    ].join('\n');
+    ];
+    if (fields.telefone) incidente.push('Telefone: ' + fields.telefone);
 
     var form = document.createElement('form');
     form.method = 'POST';
@@ -535,44 +641,87 @@
     addField('Contact Name', name.last);
     addField('Email', identity.email);
     addField('Subject', fields.resumo.slice(0, 255));
-    addField('Incidente', incidente.slice(0, 3000));
-    addField('Próximos passos', proximosPassos);
+    addField('Incidente', incidente.join('\n').slice(0, 3000));
+    addField('Próximos passos', SLA_POR_URGENCIA[fields.urgencia] || 'Vamos responder em breve.');
 
     document.body.appendChild(form);
     form.submit();
   }
 
+  identifyForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!validateForm(identifyForm)) return;
+    var identity = {
+      nome: $('id-nome').value.trim(),
+      empresaKey: lockedEmpresa || $('id-empresa').value,
+      email: $('id-email').value.trim()
+    };
+    store(local, STORAGE_KEY, identity);
+    showTicketStep(identity, true);
+  });
+
+  $('switch-identity').addEventListener('click', function () {
+    store(local, STORAGE_KEY, null);
+    showIdentifyStep();
+  });
+
+  $('new-ticket').addEventListener('click', function () {
+    store(session, SENT_KEY, null);
+    var url = new URL(window.location.href);
+    url.searchParams.delete('enviado');
+    window.location.href = url.toString();
+  });
+
+  ticketForm.addEventListener('change', refreshTicketForm);
+  ticketForm.addEventListener('input', function () { store(session, DRAFT_KEY, readFields()); });
+
   ticketForm.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (sending || !validateForm(ticketForm)) return;
+    if (!current) { showIdentifyStep(); return; }
+    if ($('chamado-website').value) return;
 
-    var invalid = Array.prototype.filter.call(ticketForm.querySelectorAll('[required]'), function (f) { return !f.value; });
-    if (invalid.length) { invalid[0].focus(); return; }
-
-    var identity = loadIdentity();
-    if (!identity) { showIdentifyStep(); return; }
-
-    var data = new FormData(ticketForm);
-    var trap = String(data.get('_honey') || '');
-    if (trap) return;
-
-    var fields = {
-      servico: String(data.get('servico') || ''),
-      urgencia: String(data.get('urgencia') || ''),
-      resposta: String(data.get('resposta') || ''),
-      resumo: String(data.get('resumo') || ''),
-      descricao: String(data.get('descricao') || '')
-    };
-
-    var submitBtn = ticketForm.querySelector('button[type="submit"]');
+    var fields = readFields();
+    sending = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Enviando…';
+    store(session, DRAFT_KEY, fields);
+    store(session, SENT_KEY, { resumo: fields.resumo, urgencia: fields.urgencia });
 
-    if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields.urgencia, empresa: identity.empresaKey });
-
-    // Navegação de verdade pro Zoho (não é fetch/AJAX) — por isso o
-    // "Enviando…" fica na tela até a página sair daqui.
-    buildAndSubmitZohoForm(identity, fields);
+    if (typeof window.gtag === 'function') window.gtag('event', 'abrir_chamado', { urgencia: fields.urgencia, empresa: current.empresaKey });
+    sendToZoho(current, fields);
   });
+
+  /* Voltou do Zoho pelo botão "voltar": libera o formulário de novo. */
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    sending = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = submitLabel;
+  });
+
+  lockCompany();
+  restoreDraft();
+  refreshTicketForm();
+
+  var saved = store(local, STORAGE_KEY);
+  if (saved && saved.nome && saved.email && Object.prototype.hasOwnProperty.call(COMPANIES, saved.empresaKey) && (!lockedEmpresa || saved.empresaKey === lockedEmpresa)) {
+    showTicketStep(saved);
+  }
+
+  /* Depois de criar o chamado, o Zoho devolve a pessoa com ?enviado=1. Só
+     mostramos a confirmação se o envio saiu desta aba. Com o armazenamento
+     bloqueado não dá para saber, então vale o que o Zoho disse. */
+  if (params.get('enviado') === '1') {
+    var sent = store(session, SENT_KEY);
+    var storageWorks = store(session, 'tf_teste', 1) === true;
+    store(session, 'tf_teste', null);
+    if (sent || !storageWorks) {
+      store(session, DRAFT_KEY, null);
+      ticketForm.reset();
+      showSuccess(sent);
+    }
+  }
 })();
 </script>
 </body>
