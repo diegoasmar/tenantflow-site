@@ -332,15 +332,102 @@
     } catch { /* sem armazenamento: o campo fica vazio */ }
   }
 
+  /* "O que está acontecendo aí?": mostra um caso por vez. Sem JavaScript,
+     todos os casos ficam visíveis. No celular, a resposta abre logo abaixo
+     da pergunta escolhida. */
+  function initClinic() {
+    const root = document.querySelector('[data-clinic]');
+    if (!root) return;
+    const buttons = [...root.querySelectorAll('button[aria-controls]')];
+    const panels = buttons.map((b) => document.getElementById(b.getAttribute('aria-controls')));
+    const side = panels[0].parentElement;
+    const wide = window.matchMedia('(min-width: 60rem)');
+
+    const show = (index) => {
+      buttons.forEach((b, i) => {
+        b.setAttribute('aria-pressed', String(i === index));
+        panels[i].hidden = i !== index;
+        (wide.matches ? side : b.parentElement).appendChild(panels[i]);
+      });
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => {
+      show(i);
+      track('caso_escolhido', { caso: b.textContent });
+    }));
+    const current = () => Math.max(0, buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+    wide.addEventListener('change', () => show(current()));
+    show(0);
+  }
+
+  /* Conta das licenças paradas: licenças × preço × 12. Nada é enviado. */
+  function initWaste() {
+    const form = document.getElementById('waste-form');
+    if (!form) return;
+    const idle = document.getElementById('waste-idle');
+    const price = document.getElementById('waste-price');
+    const currency = document.getElementById('waste-currency');
+    const total = document.getElementById('waste-total');
+    const month = document.getElementById('waste-month');
+    const cta = document.getElementById('waste-cta');
+
+    /* Aceita 60, 60,50, 60.50 e 1.200,00. */
+    const parsePrice = (text) => {
+      const clean = text.replace(/[^\d.,]/g, '');
+      const value = Number(clean.includes(',') ? clean.replace(/\./g, '').replace(',', '.') : clean);
+      return value > 0 && value <= 10000 ? value : null;
+    };
+
+    const update = () => {
+      const count = Number(idle.value);
+      const each = parsePrice(price.value);
+      document.getElementById('waste-idle-out').textContent = String(count);
+      price.setAttribute('aria-invalid', String(each === null));
+      if (each === null) {
+        total.textContent = '—';
+        month.textContent = 'Digite o preço de uma licença para ver a conta.';
+        return null;
+      }
+      const money = (value) => new Intl.NumberFormat(currency.value === 'EUR' ? 'pt-PT' : 'pt-BR', {
+        style: 'currency', currency: currency.value, useGrouping: 'always',
+        minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: Number.isInteger(value) ? 0 : 2
+      }).format(value);
+      const monthly = Math.round(count * each * 100) / 100;
+      const yearly = Math.round(monthly * 12);
+      total.textContent = money(yearly);
+      month.textContent = `${money(monthly)} por mês, em ${count} ${count === 1 ? 'licença' : 'licenças'} que ninguém usa.`;
+      return `Quero revisar as licenças da empresa. Pela conta do site, são ${count} sem uso, cerca de ${money(yearly)} por ano.`;
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    cta.addEventListener('click', (event) => {
+      const message = update();
+      const lead = document.getElementById('lead-form');
+      if (!lead) return;
+      event.preventDefault();
+      const option = lead.querySelector('option[data-key="seguranca"]');
+      if (option) option.selected = true;
+      const field = lead.querySelector('textarea');
+      if (message && field && (!field.value || field.dataset.auto)) {
+        field.value = message;
+        field.dataset.auto = '1';
+      }
+      document.getElementById('contato').scrollIntoView();
+      lead.querySelector('#nome').focus({ preventScroll: true });
+      track('conta_licencas', {});
+    });
+    update();
+  }
+
   /* Blocos entram suavemente conforme a página rola. Só marca o que ainda
      está abaixo da dobra, para nada piscar no carregamento. */
   function initReveal() {
     if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
 
     const groups = [
-      '.section-head', '.audience__inner > *', '.service', '.stack > div',
+      '.section-head', '.audience__inner > *', '.stack > div',
       '.steps-row > li', '.dx__copy', '.dx .report', '.promise', '.reach > *',
-      '.plan', '.post', '.work', '.ticket', '.transform__col', '.faq > details', '.contact__steps > li', '.contact__direct',
+      '.plan', '.post', '.work', '.ticket', '.guides > a', '.offer__list > li', '.faq > details', '.contact__steps > li', '.contact__direct',
       '.contact__card', '.checklist > li', '.steps > li', '.features > li',
       '.related', '.cta-band .container > *', '.table-wrap'
     ];
@@ -412,6 +499,8 @@
   initMobileMenu();
   initMobileCtaBar();
   initLeadForm();
+  initClinic();
+  initWaste();
   initReveal();
   initPrefetch();
 })();

@@ -23,8 +23,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261227b">
-  <script src="/assets/site.js?v=20261227b" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261227c">
+  <script src="/assets/site.js?v=20261227c" defer></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://tenantflow.com.br/#organization","name":"Tenant Flow","url":"https://tenantflow.com.br/","email":"contato@tenantflow.com.br","logo":{"@type":"ImageObject","url":"https://tenantflow.com.br/assets/logo-tenant-flow.png","width":512,"height":512},"description":"Empresa de TI para pequenas e médias empresas: Microsoft 365, e-mail corporativo, segurança, sites, lojas virtuais, administração de domínios e gestão de anúncios.","areaServed":[{"@type":"Country","name":"Brasil"},{"@type":"Country","name":"Portugal"}],"knowsAbout":["Microsoft 365","Exchange Online","SharePoint Online","Microsoft Teams","OneDrive","Segurança da informação","Licenciamento Microsoft","Criação de sites","Lojas virtuais","Registro e administração de domínios","DNS","Google Ads","Meta Ads"],"contactPoint":[{"@type":"ContactPoint","contactType":"vendas","email":"contato@tenantflow.com.br","availableLanguage":["Portuguese"],"areaServed":["BR","PT"]}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://tenantflow.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tenantflow.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Por que o e-mail da sua empresa cai no spam (SPF, DKIM e DMARC)","item":"https://tenantflow.com.br/blog/email-caindo-no-spam-spf-dkim-dmarc/"}]}</script>
@@ -127,6 +127,17 @@
       <div class="prose">
 <p>Quando o e-mail de uma empresa começa a cair no spam do cliente, o primeiro instinto costuma ser trocar de provedor. Quase sempre é a solução errada: na esmagadora maioria dos casos o problema não está em quem hospeda o e-mail, e sim em <strong>três registros de DNS</strong> que dizem ao mundo quem tem permissão de enviar mensagens em nome do seu domínio.</p>
 <p>Esses registros são o SPF, o DKIM e o DMARC. Este artigo explica o que cada um faz, por que eles quebram e em que ordem corrigir sem interromper o envio.</p>
+<div class="check check--dark article-check" data-email-check="artigo">
+<h2 class="check__heading">Veja como está o seu domínio</h2>
+<p class="check__intro">O teste lê os registros públicos na hora, sem cadastro.</p>
+<form class="check__form" novalidate>
+<label class="visually-hidden" for="check-domain">Domínio da empresa</label>
+<input id="check-domain" name="dominio" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="suaempresa.com.br" aria-describedby="check-status">
+<button class="button" type="submit">Testar agora</button>
+</form>
+<p class="check__status" id="check-status" data-status role="status">Não guardamos o domínio.</p>
+<div data-results></div>
+</div>
 <h2>O problema em uma frase</h2>
 <p>Qualquer pessoa no mundo pode escrever um e-mail dizendo ser <em>financeiro@suaempresa.com.br</em>. Nada no protocolo de e-mail impede isso. O que existe são mecanismos que permitem ao servidor de destino <strong>verificar</strong> se aquele remetente é legítimo. E é justamente a ausência dessa verificação que faz sua mensagem legítima ser tratada como suspeita.</p>
 <h2>SPF: quem pode enviar</h2>
@@ -294,5 +305,6 @@
   </div>
 </footer>
 
+<script src="/assets/email-check.js?v=20261227c" defer></script>
 </body>
 </html>
