@@ -670,20 +670,39 @@
     document.head.appendChild(rules);
   }
 
-  function initMobileCtaBar() {
-    if (document.querySelector('.mobile-cta-bar')) return;
-    const link = document.createElement('a');
-    link.className = 'mobile-cta-bar';
-    link.href = '/#contato';
-    link.textContent = 'Agendar diagnóstico';
-    link.addEventListener('click', () => track('mobile_cta_bar_click', {}));
-    document.body.appendChild(link);
+  /* Um único "Agendar diagnóstico" por tela. A barra do celular e o botão do
+     cabeçalho só aparecem quando nenhum botão da página, nem o formulário,
+     está visível. */
+  function initSingleCta() {
+    const root = document.documentElement;
+    const bar = document.createElement('a');
+    bar.className = 'mobile-cta-bar';
+    bar.href = '/#contato';
+    bar.textContent = 'Agendar diagnóstico';
+    bar.addEventListener('click', () => track('mobile_cta_bar_click', {}));
+
+    const own = document.querySelectorAll('main a.button[href*="#contato"], #contato, .site-footer');
+    const seen = new Set();
+    const update = () => root.classList.toggle('has-own-cta', seen.size > 0);
+    own.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) seen.add(el);
+    });
+    update();
+    document.body.appendChild(bar);
+
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target)));
+      update();
+    });
+    own.forEach((el) => observer.observe(el));
   }
 
   initConsent();
   initStickyHeader();
   initMobileMenu();
-  initMobileCtaBar();
+  initSingleCta();
   initLeadForm();
   initClinic();
   initWaste();
