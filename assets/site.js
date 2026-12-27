@@ -427,7 +427,7 @@
     const groups = [
       '.section-head', '.audience__inner > *', '.stack > div',
       '.steps-row > li', '.dx__copy', '.dx .report', '.promise', '.reach > *',
-      '.plan', '.post', '.work', '.ticket', '.guides > a', '.offer__list > li', '.faq > details', '.contact__steps > li', '.contact__direct',
+      '.plan', '.post', '.work__body', '.guides > a', '.offer__list > li', '.faq > details', '.contact__steps > li', '.contact__direct',
       '.contact__card', '.checklist > li', '.steps > li', '.features > li',
       '.related', '.cta-band .container > *', '.table-wrap'
     ];
@@ -474,6 +474,192 @@
     requestAnimationFrame(step);
   }
 
+  /* ------------------------------------------------------------------
+     Malha de cubos no topo das páginas, desenhada com o mesmo ângulo do
+     logo. Pontos de luz percorrem as linhas, como dados na rede. Durante o
+     teste de e-mail eles aceleram. Para quando sai da tela; com "reduzir
+     movimento" ligado, fica só a malha parada.
+     ------------------------------------------------------------------ */
+  function initLattice() {
+    const host = document.querySelector('.hero, .page-header');
+    if (!host) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'lattice';
+    canvas.setAttribute('aria-hidden', 'true');
+    host.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const SIDE = 74;
+    const DX = SIDE * Math.cos(Math.PI / 6);
+    const DIRS = [[0, -1], [1, -0.5], [1, 0.5], [0, 1], [-1, 0.5], [-1, -0.5]];
+    const still = prefersReducedMotion();
+    const grid = document.createElement('canvas');
+    let width = 0, height = 0, pulses = [], sparks = [], last = 0, frame = 0, visible = true;
+
+    const random = (n) => Math.floor(Math.random() * n);
+
+    /* Cada ponto fica em coluna c e altura r (r avança de meio em meio lado). */
+    const at = (c, r) => [c * DX, r * SIDE];
+
+    function spawn() {
+      const c = random(Math.ceil(width / DX) + 1);
+      const r = random(Math.ceil(height / SIDE) + 1) + (c % 2 ? 0.5 : 0);
+      return { c, r, dir: random(6), t: 0, trail: [], life: 7 + random(9), speed: 1.1 + Math.random() * 0.7 };
+    }
+
+    function resize() {
+      const box = host.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (Math.round(box.width) === width && Math.round(box.height) === height) return;
+      width = Math.round(box.width);
+      height = Math.round(box.height);
+      [canvas, grid].forEach((el) => {
+        el.width = width * ratio;
+        el.height = height * ratio;
+      });
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const g = grid.getContext('2d');
+      g.setTransform(ratio, 0, 0, ratio, 0, 0);
+      g.strokeStyle = 'rgba(120, 214, 228, 0.15)';
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let c = -1; c <= width / DX + 1; c += 1) {
+        for (let r = -1 + (Math.abs(c) % 2 ? 0.5 : 0); r <= height / SIDE + 1; r += 1) {
+          const [x, y] = at(c, r);
+          DIRS.slice(1, 4).forEach(([dc, dr]) => {
+            const [x2, y2] = at(c + dc, r + dr);
+            g.moveTo(x, y);
+            g.lineTo(x2, y2);
+          });
+        }
+      }
+      g.stroke();
+      pulses = Array.from({ length: Math.max(5, Math.min(16, Math.round(width * height / 70000))) }, spawn);
+      sparks = [];
+      if (still || !frame) paint();
+    }
+
+    function paint() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(grid, 0, 0, width, height);
+      if (still) return;
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1.8;
+      pulses.forEach(({ trail }) => {
+        for (let i = 1; i < trail.length; i += 1) {
+          ctx.strokeStyle = `rgba(110, 224, 238, ${(i / trail.length) * 0.85})`;
+          ctx.beginPath();
+          ctx.moveTo(trail[i - 1][0], trail[i - 1][1]);
+          ctx.lineTo(trail[i][0], trail[i][1]);
+          ctx.stroke();
+        }
+        const head = trail[trail.length - 1];
+        if (!head) return;
+        ctx.fillStyle = '#d9fbff';
+        ctx.beginPath();
+        ctx.arc(head[0], head[1], 2.2, 0, 7);
+        ctx.fill();
+      });
+      sparks.forEach((s) => {
+        /* Face de um cubo acendendo. */
+        const [a, b] = s.face.map((d) => at(DIRS[d][0], DIRS[d][1]));
+        ctx.fillStyle = `rgba(76, 196, 212, ${s.a * 0.17})`;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x + a[0], s.y + a[1]);
+        ctx.lineTo(s.x + a[0] + b[0], s.y + a[1] + b[1]);
+        ctx.lineTo(s.x + b[0], s.y + b[1]);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(110, 224, 238, ${s.a * 0.5})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 3 + (1 - s.a) * 13, 0, 7);
+        ctx.stroke();
+      });
+    }
+
+    function step(now) {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const boost = document.querySelector('.check.is-running') ? 3.2 : 1;
+      pulses.forEach((p, i) => {
+        p.t += dt * p.speed * boost;
+        const [dc, dr] = DIRS[p.dir];
+        p.trail.push(at(p.c + dc * Math.min(p.t, 1), p.r + dr * Math.min(p.t, 1)));
+        if (p.trail.length > 34) p.trail.shift();
+        if (p.t < 1) return;
+        p.c += dc;
+        p.r += dr;
+        p.t = 0;
+        p.life -= 1;
+        const [x, y] = at(p.c, p.r);
+        const d1 = random(6);
+        sparks.push({ x, y, a: 1, face: [d1, (d1 + 1) % 6] });
+        p.dir = (p.dir + [5, 0, 1][random(3)]) % 6;
+        if (p.life < 0 || x < -SIDE || y < -SIDE || x > width + SIDE || y > height + SIDE) pulses[i] = spawn();
+      });
+      sparks = sparks.filter((s) => (s.a -= dt * 0.75) > 0);
+      paint();
+      frame = requestAnimationFrame(step);
+    }
+
+    const refresh = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (still || !visible || document.hidden) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refresh();
+      }).observe(host);
+    }
+    document.addEventListener('visibilitychange', refresh);
+    refresh();
+  }
+
+  /* O chamado de exemplo avança etapa por etapa quando aparece na tela, e a
+     conta das licenças sobe até o valor. */
+  function initScenes() {
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+    const watch = (el, run) => {
+      if (!el) return;
+      const io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        run();
+      }, { threshold: 0.45 });
+      io.observe(el);
+    };
+    document.querySelectorAll('.ticket').forEach((ticket) => {
+      ticket.classList.add('is-waiting');
+      watch(ticket, () => ticket.classList.add('is-playing'));
+    });
+
+    const idle = document.getElementById('waste-idle');
+    watch(document.querySelector('.waste__result'), () => {
+      const target = Number(idle.value);
+      let touched = false;
+      idle.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+      idle.addEventListener('keydown', () => { touched = true; }, { once: true });
+      const start = performance.now();
+      const tick = (now) => {
+        if (touched) return;
+        const t = Math.min((now - start) / 1100, 1);
+        idle.value = String(Math.max(1, Math.round(target * (1 - (1 - t) ** 3))));
+        idle.dispatchEvent(new Event('input', { bubbles: true }));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
   /* Navegadores compatíveis preparam a próxima página quando o cursor
      passa pelo link, e ela abre quase na hora. */
   function initPrefetch() {
@@ -503,4 +689,6 @@
   initWaste();
   initReveal();
   initPrefetch();
+  initLattice();
+  initScenes();
 })();
