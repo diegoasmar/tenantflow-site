@@ -15,7 +15,7 @@
     trocar aqui não troca lá. Cópia automática (ccemail) para os demais
     exige o plano Pro.
   - Se o Web3Forms não responder, o visitante recebe um botão que abre o
-    e-mail dele com o pedido já escrito para os quatro endereços. Nenhum
+    e-mail dele com o pedido já escrito para os três endereços. Nenhum
     pedido se perde em silêncio.
 
   Movimento: tudo que anima respeita a opção "reduzir movimento" do sistema
@@ -28,9 +28,9 @@
   const WEB3FORMS_KEY = '34eeddd8-7b11-44cd-8210-9bc5eee2cfbb';
   /* Principal: diego.asmar@gmail.com (é o destinatário cadastrado no
      painel do Web3Forms.com para esta chave — ver nota no topo do
-     arquivo). Os outros três ficam aqui porque o botão de fallback
+     arquivo). Os outros dois ficam aqui porque o botão de fallback
      (e-mail manual) sempre escreve para todos. */
-  const LEAD_RECIPIENTS = ['diego.asmar@gmail.com', 'contato@tenantflow.com.br', 'suporte@tenantflow.com.br', 'tenantflow@outlook.com'];
+  const LEAD_RECIPIENTS = ['diego.asmar@gmail.com', 'contato@tenantflow.com.br', 'tenantflow@outlook.com'];
   const CONTACT_EMAIL = LEAD_RECIPIENTS.join(',');
 
   const prefersReducedMotion = () =>
@@ -300,7 +300,7 @@
   }
 
   /* Envio único e direto pelo Web3Forms. Se falhar, quem chama mostra o
-     botão de fallback (e-mail manual para os quatro endereços). */
+     botão de fallback (e-mail manual para os três endereços). */
   async function sendLead(lead) {
     if (lead.trap) return;
     await viaWeb3Forms(lead);
