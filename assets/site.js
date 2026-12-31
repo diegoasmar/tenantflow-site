@@ -845,7 +845,7 @@
   const CATALOGO = {
     nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290, 3], itens: ['Até 5 chamados por mês', 'Resposta crítica em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
     delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490, 5], itens: ['Chamados ilimitados, em uso normal', 'Resposta crítica em até 2 horas úteis', 'Revisão e relatório mensal'] },
-    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 5], itens: ['Tudo do Delta', 'Resposta crítica em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
+    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 8], itens: ['Tudo do Delta', 'Resposta crítica em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
     'loja-nascente': { grupo: CUIDAR, nome: 'Plano Nascente', preco: 197, itens: ['1 hora de alterações por mês', 'Site fora do ar: resposta em até 4 horas úteis', 'Domínio, DNS e certificado'] },
     'loja-delta': { grupo: CUIDAR, nome: 'Plano Delta', preco: 390, itens: ['3 horas de alterações por mês', 'Site fora do ar: resposta em até 2 horas úteis', 'Teste de compra e relatório mensal'] },
     'loja-oceano': { grupo: CUIDAR, nome: 'Plano Oceano', preco: 790, itens: ['6 horas de alterações por mês', 'Site fora do ar: resposta em até 1 hora útil', 'Teste de compra semanal e reunião mensal'] },
@@ -871,7 +871,7 @@
       titulo: 'Até onde vai cada plano de suporte de TI',
       planos: ['nascente', 'delta', 'oceano'],
       linhas: [
-        ['Pessoas no preço base', 'Até 3', 'Até 5', 'Até 5'],
+        ['Pessoas no preço base', 'Até 3', 'Até 5', 'Até 8'],
         ['Cada pessoa a mais', 'R$ 49', 'R$ 79', 'R$ 109'],
         ['Chamados por mês', '5', 'Sem limite, em uso normal', 'Sem limite, em uso normal'],
         ['Primeira resposta em caso crítico', '4 h úteis', '2 h úteis', '1 h útil'],
