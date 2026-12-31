@@ -329,6 +329,8 @@
   /* Resultado trazido do teste de e-mail (assets/email-check.js). */
   function prefillMessage(form) {
     const field = form.querySelector('textarea[name="mensagem"]');
+    const plan = { nascente: 'Nascente', corrente: 'Corrente', oceano: 'Oceano' }[new URLSearchParams(window.location.search).get('plano')];
+    if (plan && field && !field.value) field.value = 'Tenho interesse no plano ' + plan + '.';
     try {
       const text = sessionStorage.getItem('tf_lead_message');
       if (text && field && !field.value) field.value = text;
@@ -703,7 +705,26 @@
     own.forEach((el) => observer.observe(el));
   }
 
+  /* Página de planos: preço conforme o número de pessoas.
+     Os valores vêm de data-user e data-min no HTML de /planos/. */
+  function initPlans() {
+    const input = document.querySelector('[data-people]');
+    if (!input) return;
+    const update = () => {
+      const people = Number(input.value);
+      document.querySelector('[data-people-out]').textContent = people === 1 ? '1 pessoa' : people + ' pessoas';
+      document.querySelectorAll('[data-price]').forEach((el) => {
+        const total = Math.max(Number(el.dataset.min), Number(el.dataset.user) * people)
+          .toString().replace(/\B(?=(\d{3})+$)/, '.');
+        el.textContent = 'R$ ' + total;
+      });
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+
   initConsent();
+  initPlans();
   initStickyHeader();
   initMobileMenu();
   initSingleCta();

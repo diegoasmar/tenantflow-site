@@ -3722,3 +3722,360 @@ main {
     background: #ffffff;
   }
 }
+
+/* 23. Planos ----------------------------------------------------------------- */
+
+.people {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.people label {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.people__control {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.people input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.people output {
+  min-width: 7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.tiers {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.tier {
+  padding-block: 2.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tier__mark {
+  display: block;
+  width: 100%;
+  height: 4rem;
+  margin-bottom: 1.75rem;
+  color: var(--accent);
+}
+
+.tier__mark path {
+  vector-effect: non-scaling-stroke;
+}
+
+.tier__name {
+  font-size: 2.35rem;
+  line-height: 1.1;
+}
+
+.tier__summary {
+  margin-top: 0.6rem;
+}
+
+.tier__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.tier__price small {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+.tier__rule {
+  margin-block: 0.5rem 1.5rem;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+.tier .plan__features {
+  margin-block: 1.75rem 0;
+}
+
+.tiers__launch {
+  max-width: 46rem;
+  margin-top: 2.25rem;
+  color: var(--ink);
+}
+
+.tiers__note {
+  max-width: 46rem;
+  margin-top: 0.75rem;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compare thead th {
+  padding: 0 1rem 1rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.compare tbody th,
+.compare td {
+  padding: 1.15rem 1rem 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.compare tbody th {
+  width: 40%;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.compare td {
+  width: 20%;
+}
+
+.crit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.crit--1 {
+  color: var(--bad);
+}
+
+.crit--2 {
+  color: var(--warn);
+}
+
+@media (max-width: 47.9375rem) {
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .compare,
+  .compare tbody {
+    display: block;
+  }
+  .compare tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem 0.75rem;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .compare tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .compare td {
+    width: auto;
+    padding: 0;
+    border: 0;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .compare td::before {
+    content: attr(data-plan);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+}
+
+@media (min-width: 60rem) {
+  .people {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+  .tiers {
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--rule);
+  }
+  .tier {
+    padding: 2.5rem 2.25rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+  .tier:first-child {
+    padding-left: 0;
+  }
+  .tier:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+}
+
+.compare__price td {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.fees__group {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.fees__group + .fees__group {
+  margin-top: 3rem;
+}
+
+.fees__group h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.fees div {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fees div:first-child {
+  padding-top: 0.25rem;
+}
+
+.fees dt,
+.fees dd {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fees span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+@media (min-width: 48rem) {
+  .fees div {
+    grid-template-columns: 1fr 14rem;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .fees__group {
+    grid-template-columns: 16rem 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.scope {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.scope > div {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.scope h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.scope .plan__features {
+  margin-block: 1.25rem 0;
+  font-size: var(--fs-body);
+}
+
+.scope__out li::before {
+  top: 0.75em;
+  height: 0;
+  border-left: 0;
+  border-color: var(--ink-3);
+  transform: none;
+}
+
+@media (min-width: 48rem) {
+  .scope {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.sla-flow {
+  margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.fees--line {
+  border-top: 1px solid var(--ink);
+}
+
+.fees.fees--line div:first-child {
+  padding-top: 1.15rem;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--accent-bright-rgb), 0.6);
+  text-underline-offset: 0.35em;
+  color: var(--on-void);
+}
+
+.jump a:hover {
+  text-decoration-color: var(--accent-bright);
+}
