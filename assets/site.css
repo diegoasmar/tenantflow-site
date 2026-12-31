@@ -5147,6 +5147,7 @@ html:has(dialog.alcance[open]) {
 }
 
 .alcance__body {
+  position: relative;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 2rem 2rem;
@@ -5331,5 +5332,49 @@ html:has(dialog.alcance[open]) {
   .alcance__hire {
     padding-inline: 0.45rem;
     font-size: var(--fs-xs);
+  }
+}
+
+.alcance__licencas {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.35rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--accent-tint);
+}
+
+.alcance__licencas h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.alcance__licencas p {
+  max-width: 48rem;
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+}
+
+.tiers__note strong {
+  color: var(--ink);
+}
+
+.picker__sum {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+[data-hire-sum]:empty {
+  display: none;
+}
+
+@media (max-width: 30rem) {
+  .picker__plan {
+    font-size: 1.3rem;
+  }
+  .picker__price {
+    font-size: 1.65rem;
   }
 }

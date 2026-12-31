@@ -734,7 +734,7 @@
       input.style.setProperty('--fill', ((people - 1) / 29) * 100 + '%');
       document.querySelector('[data-people-out]').textContent = people === 1 ? '1 pessoa' : people + ' pessoas';
       document.querySelectorAll('[data-price]').forEach((el) => {
-        const total = Math.max(Number(el.dataset.min), Number(el.dataset.user) * people)
+        const total = (Number(el.dataset.min) + Number(el.dataset.user) * Math.max(0, people - Number(el.dataset.inc)))
           .toString().replace(/\B(?=(\d{3})+$)/, '.');
         el.textContent = 'R$ ' + total;
       });
@@ -838,14 +838,14 @@
   }
 
   /* Catálogo da contratação. Se mudar um preço, mude também em /planos/ e na home.
-     Suporte de TI: [preço por usuário, mínimo]. Os demais: preço fechado. */
+     Suporte de TI: [cada pessoa a mais, preço base, pessoas no preço base]. Os demais: preço fechado. */
   const TI = 'Suporte de TI mensal', CUIDAR = 'Suporte mensal de site ou loja', SITE = 'Criação de site', LOJA = 'Criação de loja virtual';
   const LOJA_ITENS = ['Cadastro dos produtos', 'Frete e pagamento configurados', 'Páginas de política', 'Pedido de teste antes de abrir'];
   const SITE_ITENS = ['Layout para celular e computador', 'Formulário de contato', 'Domínio e certificado configurados'];
   const CATALOGO = {
-    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290], itens: ['Até 5 chamados por mês', 'Resposta crítica em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
-    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490], itens: ['Chamados ilimitados, em uso normal', 'Resposta crítica em até 2 horas úteis', 'Revisão e relatório mensal'] },
-    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890], itens: ['Tudo do Delta', 'Resposta crítica em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
+    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290, 3], itens: ['Até 5 chamados por mês', 'Resposta crítica em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
+    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490, 5], itens: ['Chamados ilimitados, em uso normal', 'Resposta crítica em até 2 horas úteis', 'Revisão e relatório mensal'] },
+    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 5], itens: ['Tudo do Delta', 'Resposta crítica em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
     'loja-nascente': { grupo: CUIDAR, nome: 'Plano Nascente', preco: 197, itens: ['1 hora de alterações por mês', 'Site fora do ar: resposta em até 4 horas úteis', 'Domínio, DNS e certificado'] },
     'loja-delta': { grupo: CUIDAR, nome: 'Plano Delta', preco: 390, itens: ['3 horas de alterações por mês', 'Site fora do ar: resposta em até 2 horas úteis', 'Teste de compra e relatório mensal'] },
     'loja-oceano': { grupo: CUIDAR, nome: 'Plano Oceano', preco: 790, itens: ['6 horas de alterações por mês', 'Site fora do ar: resposta em até 1 hora útil', 'Teste de compra semanal e reunião mensal'] },
@@ -859,7 +859,10 @@
   };
   const reais = (value) => 'R$ ' + String(value).replace(/\B(?=(\d{3})+$)/, '.');
   const pessoasDe = (value) => Math.min(300, Math.max(1, Math.round(Number(value)) || 1));
-  const precoTI = (item, pessoas) => Math.max(item.preco[1], item.preco[0] * pessoas);
+  const precoTI = (item, pessoas) => item.preco[1] + item.preco[0] * Math.max(0, pessoas - item.preco[2]);
+  const contaTI = (item, pessoas) => pessoas > item.preco[2]
+    ? reais(item.preco[1]) + ' até ' + item.preco[2] + ' pessoas, mais ' + (pessoas - item.preco[2] === 1 ? '1 pessoa' : (pessoas - item.preco[2]) + ' pessoas') + ' ×\u00a0' + reais(item.preco[0]).replace(' ', '\u00a0')
+    : 'Até ' + item.preco[2] + ' pessoas incluídas';
 
   /* Até onde vai cada serviço: uma janela com o que cobre e o que não cobre.
      Se mudar o escopo aqui, mude também em /planos/. true = incluído, false = não. */
@@ -868,6 +871,8 @@
       titulo: 'Até onde vai cada plano de suporte de TI',
       planos: ['nascente', 'delta', 'oceano'],
       linhas: [
+        ['Pessoas no preço base', 'Até 3', 'Até 5', 'Até 5'],
+        ['Cada pessoa a mais', 'R$ 49', 'R$ 79', 'R$ 109'],
         ['Chamados por mês', '5', 'Sem limite, em uso normal', 'Sem limite, em uso normal'],
         ['Primeira resposta em caso crítico', '4 h úteis', '2 h úteis', '1 h útil'],
         ['Diagnóstico de erros e da causa', true, true, true],
@@ -877,13 +882,14 @@
         ['Revisão de licenças', 'A cada 6 meses', 'Todo mês', 'Todo mês'],
         ['Permissões no SharePoint e no Teams', false, true, true],
         ['Relatório mensal', false, true, true],
-        ['Regras de acesso por local e aparelho*', false, false, true],
-        ['Políticas para aparelhos no Intune*', false, false, true],
+        ['Regras de acesso por local e aparelho', false, false, true],
+        ['Controle de celulares e notebooks da equipe', false, false, true],
         ['Reunião a cada 3 meses', false, false, true]
       ],
-      nota: '*Exige Microsoft 365 Business Premium e aparelhos cadastrados. No Nascente, cada chamado extra custa R$ 60, e avisamos antes de cobrar.',
+      nota: 'No Nascente, cada chamado extra custa R$ 60, e avisamos antes de cobrar.',
+      licencas: 'Vemos o que cada pessoa usa e apresentamos as licenças certas para a sua empresa, com o preço oficial da Microsoft para empresas. Você paga a licença à parte e só contrata o que precisa. No Oceano, as regras de acesso e o controle de aparelhos dependem da licença, e a proposta já mostra qual.',
       fora: ['Conserto de computador, impressora e cabeamento', 'Windows ou programa com defeito na máquina', 'Servidor próprio e Active Directory local', 'Rede e internet do escritório'],
-      parte: ['Licenças Microsoft e backup', 'Investigação de perda de dados', 'Políticas contra perda de dados (DLP)', 'Migração para Microsoft 365'],
+      parte: ['Licenças Microsoft, com preço oficial', 'Backup', 'Investigação de perda de dados', 'Políticas contra perda de dados (DLP)', 'Migração para Microsoft 365'],
       fim: 'Não sabe se o problema é local? Nós testamos e dizemos onde está a falha.'
     },
     [CUIDAR]: {
@@ -977,6 +983,7 @@
       const body = el('div', { class: 'alcance__body' }, el('p', { class: 'alcance__intro' }, intro));
       if (data.linhas) body.append(table(data, key, people));
       if (data.nota) body.append(el('p', { class: 'alcance__note' }, data.nota));
+      if (data.licencas) body.append(el('section', { class: 'alcance__licencas' }, el('h3', {}, 'Licenças Microsoft na medida da sua empresa'), el('p', {}, data.licencas)));
       const lists = el('div', { class: 'alcance__lists' });
       if (data.linhas) lists.append(list('Em todos os planos', data.linhas.filter(igual).map((row) => row[0]), 'yes'));
       if (data.dentro) lists.append(list('Está incluído', data.dentro, 'yes'));
@@ -1018,6 +1025,7 @@
       const key = form.elements.plano.value;
       form.querySelector('[data-pick-name]').textContent = CATALOGO[key].nome.replace('Plano ', '');
       form.querySelector('[data-pick-price]').textContent = reais(precoTI(CATALOGO[key], pessoasDe(input.value)));
+      form.querySelector('[data-pick-sum]').textContent = contaTI(CATALOGO[key], pessoasDe(input.value));
       form.querySelector('[data-pick-why]').textContent = why[key];
     };
     form.addEventListener('input', render);
@@ -1052,7 +1060,8 @@
       set('name', item.nome);
       set('price', price);
       set('unit', unit);
-      set('out', ti ? 'Licenças Microsoft e backup não incluídos.' : 'Hospedagem, domínio, mensalidade da plataforma e SEO não incluídos.');
+      set('sum', ti ? contaTI(item, count) : '');
+      set('out', ti ? 'Licenças Microsoft à parte: a proposta traz as indicadas para você, com o preço oficial. Backup não incluído.' : 'Hospedagem, domínio, mensalidade da plataforma e SEO não incluídos.');
       document.querySelector('[data-hire-list]').replaceChildren(...item.itens.map((text) => {
         const li = document.createElement('li');
         li.textContent = text;
