@@ -4950,3 +4950,73 @@ div.picker__q {
     top: calc(var(--header-h) + 1.5rem);
   }
 }
+
+/* 25. Logotipo ------------------------------------------------------------
+   Símbolo com a altura do conjunto nome + assinatura; as duas linhas de texto
+   terminam na mesma largura. O recuo negativo tira a folga interna do SVG,
+   para o símbolo alinhar com a margem do conteúdo. */
+
+.site-header .brand {
+  --logo: 1.625rem;
+  flex-shrink: 0;
+  gap: calc(var(--logo) * 0.3);
+}
+
+.site-header .brand__mark {
+  flex: none;
+  width: calc(var(--logo) * 1.8);
+  height: calc(var(--logo) * 1.8);
+  margin-left: calc(var(--logo) * -0.22);
+}
+
+.site-header .brand__name {
+  font-size: var(--logo);
+}
+
+.site-header .brand__tagline {
+  margin-top: calc(var(--logo) * 0.2);
+  font-size: calc(var(--logo) * 0.466);
+}
+
+@media (max-width: 21.5rem) {
+  .site-header .brand {
+    --logo: 1.375rem;
+  }
+  .site-header .brand__tagline {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Notebook pequeno e tablet deitado: quem cede espaço é o menu, não o logo. */
+@media (min-width: 64rem) and (max-width: 75rem) {
+  .site-header .brand__tagline {
+    display: block;
+  }
+  .site-header .site-header__inner {
+    gap: 1rem;
+  }
+  .site-header .nav__link,
+  .site-header .nav__client {
+    padding-inline: 0.4rem;
+    font-size: 0.875rem;
+  }
+  .site-header .nav__client {
+    margin-left: 0;
+  }
+  .site-header .site-header__cta {
+    margin-left: 0;
+  }
+  .site-header .site-header__cta .button {
+    padding-inline: 0.8rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --header-h: 5.75rem;
+  }
+  .site-header .brand {
+    --logo: 1.875rem;
+  }
+}
