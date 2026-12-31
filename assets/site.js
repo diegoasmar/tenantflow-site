@@ -712,6 +712,7 @@
     if (!input) return;
     const update = () => {
       const people = Number(input.value);
+      input.style.setProperty('--fill', ((people - 1) / 29) * 100 + '%');
       document.querySelector('[data-people-out]').textContent = people === 1 ? '1 pessoa' : people + ' pessoas';
       document.querySelectorAll('[data-price]').forEach((el) => {
         const total = Math.max(Number(el.dataset.min), Number(el.dataset.user) * people)
@@ -720,11 +721,102 @@
       });
     };
     input.addEventListener('input', update);
+    document.querySelectorAll('[data-step]').forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        input.value = Number(input.value) + Number(button.dataset.step);
+        update();
+      });
+    });
     update();
+  }
+
+  /* Página de planos: um serviço por vez. Sem JavaScript, tudo fica visível.
+     Links como /planos/#prazos abrem o serviço e o detalhe certos. */
+  function initPlanTabs() {
+    const picks = [...document.querySelectorAll('[data-picks] a')];
+    if (!picks.length) return;
+    const panels = [...document.querySelectorAll('[data-panel]')];
+    document.documentElement.classList.add('tabs-on');
+    picks[0].parentElement.setAttribute('role', 'tablist');
+    picks.forEach((pick, i) => {
+      pick.id = 'aba-' + (i + 1);
+      pick.setAttribute('role', 'tab');
+      pick.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', pick.id);
+    });
+    const show = (panel) => panels.forEach((p, i) => {
+      const on = p === panel;
+      p.hidden = !on;
+      picks[i].setAttribute('aria-selected', String(on));
+      picks[i].tabIndex = on ? 0 : -1;
+    });
+    const fromHash = () => {
+      const target = window.location.hash.length > 1 && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      const panel = target && target.closest('[data-panel]');
+      if (!panel) return false;
+      show(panel);
+      if (target.tagName === 'DETAILS') target.open = true;
+      if (target === panel) picks[0].parentElement.scrollIntoView({ block: 'start' });
+      else target.scrollIntoView({ block: 'start' });
+      return true;
+    };
+    picks.forEach((pick, i) => {
+      pick.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(panels[i]);
+        history.replaceState(null, '', pick.hash);
+        track('plan_tab', { servico: panels[i].id });
+      });
+      pick.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const next = picks[(i + step + picks.length) % picks.length];
+        next.focus();
+        next.click();
+      });
+    });
+    show(panels[0]);
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+
+    if (window.matchMedia('(max-width: 59.9375rem)').matches) {
+      document.querySelectorAll('.tier__more').forEach((el) => { el.open = false; });
+    }
+
+    document.querySelectorAll('[data-lead]').forEach((link) => link.addEventListener('click', () => {
+      try { sessionStorage.setItem('tf_lead_message', link.dataset.lead); } catch { /* o formulário abre vazio */ }
+    }));
+
+    const maker = document.querySelector('[data-maker]');
+    const toggle = maker.querySelector('.maker__kind');
+    const buttons = [...toggle.querySelectorAll('button')];
+    const quote = (key) => maker.querySelector('[data-quote-' + key + ']');
+    const render = () => {
+      const kind = buttons.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.kind;
+      maker.querySelectorAll('.sizes').forEach((el) => { el.hidden = el.dataset.kind !== kind; });
+      maker.querySelectorAll('[data-inc]').forEach((el) => { el.hidden = el.dataset.inc !== kind; });
+      const size = maker.querySelector('.sizes[data-kind="' + kind + '"] input:checked');
+      const name = kind === 'loja' ? 'Loja virtual: ' + size.dataset.name.toLowerCase().replace('erp', 'ERP') : size.dataset.name;
+      quote('name').textContent = size.dataset.name;
+      quote('price').textContent = size.value;
+      quote('note').textContent = size.value.startsWith('R$') ? 'Pagamento único, pelo projeto.' : 'Montamos o preço depois de entender o projeto.';
+      quote('cta').dataset.lead = 'Quero uma proposta. ' + name + '.';
+    };
+    toggle.hidden = false;
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      render();
+    }));
+    maker.addEventListener('change', render);
+    render();
   }
 
   initConsent();
   initPlans();
+  initPlanTabs();
   initStickyHeader();
   initMobileMenu();
   initSingleCta();
