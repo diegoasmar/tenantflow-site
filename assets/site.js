@@ -861,6 +861,149 @@
   const pessoasDe = (value) => Math.min(300, Math.max(1, Math.round(Number(value)) || 1));
   const precoTI = (item, pessoas) => Math.max(item.preco[1], item.preco[0] * pessoas);
 
+  /* Até onde vai cada serviço: uma janela com o que cobre e o que não cobre.
+     Se mudar o escopo aqui, mude também em /planos/. true = incluído, false = não. */
+  const ALCANCE = {
+    [TI]: {
+      titulo: 'Até onde vai cada plano de suporte de TI',
+      planos: ['nascente', 'delta', 'oceano'],
+      linhas: [
+        ['Chamados por mês', '5', 'Sem limite, em uso normal', 'Sem limite, em uso normal'],
+        ['Primeira resposta em caso crítico', '4 h úteis', '2 h úteis', '1 h útil'],
+        ['Diagnóstico de erros e da causa', true, true, true],
+        ['Contas, acessos e licenças', true, true, true],
+        ['E-mail e domínio: SPF, DKIM e DMARC', true, true, true],
+        ['Autenticação em duas etapas', true, true, true],
+        ['Revisão de licenças', 'A cada 6 meses', 'Todo mês', 'Todo mês'],
+        ['Permissões no SharePoint e no Teams', false, true, true],
+        ['Relatório mensal', false, true, true],
+        ['Regras de acesso por local e aparelho*', false, false, true],
+        ['Políticas para aparelhos no Intune*', false, false, true],
+        ['Reunião a cada 3 meses', false, false, true]
+      ],
+      nota: '*Exige Microsoft 365 Business Premium e aparelhos cadastrados. No Nascente, cada chamado extra custa R$ 60, e avisamos antes de cobrar.',
+      fora: ['Conserto de computador, impressora e cabeamento', 'Windows ou programa com defeito na máquina', 'Servidor próprio e Active Directory local', 'Rede e internet do escritório'],
+      parte: ['Licenças Microsoft e backup', 'Investigação de perda de dados', 'Políticas contra perda de dados (DLP)', 'Migração para Microsoft 365'],
+      fim: 'Não sabe se o problema é local? Nós testamos e dizemos onde está a falha.'
+    },
+    [CUIDAR]: {
+      titulo: 'Até onde vai o suporte do seu site ou loja',
+      planos: ['loja-nascente', 'loja-delta', 'loja-oceano'],
+      linhas: [
+        ['Indicado para', 'Site institucional', 'Loja virtual', 'Loja que vende todo dia'],
+        ['Alterações por mês', '1 hora', '3 horas', '6 horas'],
+        ['Site fora do ar: primeira resposta', '4 h úteis', '2 h úteis', '1 h útil'],
+        ['Domínio, DNS e certificado', true, true, true],
+        ['Banners, cupons e troca de produtos, dentro das horas', false, true, true],
+        ['Teste de compra', false, '1 vez por mês', '1 vez por semana'],
+        ['Relatório mensal', false, true, true],
+        ['Reunião mensal', false, false, true]
+      ],
+      parte: ['Mensalidade da plataforma e hospedagem', 'Aplicativos da loja', 'SEO', 'Gestão de anúncios'],
+      fim: 'Precisa de mais horas em um mês? Você aprova o valor por escrito antes.'
+    },
+    [SITE]: {
+      titulo: 'Até onde vai a criação do site',
+      dentro: SITE_ITENS,
+      parte: ['Domínio e hospedagem', 'SEO', 'Alterações depois da entrega, no suporte mensal', 'Área restrita, sob orçamento'],
+      fim: 'O pagamento é único, pelo projeto.'
+    },
+    [LOJA]: {
+      titulo: 'Até onde vai a criação da loja virtual',
+      dentro: LOJA_ITENS,
+      parte: ['Mensalidade da plataforma, domínio e hospedagem', 'SEO', 'Produto extra: R$ 50 cada', 'Integração a ERP, sob orçamento', 'Alterações depois da entrega, no suporte mensal'],
+      envia: ['Fotos dos produtos', 'Preços e descrições'],
+      fim: 'Tamanhos e cores do mesmo item contam como um produto só. O pagamento é único, pelo projeto.'
+    }
+  };
+
+  function initScope() {
+    const hire = document.querySelector('[data-hire-form]');
+    const picker = document.querySelector('[data-picker]');
+    const planOf = (link) => new URLSearchParams(link.search).get('plano');
+    const el = (tag, attrs, ...kids) => {
+      const node = document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
+      node.append(...kids);
+      return node;
+    };
+    /* Igual nos três planos: sai da tabela e vira uma lista só. */
+    const igual = (row) => row.slice(1).every((value) => value === true);
+    let dialog;
+
+    const list = (title, items, kind) => el('section', { class: 'alcance__list alcance__list--' + kind },
+      el('h3', {}, title), el('ul', {}, ...items.map((text) => el('li', {}, text))));
+
+    const table = (data, current, people) => {
+      const head = el('div', { class: 'alcance__row alcance__row--head', role: 'row' }, el('span', { role: 'columnheader', class: 'alcance__label' }, el('span', { class: 'visually-hidden' }, 'O que está incluído')));
+      data.planos.forEach((key) => {
+        const item = CATALOGO[key];
+        const ti = item.grupo === TI;
+        const name = item.nome.replace('Plano ', '');
+        const link = el('a', { class: 'alcance__hire', href: '/contratar/?plano=' + key + (ti ? '&pessoas=' + people : ''), 'aria-label': (hire ? 'Escolher o ' : 'Contratar o ') + name }, hire ? 'Escolher' : 'Contratar');
+        link.addEventListener('click', (event) => {
+          if (!hire) return;
+          event.preventDefault();
+          hire.elements.plano.value = key;
+          hire.dispatchEvent(new Event('input'));
+          dialog.close();
+        });
+        head.append(el('div', { role: 'columnheader', class: 'alcance__cell' + (key === current ? ' is-current' : '') },
+          el('strong', {}, name), el('span', { class: 'alcance__price' }, reais(ti ? precoTI(item, people) : item.preco)), link));
+      });
+      return el('div', { class: 'alcance__table', role: 'table', 'aria-label': data.titulo }, head, ...data.linhas.filter((row) => !igual(row)).map(([label, ...values]) =>
+        el('div', { class: 'alcance__row', role: 'row' }, el('span', { class: 'alcance__label', role: 'rowheader' }, label), ...values.map((value, i) => {
+          const cell = el('span', { role: 'cell', class: 'alcance__cell' + (data.planos[i] === current ? ' is-current' : '') });
+          if (typeof value === 'string') cell.append(value);
+          else cell.append(el('i', { class: value ? 'alcance__yes' : 'alcance__no', 'aria-hidden': 'true' }), el('span', { class: 'visually-hidden' }, value ? 'Incluído' : 'Não incluído'));
+          return cell;
+        }))));
+    };
+
+    const open = (key) => {
+      const data = ALCANCE[CATALOGO[key].grupo];
+      const field = document.querySelector('#picker-people, [data-people], [data-hire-form] [name="pessoas"]');
+      const people = pessoasDe(field ? field.value : 5);
+      if (!dialog) {
+        dialog = el('dialog', { class: 'alcance', 'aria-labelledby': 'alcance-title' });
+        dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+        document.body.append(dialog);
+      }
+      const close = el('button', { class: 'alcance__close', type: 'button', 'aria-label': 'Fechar' });
+      close.addEventListener('click', () => dialog.close());
+      const intro = data.linhas
+        ? CATALOGO[key].grupo === TI ? 'Preço por mês para ' + (people === 1 ? '1 pessoa' : people + ' pessoas') + '. Atendimento remoto, no seu ambiente em nuvem.' : 'Preço por mês.'
+        : CATALOGO[key].nome + ': ' + reais(CATALOGO[key].preco) + '.';
+      const body = el('div', { class: 'alcance__body' }, el('p', { class: 'alcance__intro' }, intro));
+      if (data.linhas) body.append(table(data, key, people));
+      if (data.nota) body.append(el('p', { class: 'alcance__note' }, data.nota));
+      const lists = el('div', { class: 'alcance__lists' });
+      if (data.linhas) lists.append(list('Em todos os planos', data.linhas.filter(igual).map((row) => row[0]), 'yes'));
+      if (data.dentro) lists.append(list('Está incluído', data.dentro, 'yes'));
+      if (data.envia) lists.append(list('Você envia', data.envia, 'plain'));
+      if (data.fora) lists.append(list('Nenhum plano cobre', data.fora, 'no'));
+      lists.append(list('Contratado à parte', data.parte, 'plain'));
+      body.append(lists, el('p', { class: 'alcance__end' }, data.fim));
+      dialog.replaceChildren(el('div', { class: 'alcance__box' }, el('div', { class: 'alcance__top' }, el('h2', { id: 'alcance-title' }, data.titulo), close), body));
+      dialog.showModal();
+      body.scrollTop = 0;
+      track('view_item', { plano: key });
+    };
+
+    const button = (getKey) => {
+      const node = el('button', { class: 'alcance-open', type: 'button', 'aria-haspopup': 'dialog' }, 'Ver o que cobre e o que não cobre');
+      node.addEventListener('click', () => open(getKey()));
+      return node;
+    };
+
+    if (picker) picker.querySelector('[data-pick-why]').after(button(() => picker.elements.plano.value));
+    if (hire) document.querySelector('[data-hire-out]').after(button(() => hire.elements.plano.value));
+    document.querySelectorAll('.tier, .quote').forEach((card) => {
+      const link = card.querySelector('a[href*="/contratar/?plano="]');
+      if (link) card.append(button(() => planOf(link)));
+    });
+  }
+
   /* Home: escolha do plano no topo. */
   function initPicker() {
     const form = document.querySelector('[data-picker]');
@@ -927,6 +1070,7 @@
   initPlans();
   initPicker();
   initHire();
+  initScope();
   initPlanTabs();
   initStickyHeader();
   initMobileMenu();
