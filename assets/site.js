@@ -329,7 +329,7 @@
   /* Resultado trazido do teste de e-mail (assets/email-check.js). */
   function prefillMessage(form) {
     const field = form.querySelector('textarea[name="mensagem"]');
-    const plan = { nascente: 'Nascente', corrente: 'Corrente', oceano: 'Oceano' }[new URLSearchParams(window.location.search).get('plano')];
+    const plan = { nascente: 'Nascente', delta: 'Delta', oceano: 'Oceano' }[new URLSearchParams(window.location.search).get('plano')];
     if (plan && field && !field.value) field.value = 'Tenho interesse no plano ' + plan + '.';
     try {
       const text = sessionStorage.getItem('tf_lead_message');
