@@ -3246,7 +3246,6 @@ code {
   border-radius: var(--radius);
 }
 
-.waste__money select,
 .waste__money input {
   min-height: 3rem;
   border: 0;
@@ -3255,13 +3254,10 @@ code {
   color: #ffffff;
 }
 
-.waste__money select {
-  padding-inline: 0.7rem 0.3rem;
-  cursor: pointer;
-}
-
-.waste__money option {
-  color: var(--ink);
+.waste__money span {
+  align-self: center;
+  padding-inline: 0.9rem 0.3rem;
+  color: #ffffff;
 }
 
 .waste__money input {

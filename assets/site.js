@@ -385,7 +385,6 @@
     if (!form) return;
     const idle = document.getElementById('waste-idle');
     const price = document.getElementById('waste-price');
-    const currency = document.getElementById('waste-currency');
     const total = document.getElementById('waste-total');
     const month = document.getElementById('waste-month');
     const cta = document.getElementById('waste-cta');
@@ -407,8 +406,8 @@
         month.textContent = 'Digite o preço de uma licença para ver a conta.';
         return null;
       }
-      const money = (value) => new Intl.NumberFormat(currency.value === 'EUR' ? 'pt-PT' : 'pt-BR', {
-        style: 'currency', currency: currency.value, useGrouping: 'always',
+      const money = (value) => new Intl.NumberFormat('pt-BR', {
+        style: 'currency', currency: 'BRL', useGrouping: 'always',
         minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: Number.isInteger(value) ? 0 : 2
       }).format(value);
       const monthly = Math.round(count * each * 100) / 100;
@@ -880,11 +879,12 @@
         ['E-mail e domínio: SPF, DKIM e DMARC', true, true, true],
         ['Autenticação em duas etapas', true, true, true],
         ['Revisão de licenças', 'A cada 6 meses', 'Todo mês', 'Todo mês'],
+        ['Revisão do e-mail', false, 'Todo mês', 'Todo mês'],
         ['Permissões no SharePoint e no Teams', false, true, true],
         ['Relatório mensal', false, true, true],
         ['Regras de acesso por local e aparelho', false, false, true],
         ['Controle de celulares e notebooks da equipe', false, false, true],
-        ['Reunião a cada 3 meses', false, false, true]
+        ['Revisão de permissões e reunião a cada 3 meses', false, false, true]
       ],
       nota: 'No Nascente, cada chamado extra custa R$ 60, e avisamos antes de cobrar.',
       licencas: 'Vemos o que cada pessoa usa e apresentamos as licenças certas para a sua empresa, com o preço oficial da Microsoft para empresas. Você paga a licença à parte e só contrata o que precisa. No Oceano, as regras de acesso e o controle de aparelhos dependem da licença, e a proposta já mostra qual.',
