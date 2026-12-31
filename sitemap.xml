@@ -108,4 +108,20 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://tenantflow.com.br/suporte-de-ti-para-contabilidade/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://tenantflow.com.br/suporte-de-ti-para-escritorio-de-advocacia/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://tenantflow.com.br/suporte-de-ti-para-empresas-financeiras/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://tenantflow.com.br/suporte-de-ti-para-escolas/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

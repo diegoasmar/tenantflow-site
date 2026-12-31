@@ -969,7 +969,7 @@
     const open = (key) => {
       const data = ALCANCE[CATALOGO[key].grupo];
       const field = document.querySelector('#picker-people, [data-people], [data-hire-form] [name="pessoas"]');
-      const people = pessoasDe(field ? field.value : 5);
+      let people = pessoasDe(field ? field.value : 5);
       if (!dialog) {
         dialog = el('dialog', { class: 'alcance', 'aria-labelledby': 'alcance-title' });
         dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
@@ -977,11 +977,36 @@
       }
       const close = el('button', { class: 'alcance__close', type: 'button', 'aria-label': 'Fechar' });
       close.addEventListener('click', () => dialog.close());
-      const intro = data.linhas
-        ? CATALOGO[key].grupo === TI ? 'Preço por mês para ' + (people === 1 ? '1 pessoa' : people + ' pessoas') + '. Atendimento remoto, no seu ambiente em nuvem.' : 'Preço por mês.'
-        : CATALOGO[key].nome + ': ' + reais(CATALOGO[key].preco) + '.';
-      const body = el('div', { class: 'alcance__body' }, el('p', { class: 'alcance__intro' }, intro));
-      if (data.linhas) body.append(table(data, key, people));
+      const body = el('div', { class: 'alcance__body' });
+      let grid = data.linhas ? table(data, key, people) : null;
+      if (CATALOGO[key].grupo === TI) {
+        /* Quantidade de pessoas: a mesma da tela anterior, e muda nas duas. */
+        const max = field && field.max ? Number(field.max) : 300;
+        const count = el('strong', {}, String(people));
+        const word = el('span', {}, people === 1 ? 'pessoa' : 'pessoas');
+        const step = (delta, label, sign) => {
+          const button = el('button', { type: 'button', 'aria-label': label }, sign);
+          button.addEventListener('click', () => {
+            people = Math.min(max, pessoasDe(people + delta));
+            count.textContent = String(people);
+            word.textContent = people === 1 ? 'pessoa' : 'pessoas';
+            if (field) {
+              field.value = people;
+              field.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            const next = table(data, key, people);
+            grid.replaceWith(next);
+            grid = next;
+          });
+          return button;
+        };
+        body.append(el('div', { class: 'alcance__people' },
+          el('span', { class: 'alcance__people-label' }, 'Preço por mês para'),
+          el('div', { class: 'alcance__stepper' }, step(-1, 'Uma pessoa a menos', '\u2212'), el('p', { 'aria-live': 'polite' }, count, word), step(1, 'Uma pessoa a mais', '+'))));
+      } else {
+        body.append(el('p', { class: 'alcance__intro' }, data.linhas ? 'Preço por mês.' : CATALOGO[key].nome + ': ' + reais(CATALOGO[key].preco) + '.'));
+      }
+      if (grid) body.append(grid);
       if (data.nota) body.append(el('p', { class: 'alcance__note' }, data.nota));
       if (data.licencas) body.append(el('section', { class: 'alcance__licencas' }, el('h3', {}, 'Licenças Microsoft na medida da sua empresa'), el('p', {}, data.licencas)));
       const lists = el('div', { class: 'alcance__lists' });
@@ -991,7 +1016,7 @@
       if (data.fora) lists.append(list('Nenhum plano cobre', data.fora, 'no'));
       lists.append(list('Contratado à parte', data.parte, 'plain'));
       body.append(lists, el('p', { class: 'alcance__end' }, data.fim));
-      dialog.replaceChildren(el('div', { class: 'alcance__box' }, el('div', { class: 'alcance__top' }, el('h2', { id: 'alcance-title' }, data.titulo), close), body));
+      dialog.replaceChildren(el('div', { class: 'alcance__box' }, el('div', { class: 'alcance__top' }, el('h2', { id: 'alcance-title', tabindex: '-1', autofocus: '' }, data.titulo), close), body));
       dialog.showModal();
       body.scrollTop = 0;
       track('view_item', { plano: key });

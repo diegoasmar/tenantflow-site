@@ -5374,3 +5374,124 @@ html:has(dialog.alcance[open]) {
     font-size: 1.65rem;
   }
 }
+
+/* Quantidade escolhida na tela anterior, em destaque e editável. */
+.alcance__people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem 0.85rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.alcance__people-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.alcance__stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alcance__stepper button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: transparent;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.alcance__stepper button:hover {
+  border-color: var(--ink);
+}
+
+.alcance__stepper p {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 7.5rem;
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+
+.alcance__stepper strong {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.alcance__top h2:focus {
+  outline: none;
+}
+
+@media (max-width: 30rem) {
+  .alcance__people {
+    padding: 0.75rem 1rem 0.85rem;
+  }
+  .alcance__stepper {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* 27. Páginas por área ------------------------------------------------------ */
+
+.segment {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.segment h2 {
+  font-size: var(--fs-h2);
+}
+
+.segment p {
+  margin-top: 1rem;
+  max-width: 38rem;
+}
+
+.segment__plan {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: 10px;
+  background: var(--accent-tint);
+}
+
+.segment .segment__label {
+  margin: 0 0 0.35rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.segment .button {
+  margin-top: 1.5rem;
+}
+
+.site-footer__audience a {
+  color: inherit;
+}
+
+@media (min-width: 60rem) {
+  .segment {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
