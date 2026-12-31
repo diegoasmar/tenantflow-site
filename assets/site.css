@@ -4597,3 +4597,356 @@ main {
     top: calc(var(--header-h) + 1.5rem);
   }
 }
+
+/* 24. Venda: topo com escolha do plano, produtos e contratação ----------------- */
+
+.hero__facts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--on-void-2);
+}
+
+.hero__facts li::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.35rem;
+  margin: 0 0.75rem 0.2rem 0;
+  border: solid var(--accent-bright);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+.picker {
+  padding: clamp(1.35rem, 1rem + 1.6vw, 2.25rem);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+
+.picker h2 {
+  font-size: 1.75rem;
+  color: var(--ink);
+}
+
+.picker__q {
+  min-width: 0;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker__q > label,
+.picker__q legend {
+  padding: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+div.picker__q {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.picker__people {
+  display: flex;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.picker__people button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.25rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.picker__people input {
+  width: 3.25rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink);
+  appearance: textfield;
+}
+
+.picker__people input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.picker fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.9rem;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.picker fieldset label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.picker fieldset input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.picker__result {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.picker__plan {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.picker__price {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.picker__price small {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.picker__why {
+  grid-column: 1 / -1;
+  min-height: 3em;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.picker .button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.picker__note {
+  margin-top: 0.75rem;
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.change__head,
+.change li {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.change__head {
+  display: none;
+}
+
+.change ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.change li {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.change p {
+  margin: 0;
+}
+
+.change li p:last-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tier .plan__features + .button {
+  margin-top: 1.75rem;
+}
+
+.products {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.product h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.product:hover h3 {
+  color: var(--accent);
+}
+
+.product p {
+  margin-top: 0.5rem;
+}
+
+.product strong {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  color: var(--accent);
+}
+
+.trial {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.trial .lead {
+  margin-top: 1rem;
+}
+
+.hire {
+  padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+.hire__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.hire h1 {
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3.1rem);
+}
+
+.hire .lead {
+  max-width: 38rem;
+  margin: 1rem 0 2.25rem;
+}
+
+.hire__plan {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--on-void);
+}
+
+.hire__out {
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-small);
+}
+
+.hire__summary .plan__features {
+  margin-block: 1.5rem;
+}
+
+.hire__summary .link-arrow {
+  color: var(--accent-bright);
+}
+
+.hire [hidden] {
+  display: none;
+}
+
+.hire__done > p:last-child {
+  margin-top: 2rem;
+}
+
+.hire__done:focus {
+  outline: none;
+}
+
+@media (max-width: 59.9375rem) {
+  .hire__summary {
+    order: -1;
+  }
+  .hire__summary .plan__features {
+    display: none;
+  }
+  .hire__out {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .change__head,
+  .change li {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .change__head {
+    display: grid;
+    padding-bottom: 0.85rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .products {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero--sell .hero__grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 4.5rem;
+  }
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trial {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 5rem;
+  }
+  .hire__grid {
+    grid-template-columns: 1fr 23rem;
+    gap: 5rem;
+  }
+  .hire__summary {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+}

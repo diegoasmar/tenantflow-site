@@ -228,9 +228,21 @@
       const lead = readLead(form);
       try {
         await sendLead(lead);
-        form.reset();
-        setStatus('Pedido recebido. Respondemos em até 1 dia útil para marcar a conversa.', false);
-        track('generate_lead', { form: 'diagnostico' });
+        const done = document.querySelector('[data-hire-done]');
+        if (done) {
+          track('generate_lead', { form: 'contratacao', plano: form.elements.plano.value });
+          form.hidden = true;
+          form.parentElement.querySelector('h1').hidden = true;
+          form.previousElementSibling.hidden = true;
+          document.querySelector('.hire__summary .link-arrow').hidden = true;
+          done.hidden = false;
+          done.focus();
+          window.scrollTo({ top: 0 });
+        } else {
+          form.reset();
+          setStatus('Pedido recebido. Respondemos em até 1 dia útil para marcar a conversa.', false);
+          track('generate_lead', { form: 'diagnostico' });
+        }
       } catch {
         setStatus('Não conseguimos enviar pelo site agora. Seus dados não se perderam: use o botão abaixo para mandar o mesmo pedido pelo seu e-mail.', true);
         showFallback(lead);
@@ -266,6 +278,8 @@
         'E-mail': value('email'),
         Telefone: value('telefone') || 'não informado',
         Assunto: value('assunto'),
+        ...(value('pessoas') && { Pessoas: value('pessoas') }),
+        ...(value('valor') && { Valor: value('valor') }),
         Mensagem: value('mensagem') || 'sem mensagem'
       }
     };
@@ -285,7 +299,7 @@
   async function viaWeb3Forms(lead) {
     const fd = new FormData();
     fd.append('access_key', WEB3FORMS_KEY);
-    fd.append('subject', `Novo pedido de diagnóstico: ${lead.fields.Empresa}`);
+    fd.append('subject', `${lead.fields.Valor ? 'NOVA CONTRATAÇÃO' : 'Novo pedido de diagnóstico'}: ${lead.fields.Empresa}`);
     fd.append('from_name', 'Site Tenant Flow');
     fd.append('replyto', lead.fields['E-mail']);
     // ccemail é recurso Pro do Web3Forms: no plano grátis ele não é ignorado,
@@ -312,7 +326,7 @@
 
   function mailtoFor(lead) {
     const body = Object.entries(lead.fields).map(([label, text]) => `${label}: ${text}`).join('\n');
-    const subject = `Pedido de diagnóstico: ${lead.fields.Empresa}`;
+    const subject = `${lead.fields.Valor ? 'Pedido de contratação' : 'Pedido de diagnóstico'}: ${lead.fields.Empresa}`;
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -330,7 +344,7 @@
   function prefillMessage(form) {
     const field = form.querySelector('textarea[name="mensagem"]');
     const plan = { nascente: 'Nascente', delta: 'Delta', oceano: 'Oceano' }[new URLSearchParams(window.location.search).get('plano')];
-    if (plan && field && !field.value) field.value = 'Tenho interesse no plano ' + plan + '.';
+    if (plan && field && !field.value && !form.matches('[data-hire-form]')) field.value = 'Tenho interesse no plano ' + plan + '.';
     try {
       const text = sessionStorage.getItem('tf_lead_message');
       if (text && field && !field.value) field.value = text;
@@ -681,13 +695,18 @@
      está visível. */
   function initSingleCta() {
     const root = document.documentElement;
+    if (document.querySelector('[data-hire-form]')) {
+      root.classList.add('has-own-cta');
+      return;
+    }
+    const onPlans = Boolean(document.querySelector('[data-picks]'));
     const bar = document.createElement('a');
     bar.className = 'mobile-cta-bar';
-    bar.href = '/#contato';
-    bar.textContent = 'Agendar diagnóstico';
+    bar.href = onPlans ? '/#contato' : '/planos/';
+    bar.textContent = onPlans ? 'Falar com a equipe' : 'Ver planos e preços';
     bar.addEventListener('click', () => track('mobile_cta_bar_click', {}));
 
-    const own = document.querySelectorAll('main a.button[href*="#contato"], #contato, .site-footer');
+    const own = document.querySelectorAll('main a.button[href*="#contato"], main a.button[href*="/planos"], main a.button[href*="/contratar"], .picker .button, #contato, .site-footer');
     const seen = new Set();
     const update = () => root.classList.toggle('has-own-cta', seen.size > 0);
     own.forEach((el) => {
@@ -718,6 +737,9 @@
         const total = Math.max(Number(el.dataset.min), Number(el.dataset.user) * people)
           .toString().replace(/\B(?=(\d{3})+$)/, '.');
         el.textContent = 'R$ ' + total;
+      });
+      document.querySelectorAll('[data-hire]').forEach((link) => {
+        link.search = link.search.replace(/&pessoas=.*/, '') + '&pessoas=' + people;
       });
     };
     input.addEventListener('input', update);
@@ -799,11 +821,12 @@
       maker.querySelectorAll('.sizes').forEach((el) => { el.hidden = el.dataset.kind !== kind; });
       maker.querySelectorAll('[data-inc]').forEach((el) => { el.hidden = el.dataset.inc !== kind; });
       const size = maker.querySelector('.sizes[data-kind="' + kind + '"] input:checked');
-      const name = kind === 'loja' ? 'Loja virtual: ' + size.dataset.name.toLowerCase().replace('erp', 'ERP') : size.dataset.name;
       quote('name').textContent = size.dataset.name;
       quote('price').textContent = size.value;
-      quote('note').textContent = size.value.startsWith('R$') ? 'Pagamento único, pelo projeto.' : 'Montamos o preço depois de entender o projeto.';
-      quote('cta').dataset.lead = 'Quero uma proposta. ' + name + '.';
+      const fixed = size.value.startsWith('R$');
+      quote('note').textContent = fixed ? 'Pagamento único, pelo projeto.' : 'Montamos o preço depois de entender o projeto.';
+      quote('cta').textContent = fixed ? 'Contratar este projeto' : 'Pedir orçamento';
+      quote('cta').href = fixed ? '/contratar/?plano=' + size.dataset.id : '/?assunto=site#contato';
     };
     toggle.hidden = false;
     buttons.forEach((button) => button.addEventListener('click', () => {
@@ -814,8 +837,96 @@
     render();
   }
 
+  /* Catálogo da contratação. Se mudar um preço, mude também em /planos/ e na home.
+     Suporte de TI: [preço por usuário, mínimo]. Os demais: preço fechado. */
+  const TI = 'Suporte de TI mensal', CUIDAR = 'Suporte mensal de site ou loja', SITE = 'Criação de site', LOJA = 'Criação de loja virtual';
+  const LOJA_ITENS = ['Cadastro dos produtos', 'Frete e pagamento configurados', 'Páginas de política', 'Pedido de teste antes de abrir'];
+  const SITE_ITENS = ['Layout para celular e computador', 'Formulário de contato', 'Domínio e certificado configurados'];
+  const CATALOGO = {
+    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290], itens: ['Até 5 chamados por mês', 'Resposta crítica em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
+    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490], itens: ['Chamados ilimitados, em uso normal', 'Resposta crítica em até 2 horas úteis', 'Revisão e relatório mensal'] },
+    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890], itens: ['Tudo do Delta', 'Resposta crítica em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
+    'loja-nascente': { grupo: CUIDAR, nome: 'Plano Nascente', preco: 197, itens: ['1 hora de alterações por mês', 'Site fora do ar: resposta em até 4 horas úteis', 'Domínio, DNS e certificado'] },
+    'loja-delta': { grupo: CUIDAR, nome: 'Plano Delta', preco: 390, itens: ['3 horas de alterações por mês', 'Site fora do ar: resposta em até 2 horas úteis', 'Teste de compra e relatório mensal'] },
+    'loja-oceano': { grupo: CUIDAR, nome: 'Plano Oceano', preco: 790, itens: ['6 horas de alterações por mês', 'Site fora do ar: resposta em até 1 hora útil', 'Teste de compra semanal e reunião mensal'] },
+    'site-1': { grupo: SITE, nome: 'Página única', preco: 1190, itens: SITE_ITENS },
+    'site-5': { grupo: SITE, nome: 'Site com até 5 páginas', preco: 1990, itens: SITE_ITENS },
+    'site-10': { grupo: SITE, nome: 'Site com até 10 páginas', preco: 3490, itens: SITE_ITENS },
+    'loja-20': { grupo: LOJA, nome: 'Loja com até 20 produtos', preco: 2490, itens: LOJA_ITENS },
+    'loja-50': { grupo: LOJA, nome: 'Loja com até 50 produtos', preco: 3900, itens: LOJA_ITENS },
+    'loja-100': { grupo: LOJA, nome: 'Loja com até 100 produtos', preco: 5900, itens: LOJA_ITENS },
+    'loja-300': { grupo: LOJA, nome: 'Loja com até 300 produtos', preco: 10900, itens: LOJA_ITENS }
+  };
+  const reais = (value) => 'R$ ' + String(value).replace(/\B(?=(\d{3})+$)/, '.');
+  const pessoasDe = (value) => Math.min(300, Math.max(1, Math.round(Number(value)) || 1));
+  const precoTI = (item, pessoas) => Math.max(item.preco[1], item.preco[0] * pessoas);
+
+  /* Home: escolha do plano no topo. */
+  function initPicker() {
+    const form = document.querySelector('[data-picker]');
+    if (!form) return;
+    const why = {
+      nascente: 'Até 5 chamados por mês e resposta a casos críticos em até 4 horas úteis.',
+      delta: 'Chamados ilimitados em uso normal e resposta a casos críticos em até 2 horas úteis.',
+      oceano: 'Regras de acesso, reunião trimestral e resposta a casos críticos em até 1 hora útil.'
+    };
+    const input = form.elements.pessoas;
+    const render = () => {
+      const key = form.elements.plano.value;
+      form.querySelector('[data-pick-name]').textContent = CATALOGO[key].nome.replace('Plano ', '');
+      form.querySelector('[data-pick-price]').textContent = reais(precoTI(CATALOGO[key], pessoasDe(input.value)));
+      form.querySelector('[data-pick-why]').textContent = why[key];
+    };
+    form.addEventListener('input', render);
+    input.addEventListener('change', () => { input.value = pessoasDe(input.value); render(); });
+    form.querySelectorAll('[data-pick-step]').forEach((button) => button.addEventListener('click', () => {
+      input.value = pessoasDe(Number(input.value) + Number(button.dataset.pickStep));
+      render();
+    }));
+    form.addEventListener('submit', () => track('begin_checkout', { plano: form.elements.plano.value }));
+    render();
+  }
+
+  /* Página de contratação: resumo do pedido. */
+  function initHire() {
+    const form = document.querySelector('[data-hire-form]');
+    if (!form) return;
+    const params = new URLSearchParams(window.location.search);
+    const select = form.elements.plano;
+    const people = form.elements.pessoas;
+    if (Object.hasOwn(CATALOGO, params.get('plano') || '')) select.value = params.get('plano');
+    if (params.get('pessoas')) people.value = pessoasDe(params.get('pessoas'));
+    const set = (key, text) => { document.querySelector('[data-hire-' + key + ']').textContent = text; };
+    const render = () => {
+      const item = CATALOGO[select.value];
+      const ti = item.grupo === TI;
+      const count = pessoasDe(people.value);
+      const price = reais(ti ? precoTI(item, count) : item.preco);
+      const unit = ti ? 'por mês, para ' + (count === 1 ? '1 pessoa' : count + ' pessoas') : item.grupo === CUIDAR ? 'por mês' : 'pagamento único, pelo projeto';
+      people.disabled = !ti;
+      form.querySelector('[data-people-field]').hidden = !ti;
+      set('group', item.grupo);
+      set('name', item.nome);
+      set('price', price);
+      set('unit', unit);
+      set('out', ti ? 'Licenças Microsoft e backup não incluídos.' : 'Hospedagem, domínio, mensalidade da plataforma e SEO não incluídos.');
+      document.querySelector('[data-hire-list]').replaceChildren(...item.itens.map((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
+      form.elements.assunto.value = 'Contratação: ' + item.grupo + ', ' + item.nome;
+      form.elements.valor.value = price + ' ' + unit;
+    };
+    form.addEventListener('input', render);
+    people.addEventListener('change', () => { people.value = pessoasDe(people.value); render(); });
+    render();
+  }
+
   initConsent();
   initPlans();
+  initPicker();
+  initHire();
   initPlanTabs();
   initStickyHeader();
   initMobileMenu();

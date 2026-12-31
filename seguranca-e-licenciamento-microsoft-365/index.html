@@ -23,8 +23,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261231e">
-  <script src="/assets/site.js?v=20261231e" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261231f">
+  <script src="/assets/site.js?v=20261231f" defer></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://tenantflow.com.br/#organization","name":"Tenant Flow","url":"https://tenantflow.com.br/","email":"contato@tenantflow.com.br","logo":{"@type":"ImageObject","url":"https://tenantflow.com.br/assets/logo-tenant-flow.png","width":512,"height":512},"description":"Empresa de TI para pequenas e médias empresas: Microsoft 365, e-mail corporativo, segurança, sites, lojas virtuais, administração de domínios e gestão de anúncios.","areaServed":[{"@type":"Country","name":"Brasil"},{"@type":"Country","name":"Portugal"}],"knowsAbout":["Microsoft 365","Exchange Online","SharePoint Online","Microsoft Teams","OneDrive","Segurança da informação","Licenciamento Microsoft","Criação de sites","Lojas virtuais","Registro e administração de domínios","DNS","Google Ads","Meta Ads"],"contactPoint":[{"@type":"ContactPoint","contactType":"vendas","email":"contato@tenantflow.com.br","availableLanguage":["Portuguese"],"areaServed":["BR","PT"]}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://tenantflow.com.br/"},{"@type":"ListItem","position":2,"name":"Serviços","item":"https://tenantflow.com.br/#servicos"},{"@type":"ListItem","position":3,"name":"Segurança e licenciamento","item":"https://tenantflow.com.br/seguranca-e-licenciamento-microsoft-365/"}]}</script>
@@ -74,7 +74,7 @@
     <a class="nav__client" href="/suporte/">Área do cliente</a>
 
     <div class="site-header__cta">
-      <a class="button" href="/#contato">Agendar diagnóstico</a>
+      <a class="button" href="/planos/">Ver planos e preços</a>
     </div>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
@@ -98,7 +98,7 @@
       <a href="/blog/">Blog</a>
       <a href="/#faq">Perguntas frequentes</a>
       <a class="mobile-menu__client" href="/suporte/">Área do cliente</a>
-      <a class="button button--block" href="/#contato">Agendar diagnóstico</a>
+      <a class="button button--block" href="/planos/">Ver planos e preços</a>
     </div>
   </nav>
 </header>
@@ -156,6 +156,36 @@
           <li><b>Renovação no piloto automático</b> Compromisso anual renovado sem ninguém revisar a quantidade de usuários.</li>
           <li><b>Plano barato demais</b> Economia que deixa a empresa sem os controles de segurança que ela precisaria ter.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="waste" id="licencas">
+    <div class="container waste__grid">
+      <div>
+        <h2>Quanto a sua empresa paga por licença parada?</h2>
+        <p class="lead">Conta de quem saiu, plano acima do necessário, usuário duplicado. Ajuste com os números da sua fatura.</p>
+        <form class="waste__form" id="waste-form" novalidate>
+          <div class="waste__field">
+            <label for="waste-idle">Licenças sem uso</label>
+            <output id="waste-idle-out" for="waste-idle">5</output>
+            <input id="waste-idle" type="range" min="1" max="50" value="5">
+          </div>
+          <div class="waste__field">
+            <label for="waste-price">Preço de cada licença por mês</label>
+            <span class="waste__money">
+              <select id="waste-currency" aria-label="Moeda"><option value="BRL">R$</option><option value="EUR">€</option></select>
+              <input id="waste-price" type="text" inputmode="decimal" value="60" maxlength="8" aria-describedby="waste-hint">
+            </span>
+          </div>
+          <p class="waste__hint" id="waste-hint">Os valores iniciais são só um exemplo. O preço real está na sua fatura.</p>
+        </form>
+      </div>
+      <div class="waste__result" aria-live="polite">
+        <p>Dinheiro parado em um ano</p>
+        <p class="waste__total" id="waste-total">R$ 3.600</p>
+        <p id="waste-month">R$ 300 por mês, em 5 licenças que ninguém usa.</p>
+        <a class="button" id="waste-cta" href="/?assunto=seguranca#contato">Revisar minhas licenças</a>
       </div>
     </div>
   </section>
