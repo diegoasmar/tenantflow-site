@@ -3801,6 +3801,9 @@ main {
   color: var(--ink);
 }
 
+.tier__price [data-price] {
+  white-space: nowrap;
+}
 .tier__price small {
   font-family: var(--font-sans);
   font-size: var(--fs-small);
@@ -4535,9 +4538,10 @@ main {
     padding-block: 0.65rem;
   }
   .tier__specs dd {
-    max-width: 55%;
     font-size: var(--fs-small);
     text-align: right;
+    flex: 0 1 auto;
+    max-width: 68%;
   }
   .tier__more {
     margin-top: 0.35rem;

@@ -736,6 +736,14 @@
         const total = (Number(el.dataset.min) + Number(el.dataset.user) * Math.max(0, people - Number(el.dataset.inc)))
           .toString().replace(/\B(?=(\d{3})+$)/, '.');
         el.textContent = 'R$ ' + total;
+        /* O valor muda com a equipe, então a conta aparece junto dele. */
+        const tier = el.closest('.tier');
+        const sum = tier.querySelector('[data-price-sum]');
+        const extra = people - Number(el.dataset.inc);
+        sum.dataset.rule = sum.dataset.rule || sum.textContent;
+        sum.textContent = extra > 0
+          ? people + ' pessoas: R$\u00a0' + el.dataset.min + ' até ' + el.dataset.inc + ', mais ' + extra + '\u00a0×\u00a0R$\u00a0' + el.dataset.user
+          : sum.dataset.rule;
       });
       document.querySelectorAll('[data-hire]').forEach((link) => {
         link.search = link.search.replace(/&pessoas=.*/, '') + '&pessoas=' + people;
@@ -873,7 +881,7 @@
         ['Pessoas no preço base', 'Até 3', 'Até 5', 'Até 8'],
         ['Cada pessoa a mais', 'R$ 49', 'R$ 79', 'R$ 109'],
         ['Chamados por mês', '5', 'Sem limite, em uso normal', 'Sem limite, em uso normal'],
-        ['Primeira resposta em caso crítico', '4 h úteis', '2 h úteis', '1 h útil'],
+        ['Parou tudo? Primeira resposta', 'Até 4 h úteis', 'Até 2 h úteis', 'Até 1 h útil'],
         ['Diagnóstico de erros e da causa', true, true, true],
         ['Contas, acessos e licenças', true, true, true],
         ['E-mail e domínio: SPF, DKIM e DMARC', true, true, true],
@@ -898,7 +906,7 @@
       linhas: [
         ['Indicado para', 'Site institucional', 'Loja virtual', 'Loja que vende todo dia'],
         ['Alterações por mês', '1 hora', '3 horas', '6 horas'],
-        ['Site fora do ar: primeira resposta', '4 h úteis', '2 h úteis', '1 h útil'],
+        ['Site fora do ar? Primeira resposta', 'Até 4 h úteis', 'Até 2 h úteis', 'Até 1 h útil'],
         ['Domínio, DNS e certificado', true, true, true],
         ['Banners, cupons e troca de produtos, dentro das horas', false, true, true],
         ['Teste de compra', false, '1 vez por mês', '1 vez por semana'],
