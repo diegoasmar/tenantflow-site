@@ -5507,3 +5507,39 @@ html:has(dialog.alcance[open]) {
     padding: 0.7rem 0.55rem;
   }
 }
+
+/* Menos rolagem até a decisão no celular. */
+@media (max-width: 47.99rem) {
+  .hire__summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 1.1rem 1.25rem;
+  }
+  .hire__summary > * {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .hire__summary .hire__plan {
+    grid-column: 1;
+    font-size: 1.35rem;
+  }
+  .hire__summary .quote__price {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.6rem;
+  }
+  .hire__summary .hire__out {
+    margin-top: 0.4rem;
+    font-size: var(--fs-xs);
+  }
+  .desk .ticket {
+    display: none;
+  }
+}
+
+.picker .alcance-open {
+  display: block;
+  width: 100%;
+}

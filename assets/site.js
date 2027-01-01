@@ -824,7 +824,7 @@
       quote('price').textContent = size.value;
       const fixed = size.value.startsWith('R$');
       quote('note').textContent = fixed ? 'Pagamento único, pelo projeto.' : 'Montamos o preço depois de entender o projeto.';
-      quote('cta').textContent = fixed ? 'Contratar este projeto' : 'Pedir orçamento';
+      quote('cta').textContent = fixed ? 'Quero este projeto' : 'Pedir orçamento';
       quote('cta').href = fixed ? '/contratar/?plano=' + size.dataset.id : '/?assunto=site#contato';
     };
     toggle.hidden = false;
@@ -842,9 +842,9 @@
   const LOJA_ITENS = ['Cadastro dos produtos', 'Frete e pagamento configurados', 'Páginas de política', 'Pedido de teste antes de abrir'];
   const SITE_ITENS = ['Layout para celular e computador', 'Formulário de contato', 'Domínio e certificado configurados'];
   const CATALOGO = {
-    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290, 3], itens: ['Até 5 chamados por mês', 'Resposta crítica em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
-    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490, 5], itens: ['Chamados ilimitados, em uso normal', 'Resposta crítica em até 2 horas úteis', 'Revisão e relatório mensal'] },
-    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 8], itens: ['Tudo do Delta', 'Resposta crítica em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
+    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290, 3], itens: ['Até 5 chamados por mês', 'Parou tudo? Resposta em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
+    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490, 5], itens: ['Chamados ilimitados, em uso normal', 'Parou tudo? Resposta em até 2 horas úteis', 'Revisão e relatório mensal'] },
+    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 8], itens: ['Tudo do Delta', 'Parou tudo? Resposta em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
     'loja-nascente': { grupo: CUIDAR, nome: 'Plano Nascente', preco: 197, itens: ['1 hora de alterações por mês', 'Site fora do ar: resposta em até 4 horas úteis', 'Domínio, DNS e certificado'] },
     'loja-delta': { grupo: CUIDAR, nome: 'Plano Delta', preco: 390, itens: ['3 horas de alterações por mês', 'Site fora do ar: resposta em até 2 horas úteis', 'Teste de compra e relatório mensal'] },
     'loja-oceano': { grupo: CUIDAR, nome: 'Plano Oceano', preco: 790, itens: ['6 horas de alterações por mês', 'Site fora do ar: resposta em até 1 hora útil', 'Teste de compra semanal e reunião mensal'] },
@@ -946,7 +946,7 @@
         const item = CATALOGO[key];
         const ti = item.grupo === TI;
         const name = item.nome.replace('Plano ', '');
-        const link = el('a', { class: 'alcance__hire', href: '/contratar/?plano=' + key + (ti ? '&pessoas=' + people : ''), 'aria-label': (hire ? 'Escolher o ' : 'Contratar o ') + name }, hire ? 'Escolher' : 'Contratar');
+        const link = el('a', { class: 'alcance__hire', href: '/contratar/?plano=' + key + (ti ? '&pessoas=' + people : ''), 'aria-label': (hire ? 'Escolher o ' : 'Quero o ') + name }, hire ? 'Escolher' : 'Quero este');
         link.addEventListener('click', (event) => {
           if (!hire) return;
           event.preventDefault();
@@ -1028,7 +1028,7 @@
       return node;
     };
 
-    if (picker) picker.querySelector('[data-pick-why]').after(button(() => picker.elements.plano.value));
+    if (picker) picker.querySelector('.button').after(button(() => picker.elements.plano.value));
     if (hire) document.querySelector('[data-hire-out]').after(button(() => hire.elements.plano.value));
     document.querySelectorAll('.tier, .quote').forEach((card) => {
       const link = card.querySelector('a[href*="/contratar/?plano="]');
