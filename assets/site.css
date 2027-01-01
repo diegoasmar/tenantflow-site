@@ -255,9 +255,6 @@ textarea {
     grid-template-columns: 14rem minmax(0, 1fr);
     gap: 3rem;
   }
-  .section-body {
-    margin-left: calc(14rem + 3rem);
-  }
 }
 
 /* 4. Tipografia ----------------------------------------------------------- */
@@ -5625,4 +5622,45 @@ html:has(dialog.alcance[open]) {
 
 .covers .fees + p {
   margin-top: 1.25rem;
+}
+
+/* Acabamento: respiro depois das tabelas e leitura mais curta no celular. */
+.tiers + .tiers__note,
+.fees__group + .tiers__note {
+  margin-top: 1.75rem;
+}
+
+.picker .picker__why {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 60rem) {
+  #areas .related {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+
+@media (max-width: 59.9375rem) {
+  .tier .tier__price {
+    margin-top: 1.35rem;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  #teste .check__rows--idle {
+    display: none;
+  }
+  #servicos .product p {
+    display: none;
+  }
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .site-footer__grid > :last-child,
+  .site-footer__about {
+    grid-column: 1 / -1;
+  }
 }
