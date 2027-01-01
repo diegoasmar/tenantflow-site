@@ -811,10 +811,6 @@
     fromHash();
     window.addEventListener('hashchange', fromHash);
 
-    if (window.matchMedia('(max-width: 59.9375rem)').matches) {
-      document.querySelectorAll('.tier__more').forEach((el) => { el.open = false; });
-    }
-
     document.querySelectorAll('[data-lead]').forEach((link) => link.addEventListener('click', () => {
       try { sessionStorage.setItem('tf_lead_message', link.dataset.lead); } catch { /* o formulário abre vazio */ }
     }));
@@ -850,9 +846,9 @@
   const LOJA_ITENS = ['Cadastro dos produtos', 'Frete e pagamento configurados', 'Páginas de política', 'Pedido de teste antes de abrir'];
   const SITE_ITENS = ['Layout para celular e computador', 'Formulário de contato', 'Domínio e certificado configurados'];
   const CATALOGO = {
-    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290, 3], itens: ['Até 5 chamados por mês', 'Parou tudo? Resposta em até 4 horas úteis', 'Diagnóstico de erros e da causa'] },
-    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490, 5], itens: ['Chamados ilimitados, em uso normal', 'Parou tudo? Resposta em até 2 horas úteis', 'Revisão e relatório mensal'] },
-    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 8], itens: ['Tudo do Delta', 'Parou tudo? Resposta em até 1 hora útil', 'Regras de acesso e reunião trimestral'] },
+    nascente: { grupo: TI, nome: 'Plano Nascente', preco: [49, 290, 3], itens: ['E-mail, contas, acessos, Teams e arquivos', 'Até 5 chamados por mês', 'Parou tudo? Resposta em até 4 horas úteis'] },
+    delta: { grupo: TI, nome: 'Plano Delta', preco: [79, 490, 5], itens: ['Tudo do Nascente, com chamados ilimitados em uso normal', 'Revisão de licenças e e-mail todo mês, com relatório', 'Parou tudo? Resposta em até 2 horas úteis'] },
+    oceano: { grupo: TI, nome: 'Plano Oceano', preco: [109, 890, 8], itens: ['Tudo do Delta, com reunião a cada 3 meses', 'Controle de onde e em qual aparelho a equipe entra', 'Parou tudo? Resposta em até 1 hora útil'] },
     'loja-nascente': { grupo: CUIDAR, nome: 'Plano Nascente', preco: 197, itens: ['1 hora de alterações por mês', 'Site fora do ar: resposta em até 4 horas úteis', 'Domínio, DNS e certificado'] },
     'loja-delta': { grupo: CUIDAR, nome: 'Plano Delta', preco: 390, itens: ['3 horas de alterações por mês', 'Site fora do ar: resposta em até 2 horas úteis', 'Teste de compra e relatório mensal'] },
     'loja-oceano': { grupo: CUIDAR, nome: 'Plano Oceano', preco: 790, itens: ['6 horas de alterações por mês', 'Site fora do ar: resposta em até 1 hora útil', 'Teste de compra semanal e reunião mensal'] },
@@ -882,13 +878,15 @@
         ['Cada pessoa a mais', 'R$ 49', 'R$ 79', 'R$ 109'],
         ['Chamados por mês', '5', 'Sem limite, em uso normal', 'Sem limite, em uso normal'],
         ['Parou tudo? Primeira resposta', 'Até 4 h úteis', 'Até 2 h úteis', 'Até 1 h útil'],
-        ['Diagnóstico de erros e da causa', true, true, true],
-        ['Contas, acessos e licenças', true, true, true],
-        ['E-mail e domínio: SPF, DKIM e DMARC', true, true, true],
-        ['Autenticação em duas etapas', true, true, true],
+        ['E-mail que não envia, não chega ou cai no spam', true, true, true],
+        ['Criar, bloquear e recuperar contas', true, true, true],
+        ['Erros no Teams, OneDrive e SharePoint', true, true, true],
+        ['Domínio e proteção do e-mail: SPF, DKIM e DMARC', true, true, true],
+        ['Confirmação em duas etapas no celular', true, true, true],
+        ['Diagnóstico da causa do problema', true, true, true],
         ['Revisão de licenças', 'A cada 6 meses', 'Todo mês', 'Todo mês'],
         ['Revisão do e-mail', false, 'Todo mês', 'Todo mês'],
-        ['Permissões no SharePoint e no Teams', false, true, true],
+        ['Ajuste de permissões no SharePoint e no Teams', false, true, true],
         ['Relatório mensal', false, true, true],
         ['Regras de acesso por local e aparelho', false, false, true],
         ['Controle de celulares e notebooks da equipe', false, false, true],
@@ -897,7 +895,7 @@
       nota: 'No Nascente, cada chamado extra custa R$ 60, e avisamos antes de cobrar.',
       licencas: 'Vemos o que cada pessoa usa e apresentamos as licenças certas para a sua empresa, com o preço oficial da Microsoft para empresas. Você paga a licença à parte e só contrata o que precisa. No Oceano, as regras de acesso e o controle de aparelhos dependem da licença, e a proposta já mostra qual.',
       fora: ['Conserto de computador, impressora e cabeamento', 'Windows ou programa com defeito na máquina', 'Servidor próprio e Active Directory local', 'Rede e internet do escritório'],
-      parte: ['Licenças Microsoft, com preço oficial', 'Backup', 'Investigação de perda de dados', 'Políticas contra perda de dados (DLP)', 'Migração para Microsoft 365'],
+      parte: ['Licenças Microsoft, com preço oficial', 'Backup', 'Investigação de perda de dados', 'Políticas contra perda de dados (DLP)', 'Migração para Microsoft 365', 'Montar o SharePoint do zero'],
       fim: 'Não sabe se o problema é local? Nós testamos e dizemos onde está a falha.'
     },
     [CUIDAR]: {
@@ -1049,9 +1047,9 @@
     const form = document.querySelector('[data-picker]');
     if (!form) return;
     const why = {
-      nascente: 'Até 5 chamados por mês e resposta a casos críticos em até 4 horas úteis.',
-      delta: 'Chamados ilimitados em uso normal e resposta a casos críticos em até 2 horas úteis.',
-      oceano: 'Regras de acesso, reunião trimestral e resposta a casos críticos em até 1 hora útil.'
+      nascente: 'Resolvemos e-mail, contas, acessos, Teams e arquivos. Até 5 chamados por mês.',
+      delta: 'Tudo do Nascente, com chamados ilimitados em uso normal, revisão e relatório todo mês.',
+      oceano: 'Tudo do Delta, com controle de onde e em qual aparelho a equipe entra.'
     };
     const input = form.elements.pessoas;
     const render = () => {

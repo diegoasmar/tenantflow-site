@@ -5547,3 +5547,82 @@ html:has(dialog.alcance[open]) {
   display: block;
   width: 100%;
 }
+
+/* Planos: o que o cliente recebe, com o exemplo junto do nome. */
+.tier__gets {
+  margin-top: 1.75rem;
+}
+
+.tier__gets h4 {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tier__gets ul {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tier__gets li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.tier__gets li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.tier__gets strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tier__gets span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-small);
+}
+
+.covers {
+  margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+}
+
+.covers > h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.4rem);
+  font-weight: 400;
+}
+
+.covers .scope {
+  margin-top: 2rem;
+}
+
+.covers h4 {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.covers > .depth__lead {
+  margin-top: 0.9rem;
+}
+
+.covers .fees {
+  margin-top: 0.75rem;
+}
+
+.covers .fees + p {
+  margin-top: 1.25rem;
+}
